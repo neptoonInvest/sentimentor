@@ -82,3 +82,93 @@ def fetch_daily_returns(ticker):
         ])
 
     return returns
+
+
+# =====================================================
+# 02 · BUILD DAILY RETURN DATABASE
+# =====================================================
+
+def build_daily_history():
+
+    with open("instruments.json", encoding="utf-8") as f:
+        universe = json.load(f)
+
+    benchmark = universe["benchmark"]
+
+    tickers = list(dict.fromkeys([
+        benchmark,
+        *[
+            x["tickerExchange"]
+            for x in universe["instruments"]
+        ]
+    ]))
+
+    objDailyHistory = {}
+    errors = {}
+
+    total = len(tickers)
+
+    for i, ticker in enumerate(tickers, start=1):
+
+        try:
+
+            returns = fetch_daily_returns(ticker)
+
+            objDailyHistory[ticker] = returns
+
+            print(
+                f"[{i}/{total}] {ticker} "
+                f"OK · {len(returns)} returns",
+                flush=True
+            )
+
+        except Exception as e:
+
+            errors[ticker] = str(e)
+
+            print(
+                f"[{i}/{total}] {ticker} ERROR: {e}",
+                flush=True
+            )
+
+    if benchmark not in objDailyHistory:
+        raise RuntimeError("Benchmark history unavailable")
+
+    print("\nDAILY HISTORY SUMMARY")
+    print(f"Requested: {total}")
+    print(f"Successful: {len(objDailyHistory)}")
+    print(f"Failed: {len(errors)}")
+
+    return objDailyHistory, errors
+
+
+# =====================================================
+# 03 · MAIN
+# =====================================================
+
+if __name__ == "__main__":
+
+    history, errors = build_daily_history()
+
+    output = {
+        "version": "1.0",
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "tradingDays": TRADING_DAYS,
+        "priceField": "adjusted_close",
+        "objDailyHistory": history,
+        "errors": errors
+    }
+
+    with open(
+        "daily_history.json",
+        "w",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            output,
+            f,
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":")
+        )
