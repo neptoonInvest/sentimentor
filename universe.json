@@ -10,6 +10,13 @@
       "sector_eng": "Technology",
       "marketValueDKK": 33682173725140.58
     },
+
+        {
+      "tickerExchange": "ANT.US",
+      "name": "Anthropic Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 330918465287.68
+    },
     {
       "tickerExchange": "NVDA.US",
       "name": "NVIDIA Corporation",
