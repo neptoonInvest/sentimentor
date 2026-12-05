@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SentiMentor · Statistical Laboratory</title>
+
+<style>
+
+:root{
+  --blue:#4E79BD;
+  --hyper:#B77B45;
+  --confident:#4E79BD;
+  --cautious:#8296B1;
+  --afraid:#47855C;
+  --background:#E5E9EE;
+  --text:#25364B;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  padding:24px;
+  background:var(--background);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  font-size:13px;
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  margin-bottom:24px;
+}
+
+.brand{
+  font-family:Georgia,serif;
+  font-size:30px;
+}
+
+.kicker{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#788695;
+  margin-top:5px;
+}
+
+h1{
+  font-size:23px;
+  font-weight:400;
+  margin:20px 0 8px;
+}
+
+.panel{
+  background:#FAFBFC;
+  padding:20px;
+  margin-bottom:14px;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.control label{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+input[type="range"]{
+  width:100%;
+  accent-color:var(--blue);
+}
+
+.chart-wrap{
+  position:relative;
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:500px;
+  cursor:crosshair;
+}
+
+#tooltip{
+  position:absolute;
+  pointer-events:none;
+  background:#25364B;
+  color:white;
+  padding:12px;
+  line-height:1.6;
+  font-size:12px;
+  max-width:280px;
+  z-index:10;
+}
+
+.counts{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.count-card{
+  background:#FAFBFC;
+  padding:16px;
+  border-top:3px solid var(--color);
+}
+
+.count-card strong{
+  display:block;
+  font-size:30px;
+  font-weight:400;
+  margin:8px 0;
+  color:var(--color);
+}
+
+.count-card span{
+  font-size:11px;
+  color:#788695;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  text-align:left;
+  padding:9px 6px;
+  border-bottom:1px solid #E5E9EE;
+}
+
+th{
+  font-weight:400;
+  color:#788695;
+}
+
+td.num,th.num{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+#status{
+  color:#788695;
+  margin:10px 0;
+}
+
+#search{
+  width:100%;
+  padding:12px;
+  border:1px solid #CCD3DB;
+  font:inherit;
+  margin-bottom:12px;
+}
+
+select{
+  padding:8px;
+  border:1px solid #CCD3DB;
+  background:white;
+  color:var(--text);
+}
+
+.table-controls{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+@media(max-width:600px){
+
+  body{
+    padding:10px;
+  }
+
+  .panel{
+    padding:12px;
+  }
+
+  .controls{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .counts{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  canvas{
+    height:400px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+  <div class="brand">SentiMentor</div>
+
+  <div class="kicker">
+    NEPTOON WEALTH · RESEARCH LABORATORY
+  </div>
+
+  <h1>Empirical statistical universe</h1>
+
+  <div id="status">Loading OLS analysis...</div>
+
+</header>
+
+
+<section class="panel controls">
+
+  <div class="control">
+
+    <label>
+      Beta boundary
+      <strong id="beta-value">1.00</strong>
+    </label>
+
+    <input
+      type="range"
+      id="beta-boundary"
+      min="-0.5"
+      max="4.5"
+      step="0.05"
+      value="1"
+    >
+
+  </div>
+
+  <div class="control">
+
+    <label>
+      SE(beta) boundary
+      <strong id="se-value">0.30</strong>
+    </label>
+
+    <input
+      type="range"
+      id="se-boundary"
+      min="0"
+      max="1.3"
+      step="0.01"
+      value="0.30"
+    >
+
+  </div>
+
+</section>
+
+
+<section class="counts">
+
+  <div class="count-card" style="--color:#B77B45">
+    HYPER
+    <strong id="count-hyper">0</strong>
+    <span>High beta · High SE</span>
+  </div>
+
+  <div class="count-card" style="--color:#4E79BD">
+    CONFIDENT
+    <strong id="count-confident">0</strong>
+    <span>High beta · Low SE</span>
+  </div>
+
+  <div class="count-card" style="--color:#8296B1">
+    CAUTIOUS
+    <strong id="count-cautious">0</strong>
+    <span>Low beta · High SE</span>
+  </div>
+
+  <div class="count-card" style="--color:#47855C">
+    AFRAID
+    <strong id="count-afraid">0</strong>
+    <span>Low beta · Low SE</span>
+  </div>
+
+</section>
+
+
+<section class="panel">
+
+  <div class="chart-wrap">
+
+    <canvas id="chart"></canvas>
+
+    <div id="tooltip" hidden></div>
+
+  </div>
+
+</section>
+
+
+<section class="panel">
+
+  <input
+    type="search"
+    id="search"
+    placeholder="Find a company or ticker..."
+  >
+
+  <div class="table-controls">
+
+    <select id="mood-filter">
+      <option value="all">All companies</option>
+      <option value="hyper">Hyper</option>
+      <option value="confident">Confident</option>
+      <option value="cautious">Cautious</option>
+      <option value="afraid">Afraid</option>
+    </select>
+
+    <select id="sort-field">
+      <option value="weightedBeta">Sort by beta</option>
+      <option value="weightedStdBeta">Sort by SE(beta)</option>
+    </select>
+
+    <span id="table-count"></span>
+
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Company</th>
+          <th>Sector</th>
+          <th>Mood</th>
+          <th class="num">Beta</th>
+          <th class="num">SE(beta)</th>
+          <th class="num">N</th>
+        </tr>
+      </thead>
+
+      <tbody id="instrument-table"></tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   01 · STATE
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+const STATE = {
+  instruments:[],
+  points:[],
+  selected:null,
+  betaBoundary:1,
+  seBoundary:0.30
+};
+
+const COLORS = {
+  hyper:"#B77B45",
+  confident:"#4E79BD",
+  cautious:"#8296B1",
+  afraid:"#47855C"
+};
+
+
+/* =====================================================
+   02 · LOAD OLS DATA
+===================================================== */
+
+async function loadAnalysis(){
+
+  const res = await fetch(
+    "./beta_analysis.json",
+    {cache:"no-store"}
+  );
+
+  if(!res.ok){
+    throw new Error(`HTTP ${res.status}`);
+  }
+
+  const data = await res.json();
+
+  STATE.instruments = data.instruments.filter(x =>
+    Number.isFinite(x.weightedBeta) &&
+    Number.isFinite(x.weightedStdBeta)
+  );
+
+  if(!STATE.instruments.length){
+    throw new Error("No valid OLS observations");
+  }
+
+  const betas = STATE.instruments.map(x => x.weightedBeta);
+  const errors = STATE.instruments.map(x => x.weightedStdBeta);
+
+  $("beta-boundary").min = Math.floor(Math.min(...betas));
+  $("beta-boundary").max = Math.ceil(Math.max(...betas));
+
+  $("se-boundary").max =
+    Math.ceil(Math.max(...errors)*10)/10;
+
+  $("status").textContent =
+    `${STATE.instruments.length} companies · ` +
+    `${data.benchmark} · ` +
+    `${Object.keys(data.errors || {}).length} excluded · ` +
+    `Updated ${data.updatedAt.slice(0,10)}`;
+
+  console.log("SENTIMENTOR · OLS DATA",data);
+
+  render();
+
+}
+
+
+/* =====================================================
+   03 · EXPERIMENTAL CLASSIFICATION
+===================================================== */
+
+function getMood(instrument){
+
+  const highBeta =
+    instrument.weightedBeta >= STATE.betaBoundary;
+
+  const highSE =
+    instrument.weightedStdBeta >= STATE.seBoundary;
+
+  if(highBeta && highSE) return "hyper";
+
+  if(highBeta && !highSE) return "confident";
+
+  if(!highBeta && highSE) return "cautious";
+
+  return "afraid";
+
+}
+
+
+/* =====================================================
+   04 · MOOD COUNTS
+===================================================== */
+
+function renderCounts(){
+
+  const counts = {
+    hyper:0,
+    confident:0,
+    cautious:0,
+    afraid:0
+  };
+
+  STATE.instruments.forEach(x => {
+    counts[getMood(x)]++;
+  });
+
+  Object.entries(counts).forEach(([mood,n]) => {
+    $(`count-${mood}`).textContent = n;
+  });
+
+}
+
+
+/* =====================================================
+   05 · SCATTERPLOT
+===================================================== */
+
+function drawChart(){
+
+  if(!STATE.instruments.length) return;
+
+  const canvas = $("chart");
+  const ctx = canvas.getContext("2d");
+
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  if(!width || !height) return;
+
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = width*dpr;
+  canvas.height = height*dpr;
+
+  ctx.scale(dpr,dpr);
+
+  const pad = {
+    top:30,
+    right:24,
+    bottom:48,
+    left:56
+  };
+
+  const plotW = width-pad.left-pad.right;
+  const plotH = height-pad.top-pad.bottom;
+
+  const betas =
+    STATE.instruments.map(x => x.weightedBeta);
+
+  const errors =
+    STATE.instruments.map(x => x.weightedStdBeta);
+
+  const xMin = Math.floor(Math.min(...betas));
+  const xMax = Math.ceil(Math.max(...betas));
+
+  const yMin = 0;
+  const yMax = Math.ceil(Math.max(...errors)*10)/10;
+
+  const px = v =>
+    pad.left+(v-xMin)/(xMax-xMin)*plotW;
+
+  const py = v =>
+    pad.top+plotH-(v-yMin)/(yMax-yMin)*plotH;
+
+  const bx = px(STATE.betaBoundary);
+  const sy = py(STATE.seBoundary);
+
+  const left = pad.left;
+  const right = pad.left+plotW;
+  const top = pad.top;
+  const bottom = pad.top+plotH;
+
+
+  // QUADRANT BACKGROUNDS
+
+  ctx.globalAlpha = 0.065;
+
+  ctx.fillStyle = COLORS.cautious;
+  ctx.fillRect(left,top,bx-left,sy-top);
+
+  ctx.fillStyle = COLORS.hyper;
+  ctx.fillRect(bx,top,right-bx,sy-top);
+
+  ctx.fillStyle = COLORS.afraid;
+  ctx.fillRect(left,sy,bx-left,bottom-sy);
+
+  ctx.fillStyle = COLORS.confident;
+  ctx.fillRect(bx,sy,right-bx,bottom-sy);
+
+  ctx.globalAlpha = 1;
+
+
+  // GRID
+
+  ctx.font = "11px Arial";
+  ctx.strokeStyle = "#DCE2E9";
+  ctx.fillStyle = "#788695";
+
+  for(let i=0;i<=6;i++){
+
+    const v = xMin+(xMax-xMin)*i/6;
+    const x = px(v);
+
+    ctx.beginPath();
+    ctx.moveTo(x,top);
+    ctx.lineTo(x,bottom);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillText(v.toFixed(2),x,bottom+17);
+
+  }
+
+  for(let i=0;i<=5;i++){
+
+    const v = yMax*i/5;
+    const y = py(v);
+
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(right,y);
+    ctx.stroke();
+
+    ctx.textAlign = "right";
+    ctx.fillText(v.toFixed(2),left-8,y+4);
+
+  }
+
+
+  // CLASSIFICATION BOUNDARIES
+
+  ctx.strokeStyle = "#788695";
+  ctx.setLineDash([5,5]);
+
+  ctx.beginPath();
+  ctx.moveTo(bx,top);
+  ctx.lineTo(bx,bottom);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(left,sy);
+  ctx.lineTo(right,sy);
+  ctx.stroke();
+
+  ctx.setLineDash([]);
+
+
+  // COMPANY POINTS
+
+  STATE.points = [];
+
+  const query = $("search").value.trim().toLowerCase();
+  const filter = $("mood-filter").value;
+
+  STATE.instruments.forEach(instrument => {
+
+    const mood = getMood(instrument);
+
+    const x = px(instrument.weightedBeta);
+    const y = py(instrument.weightedStdBeta);
+
+    const matchesSearch =
+      !query ||
+      `${instrument.name} ${instrument.tickerExchange}`
+        .toLowerCase().includes(query);
+
+    const matchesMood =
+      filter === "all" || filter === mood;
+
+    const active = matchesSearch && matchesMood;
+
+    const selected =
+      STATE.selected === instrument.tickerExchange;
+
+    ctx.globalAlpha = active ? 0.85 : 0.10;
+    ctx.fillStyle = COLORS[mood];
+
+    ctx.beginPath();
+    ctx.arc(x,y,selected ? 7 : 4,0,Math.PI*2);
+    ctx.fill();
+
+    if(selected){
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "#25364B";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.lineWidth = 1;
+
+    }
+
+    STATE.points.push({
+      x,y,instrument,mood,active
+    });
+
+  });
+
+  ctx.globalAlpha = 1;
+
+
+  // AXIS LABELS
+
+  ctx.fillStyle = "#25364B";
+  ctx.textAlign = "center";
+  ctx.font = "12px Arial";
+
+  ctx.fillText(
+    "Weighted beta",
+    left+plotW/2,
+    height-5
+  );
+
+  ctx.save();
+  ctx.translate(13,top+plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText("Weighted SE(beta)",0,0);
+  ctx.restore();
+
+}
+
+
+/* =====================================================
+   06 · INSTRUMENT TABLE
+===================================================== */
+
+function renderTable(){
+
+  const query =
+    $("search").value.trim().toLowerCase();
+
+  const filter = $("mood-filter").value;
+  const sortField = $("sort-field").value;
+
+  const rows = STATE.instruments
+    .filter(x => {
+
+      const mood = getMood(x);
+
+      if(filter !== "all" && mood !== filter){
+        return false;
+      }
+
+      return `${x.name} ${x.tickerExchange}`
+        .toLowerCase().includes(query);
+
+    })
+    .sort((a,b) => b[sortField]-a[sortField]);
+
+  $("table-count").textContent =
+    `${rows.length} companies`;
+
+  const tbody = $("instrument-table");
+
+  tbody.replaceChildren();
+
+  rows.forEach(x => {
+
+    const mood = getMood(x);
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      x.tickerExchange,
+      x.name,
+      x.sector_eng || "",
+      mood.toUpperCase(),
+      x.weightedBeta.toFixed(4),
+      x.weightedStdBeta.toFixed(4),
+      x.observations
+    ];
+
+    values.forEach((value,i) => {
+
+      const td = document.createElement("td");
+
+      td.textContent = value;
+
+      if(i >= 4) td.className = "num";
+
+      if(i === 3) td.style.color = COLORS[mood];
+
+      tr.appendChild(td);
+
+    });
+
+    tr.style.cursor = "pointer";
+
+    tr.onclick = () => {
+
+      STATE.selected = x.tickerExchange;
+
+      drawChart();
+
+      $("chart").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+    };
+
+    tbody.appendChild(tr);
+
+  });
+
+}
+
+
+/* =====================================================
+   07 · INTERACTIVE TOOLTIP
+===================================================== */
+
+function findPoint(event){
+
+  const rect = $("chart").getBoundingClientRect();
+
+  const x = event.clientX-rect.left;
+  const y = event.clientY-rect.top;
+
+  let nearest = null;
+  let distance = 12;
+
+  STATE.points.forEach(p => {
+
+    if(!p.active) return;
+
+    const d = Math.hypot(p.x-x,p.y-y);
+
+    if(d < distance){
+
+      nearest = p;
+      distance = d;
+
+    }
+
+  });
+
+  return nearest;
+
+}
+
+function showTooltip(event){
+
+  const point = findPoint(event);
+
+  const tooltip = $("tooltip");
+
+  if(!point){
+
+    tooltip.hidden = true;
+    return;
+
+  }
+
+  const x = point.instrument;
+
+  tooltip.replaceChildren();
+
+  const title = document.createElement("strong");
+  title.textContent = x.name;
+  tooltip.appendChild(title);
+
+  const lines = [
+    x.tickerExchange,
+    x.sector_eng || "",
+    `Beta: ${x.weightedBeta.toFixed(4)}`,
+    `SE(beta): ${x.weightedStdBeta.toFixed(4)}`,
+    ...[20,50,100].map(w =>
+      `${w}D: β ${x[`beta${w}`].toFixed(3)} · ` +
+      `SE ${x[`stdBeta${w}`].toFixed(3)}`
+    ),
+    `Matched observations: ${x.observations}`
+  ];
+
+  lines.forEach(line => {
+
+    const div = document.createElement("div");
+    div.textContent = line;
+    tooltip.appendChild(div);
+
+  });
+
+  tooltip.hidden = false;
+
+  tooltip.style.left = Math.max(
+    0,
+    Math.min(
+      point.x+12,
+      $("chart").clientWidth-tooltip.offsetWidth
+    )
+  )+"px";
+
+  tooltip.style.top = Math.max(
+    0,
+    point.y-tooltip.offsetHeight-10
+  )+"px";
+
+}
+
+
+/* =====================================================
+   08 · RENDER
+===================================================== */
+
+function render(){
+
+  $("beta-value").textContent =
+    STATE.betaBoundary.toFixed(2);
+
+  $("se-value").textContent =
+    STATE.seBoundary.toFixed(2);
+
+  renderCounts();
+
+  drawChart();
+
+  renderTable();
+
+}
+
+
+/* =====================================================
+   09 · EVENTS
+===================================================== */
+
+$("beta-boundary").oninput = event => {
+
+  STATE.betaBoundary = Number(event.target.value);
+
+  render();
+
+};
+
+$("se-boundary").oninput = event => {
+
+  STATE.seBoundary = Number(event.target.value);
+
+  render();
+
+};
+
+$("search").oninput = render;
+
+$("mood-filter").onchange = render;
+
+$("sort-field").onchange = renderTable;
+
+$("chart").onpointermove = showTooltip;
+
+$("chart").onpointerleave = () => {
+
+  $("tooltip").hidden = true;
+
+};
+
+$("chart").onclick = event => {
+
+  const point = findPoint(event);
+
+  if(!point) return;
+
+  STATE.selected = point.instrument.tickerExchange;
+
+  drawChart();
+
+  showTooltip(event);
+
+};
+
+window.addEventListener("resize",drawChart);
+
+
+/* =====================================================
+   10 · INIT
+===================================================== */
+
+loadAnalysis().catch(error => {
+
+  $("status").textContent =
+    "Analysis loading failed: "+error.message;
+
+  console.error(error);
+
+});
+
+</script>
+
+</body>
+</html>
