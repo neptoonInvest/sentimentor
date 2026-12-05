@@ -1,1 +1,1410 @@
 
+
+{
+  "version": "1.0",
+  "benchmark": "EUNL.XETRA",
+  "instruments": [
+    {
+      "tickerExchange": "AAPL.US",
+      "name": "Apple Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 33682173725140.58
+    },
+    {
+      "tickerExchange": "NVDA.US",
+      "name": "NVIDIA Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 33091846528617.68
+    },
+    {
+      "tickerExchange": "MSFT.US",
+      "name": "Microsoft Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 25955489632642.66
+    },
+    {
+      "tickerExchange": "GOOG.US",
+      "name": "Alphabet Inc Class C",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 22905979567865.86
+    },
+    {
+      "tickerExchange": "AMZN.US",
+      "name": "Amazon.com Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 17404566800905.01
+    },
+    {
+      "tickerExchange": "SPCX.US",
+      "name": "Space Exploration Technologies Corp.",
+      "sector_eng": "Technology",
+      "marketValueDKK": 12252739814083.79
+    },
+
+    ,
+{
+  "tickerExchange": "SEZL.US",
+  "name": "Sezzle",
+  "sector_eng": "Technology",
+  "marketValueDKK": 30508554971.14
+},
+{
+  "tickerExchange": "CORZ.US",
+  "name": "Core Scientific",
+  "sector_eng": "Technology",
+  "marketValueDKK": 28513374025.52
+},
+{
+  "tickerExchange": "HUT.US",
+  "name": "Hut 8",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 49031376599.04
+},
+{
+  "tickerExchange": "RIOT.US",
+  "name": "Riot Platforms Inc.",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 32191967196.36
+},
+{
+  "tickerExchange": "SERV.US",
+  "name": "Serve Robotics Inc.",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 1509723270.39
+},
+{
+  "tickerExchange": "MSTR.US",
+  "name": "Strategy Inc. (MicroStrategy)",
+  "sector_eng": "Technology",
+  "marketValueDKK": 370201881296.9
+},
+{
+  "tickerExchange": "ACHR.US",
+  "name": "Archer Aviation Inc.",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 21658204670.36
+},
+{
+  "tickerExchange": "IONQ.US",
+  "name": "IonQ Inc",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 86384747779.69
+},
+{
+  "tickerExchange": "OUST.US",
+  "name": "Ouster Inc.",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 14362096573.44
+},
+{
+  "tickerExchange": "APP.US",
+  "name": "AppLovin",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 512088507410.02
+},
+{
+  "tickerExchange": "COIN.US",
+  "name": "Coinbase Global Inc.",
+  "sector_eng": "Technology",
+  "marketValueDKK": 254506138681.34
+},
+{
+  "tickerExchange": "JOBY.US",
+  "name": "Joby Aviation Inc",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 32692720684.24
+},
+{
+  "tickerExchange": "LUNR.US",
+  "name": "Intuitive Machines Inc.",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 11533740274.07
+},
+{
+  "tickerExchange": "RKLB.US",
+  "name": "Rocket Lab USA Inc",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 234354264414.62
+},
+{
+  "tickerExchange": "ASTS.US",
+  "name": "SoundHound AI Inc",
+  "sector_eng": "Technology",
+  "marketValueDKK": 106775064985.6
+},
+{
+  "tickerExchange": "SMCI.US",
+  "name": "Super Micro Computer",
+  "sector_eng": "Technology",
+  "marketValueDKK": 144965695175.07
+},
+{
+  "tickerExchange": "QS.US",
+  "name": "QuantumScape Corp. Inc",
+  "sector_eng": "Growth and Innovation",
+  "marketValueDKK": 16833083337.52
+},
+{
+  "tickerExchange": "RDDT.US",
+  "name": "Reddit Inc",
+  "sector_eng": "Technology",
+  "marketValueDKK": 118616992638.57
+},
+{
+  "tickerExchange": "CVNA.US",
+  "name": "Affirm Holdings",
+  "sector_eng": "Finance",
+  "marketValueDKK": 506927590309.89
+},
+{
+  "tickerExchange": "UPST.US",
+  "name": "Upstart",
+  "sector_eng": "Finance",
+  "marketValueDKK": 15001812625.82
+},
+{
+  "tickerExchange": "CRDO.US",
+  "name": "Credo Technology",
+  "sector_eng": "Technology",
+  "marketValueDKK": 190047560148.58
+},
+
+    ,
+{
+  "tickerExchange": "TIV.CO",
+  "name": "Tivoli A/S",
+  "sector_eng": "Consumer Discretionary",
+  "marketValueDKK": 3407129343.97
+},
+{
+  "tickerExchange": "TRMD-A.CO",
+  "name": "TORM plc",
+  "sector_eng": "Energy",
+  "marketValueDKK": 29252341760.01
+},
+{
+  "tickerExchange": "BA.LSE",
+  "name": "BAE Systems plc",
+  "sector_eng": "Industrials",
+  "marketValueDKK": 543061874972.43
+},
+{
+  "tickerExchange": "DNORD.CO",
+  "name": "Dampskibsselskabet Norden AS",
+  "sector_eng": "Industrials",
+  "marketValueDKK": 10117254143.99
+},
+{
+  "tickerExchange": "UIE.CO",
+  "name": "UIE PLC",
+  "sector_eng": "Consumer Staples",
+  "marketValueDKK": 11807574016.03
+},
+{
+  "tickerExchange": "ZEAL.CO",
+  "name": "Zealand Pharma A/S",
+  "sector_eng": "Health Care",
+  "marketValueDKK": 15528008704
+},
+{
+  "tickerExchange": "CL.US",
+  "name": "Colgate-Palmolive Company",
+  "sector_eng": "Consumer Staples",
+  "marketValueDKK": 507269040105.06
+},
+{
+  "tickerExchange": "PARKEN.CO",
+  "name": "PARKEN Sport & Entertainment",
+  "sector_eng": "Consumer Discretionary",
+  "marketValueDKK": 2401335552
+},
+{
+  "tickerExchange": "GYLD-B.CO",
+  "name": "Gyldendal A/S",
+  "sector_eng": "Communication Services",
+  "marketValueDKK": 402206848.01
+},
+{
+  "tickerExchange": "CI.US",
+  "name": "Cigna Corp",
+  "sector_eng": "Health Care",
+  "marketValueDKK": 527737594793.16
+},
+{
+  "tickerExchange": "PRIMOF.CO",
+  "name": "Prime Office A/S",
+  "sector_eng": "Real Estate",
+  "marketValueDKK": 883382975.99
+},
+{
+  "tickerExchange": "REN.AS",
+  "name": "Relx PLC",
+  "sector_eng": "Industrials",
+  "marketValueDKK": 464979599971.71
+},
+    {
+      "tickerExchange": "TSLA.US",
+      "name": "Tesla Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 10583227623800.83
+    },
+    {
+      "tickerExchange": "META.US",
+      "name": "Meta Platforms Inc.",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 10530227417933.41
+    },
+    {
+      "tickerExchange": "AVGO.US",
+      "name": "Broadcom Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 10424140107664.59
+    },
+    {
+      "tickerExchange": "LLY.US",
+      "name": "Eli Lilly and Company",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 8455826869374.16
+    },
+    {
+      "tickerExchange": "BRK-B.US",
+      "name": "Berkshire Hathaway Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 7777085242212.35
+    },
+    {
+      "tickerExchange": "MU.US",
+      "name": "Micron Technology",
+      "sector_eng": "Technology",
+      "marketValueDKK": 6703600002295.4
+    },
+    {
+      "tickerExchange": "WMT.US",
+      "name": "Walmart Inc",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 6582300620881.92
+    },
+    {
+      "tickerExchange": "JPM.US",
+      "name": "JPMorgan Chase & Co",
+      "sector_eng": "Financials",
+      "marketValueDKK": 5993927324729.34
+    },
+    {
+      "tickerExchange": "AMD.US",
+      "name": "Advanced Micro Devices",
+      "sector_eng": "Technology",
+      "marketValueDKK": 5518654664972.7
+    },
+    {
+      "tickerExchange": "V.US",
+      "name": "Visa Inc. Class A",
+      "sector_eng": "Financials",
+      "marketValueDKK": 5176640907090.33
+    },
+    {
+      "tickerExchange": "XOM.US",
+      "name": "Exxon Mobil Corp",
+      "sector_eng": "Energy",
+      "marketValueDKK": 5114967525320.29
+    },
+    {
+      "tickerExchange": "JNJ.US",
+      "name": "Johnson & Johnson",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 4404332819539.56
+    },
+    {
+      "tickerExchange": "ASML.AS",
+      "name": "ASML Holding NV",
+      "sector_eng": "Technology",
+      "marketValueDKK": 4070241462417.58
+    },
+    {
+      "tickerExchange": "MA.US",
+      "name": "Mastercard Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 3722209171655.88
+    },
+    {
+      "tickerExchange": "ABBV.US",
+      "name": "AbbVie Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 3489737599090.69
+    },
+    {
+      "tickerExchange": "CVX.US",
+      "name": "Chevron Corp",
+      "sector_eng": "Energy",
+      "marketValueDKK": 3077176495256.37
+    },
+    {
+      "tickerExchange": "COST.US",
+      "name": "Costco Wholesale Corp",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 3003990154936.32
+    },
+    {
+      "tickerExchange": "PLTR.US",
+      "name": "Palantir Technologies Inc.",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2962845674058.55
+    },
+    {
+      "tickerExchange": "CSCO.US",
+      "name": "Cisco Systems Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2759347959916.13
+    },
+    {
+      "tickerExchange": "KO.US",
+      "name": "The Coca-Cola Company",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 2710348817104.9
+    },
+    {
+      "tickerExchange": "RO.SW",
+      "name": "Roche Holding AG",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 2659482951745.55
+    },
+    {
+      "tickerExchange": "ORCL.US",
+      "name": "Oracle Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2652778099454.77
+    },
+    {
+      "tickerExchange": "PG.US",
+      "name": "Procter & Gamble Company",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 2507846047288.52
+    },
+    {
+      "tickerExchange": "MRK.US",
+      "name": "Merck & Company Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 2470392559697.92
+    },
+    {
+      "tickerExchange": "UNH.US",
+      "name": "UnitedHealth Group Incorporated",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 2446301916115.76
+    },
+    {
+      "tickerExchange": "INTC.US",
+      "name": "Intel Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2340628032205.62
+    },
+    {
+      "tickerExchange": "BAC.US",
+      "name": "Bank of America Corp",
+      "sector_eng": "Financials",
+      "marketValueDKK": 2310928044366.23
+    },
+    {
+      "tickerExchange": "HD.US",
+      "name": "Home Depot Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 2199493182645.86
+    },
+    {
+      "tickerExchange": "PM.US",
+      "name": "Philip Morris International Inc",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 2179291906782.0
+    },
+    {
+      "tickerExchange": "GE.US",
+      "name": "GE Aerospace",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 2097011503215.41
+    },
+    {
+      "tickerExchange": "AMAT.US",
+      "name": "Applied Materials",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2073158075075.79
+    },
+    {
+      "tickerExchange": "SHELL.AS",
+      "name": "Shell PLC",
+      "sector_eng": "Energy",
+      "marketValueDKK": 2066072677691.82
+    },
+    {
+      "tickerExchange": "SHEL.LSE",
+      "name": "Shell plc",
+      "sector_eng": "Energy",
+      "marketValueDKK": 2055590583157.03
+    },
+    {
+      "tickerExchange": "NOVN.SW",
+      "name": "Novartis AG",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 2050926028084.54
+    },
+    {
+      "tickerExchange": "PANW.US",
+      "name": "Palo Alto Networks Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2005315116833.18
+    },
+    {
+      "tickerExchange": "LRCX.US",
+      "name": "Lam Research Corp",
+      "sector_eng": "Technology",
+      "marketValueDKK": 2003870538425.96
+    },
+    {
+      "tickerExchange": "HSBA.LSE",
+      "name": "HSBC Holdings PLC",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1958458825876.33
+    },
+    {
+      "tickerExchange": "AZN.LSE",
+      "name": "AstraZeneca PLC",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1941848237794.81
+    },
+    {
+      "tickerExchange": "MS.US",
+      "name": "Morgan Stanley",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1931554719531.01
+    },
+    {
+      "tickerExchange": "CAT.US",
+      "name": "Caterpillar Inc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1917042883795.35
+    },
+    {
+      "tickerExchange": "RY.TO",
+      "name": "Royal Bank of Canada",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1883908902987.92
+    },
+    {
+      "tickerExchange": "TXN.US",
+      "name": "Texas Instruments Incorporated",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1841903081986.46
+    },
+    {
+      "tickerExchange": "SAP.XETRA",
+      "name": "SAP SE",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1822582488910.59
+    },
+    {
+      "tickerExchange": "DELL.US",
+      "name": "Dell Technologies Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1806631493697.54
+    },
+    {
+      "tickerExchange": "RTX.US",
+      "name": "Raytheon Technologies Corp",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1805579275337.73
+    },
+    {
+      "tickerExchange": "NESN.SW",
+      "name": "Nestlé S.A.",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 1768499142896.32
+    },
+    {
+      "tickerExchange": "GS.US",
+      "name": "Goldman Sachs Group Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1744297814733.62
+    },
+    {
+      "tickerExchange": "OR.PA",
+      "name": "L’Oreal SA",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 1741900479195.26
+    },
+    {
+      "tickerExchange": "NFLX.US",
+      "name": "Netflix Inc",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 1731105256741.27
+    },
+    {
+      "tickerExchange": "TMO.US",
+      "name": "Thermo Fisher Scientific Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1729445626406.5
+    },
+    {
+      "tickerExchange": "CRWD.US",
+      "name": "Crowdstrike Holdings Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1717220253486.28
+    },
+    {
+      "tickerExchange": "3988.HK",
+      "name": "Bank of China Ltd H",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1690373954247.04
+    },
+    {
+      "tickerExchange": "AMGN.US",
+      "name": "Amgen Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1687191323974.04
+    },
+    {
+      "tickerExchange": "WFC.US",
+      "name": "Wells Fargo & Company",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1676572805890.05
+    },
+    {
+      "tickerExchange": "9988.HK",
+      "name": "Alibaba Group Holding Ltd",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 1648959794382.18
+    },
+    {
+      "tickerExchange": "IBM.US",
+      "name": "International Business Machines",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1631753021738.19
+    },
+    {
+      "tickerExchange": "LIN.US",
+      "name": "Linde plc Ordinary Shares",
+      "sector_eng": "Materials",
+      "marketValueDKK": 1580975421430.17
+    },
+    {
+      "tickerExchange": "GEV.US",
+      "name": "GE Vernova LLC",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 1520565469734.5
+    },
+    {
+      "tickerExchange": "SIE.XETRA",
+      "name": "Siemens Aktiengesellschaft",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1517515155629.07
+    },
+    {
+      "tickerExchange": "ARM.US",
+      "name": "Arm Holdings ADR",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1473133024103.63
+    },
+    {
+      "tickerExchange": "AXP.US",
+      "name": "American Express Company",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1432980195940.76
+    },
+    {
+      "tickerExchange": "ANET.US",
+      "name": "Arista Networks",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1426220214150.76
+    },
+    {
+      "tickerExchange": "MC.PA",
+      "name": "LVMH Moët Hennessy - Louis Vuitton Société Européenne",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 1426050936425.56
+    },
+    {
+      "tickerExchange": "GILD.US",
+      "name": "Gilead Sciences Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1417719079790.18
+    },
+    {
+      "tickerExchange": "TTE.PA",
+      "name": "TotalEnergies SE",
+      "sector_eng": "Energy",
+      "marketValueDKK": 1406381119684.33
+    },
+    {
+      "tickerExchange": "BHP.AU",
+      "name": "BHP Group Limited",
+      "sector_eng": "Materials",
+      "marketValueDKK": 1378537304332.88
+    },
+    {
+      "tickerExchange": "KLAC.US",
+      "name": "KLA-Tencor Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1377871932581.48
+    },
+    {
+      "tickerExchange": "TD.TO",
+      "name": "Toronto Dominion Bank",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1362126151304.21
+    },
+    {
+      "tickerExchange": "C.US",
+      "name": "Citigroup Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1359408407956.68
+    },
+    {
+      "tickerExchange": "SHOP.TO",
+      "name": "Shopify Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1358903247907.98
+    },
+    {
+      "tickerExchange": "ADI.US",
+      "name": "Analog Devices Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1353537819495.63
+    },
+    {
+      "tickerExchange": "CBA.AU",
+      "name": "Commonwealth Bank Of Australia",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1313292861044.58
+    },
+    {
+      "tickerExchange": "APH.US",
+      "name": "Amphenol Corporation",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1311316652615.27
+    },
+    {
+      "tickerExchange": "DIS.US",
+      "name": "Walt Disney Company",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 1282829952640.61
+    },
+    {
+      "tickerExchange": "CRM.US",
+      "name": "Salesforce.com Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1263062730565.22
+    },
+    {
+      "tickerExchange": "PEP.US",
+      "name": "PepsiCo Inc",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 1253365424717.82
+    },
+    {
+      "tickerExchange": "BLK.US",
+      "name": "BlackRock Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1248604548091.08
+    },
+    {
+      "tickerExchange": "ALV.XETRA",
+      "name": "Allianz SE VNA O.N.",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1243777097174.78
+    },
+    {
+      "tickerExchange": "VZ.US",
+      "name": "Verizon Communications Inc",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 1241505530354.07
+    },
+    {
+      "tickerExchange": "COP.US",
+      "name": "ConocoPhillips",
+      "sector_eng": "Energy",
+      "marketValueDKK": 1239189333318.04
+    },
+    {
+      "tickerExchange": "ABT.US",
+      "name": "Abbott Laboratories",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1238777772205.67
+    },
+    {
+      "tickerExchange": "MCD.US",
+      "name": "McDonald’s Corporation",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 1223213608389.84
+    },
+    {
+      "tickerExchange": "DE.US",
+      "name": "Deere & Company",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1219665141864.86
+    },
+    {
+      "tickerExchange": "UNP.US",
+      "name": "Union Pacific Corporation",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1209435143615.28
+    },
+    {
+      "tickerExchange": "MRVL.US",
+      "name": "Marvell Technology",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1182022606074.68
+    },
+    {
+      "tickerExchange": "QCOM.US",
+      "name": "Qualcomm Incorporated",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1178430909723.44
+    },
+    {
+      "tickerExchange": "NEE.US",
+      "name": "Nextera Energy Inc",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 1175726960895.59
+    },
+    {
+      "tickerExchange": "3968.HK",
+      "name": "China Merchants Bank Co Ltd Class H",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1174507659576.28
+    },
+    {
+      "tickerExchange": "NOVO-B.CO",
+      "name": "Novo Nordisk A/S",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1173683306495.97
+    },
+    {
+      "tickerExchange": "PFE.US",
+      "name": "Pfizer Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1164935413786.21
+    },
+    {
+      "tickerExchange": "WELL.US",
+      "name": "Welltower Inc",
+      "sector_eng": "Real Estate",
+      "marketValueDKK": 1152551933811.1
+    },
+    {
+      "tickerExchange": "AIR.PA",
+      "name": "Airbus Group SE",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1138290372042.45
+    },
+    {
+      "tickerExchange": "RIO.AU",
+      "name": "Rio Tinto Ltd",
+      "sector_eng": "Materials",
+      "marketValueDKK": 1128834567284.48
+    },
+    {
+      "tickerExchange": "TMUS.US",
+      "name": "T-Mobile US Inc",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 1109744201826.3
+    },
+    {
+      "tickerExchange": "IBE.MC",
+      "name": "Iberdrola S.A.",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 1106191499254.88
+    },
+    {
+      "tickerExchange": "SNDK.US",
+      "name": "Sandisk Corporation",
+      "sector_eng": "Growth and innovation",
+      "marketValueDKK": 1096663997494.07
+    },
+    {
+      "tickerExchange": "DHR.US",
+      "name": "Danaher Corporation",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1093282415653.68
+    },
+    {
+      "tickerExchange": "SAN.MC",
+      "name": "Banco Santander",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1090477812830.52
+    },
+    {
+      "tickerExchange": "ABI.BR",
+      "name": "Anheuser Busch Inbev SA NV",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 1059188095632.3
+    },
+    {
+      "tickerExchange": "ACN.US",
+      "name": "Accenture plc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 1058281397800.14
+    },
+    {
+      "tickerExchange": "SU.PA",
+      "name": "Schneider Electric S.E.",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1043954734351.23
+    },
+    {
+      "tickerExchange": "ABBN.SW",
+      "name": "ABB Ltd",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 1036257171166.57
+    },
+    {
+      "tickerExchange": "TJX.US",
+      "name": "The TJX Companies Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 1033566335585.48
+    },
+    {
+      "tickerExchange": "ISRG.US",
+      "name": "Intuitive Surgical Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 1022063251868.88
+    },
+    {
+      "tickerExchange": "SCHW.US",
+      "name": "Charles Schwab Corp",
+      "sector_eng": "Financials",
+      "marketValueDKK": 1019708433262.18
+    },
+    {
+      "tickerExchange": "RMS.PA",
+      "name": "Hermes International SCA",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 1012670956920.82
+    },
+    {
+      "tickerExchange": "SCCO.US",
+      "name": "Southern Copper Corporation",
+      "sector_eng": "Materials",
+      "marketValueDKK": 1003825751208.76
+    },
+    {
+      "tickerExchange": "LMT.US",
+      "name": "Lockheed Martin Corporation",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 985356521124.66
+    },
+    {
+      "tickerExchange": "T.US",
+      "name": "AT&T Inc",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 965865355503.21
+    },
+    {
+      "tickerExchange": "UBSG.SW",
+      "name": "UBS Group AG",
+      "sector_eng": "Financials",
+      "marketValueDKK": 965209772960.46
+    },
+    {
+      "tickerExchange": "ETN.US",
+      "name": "Eaton Corporation PLC",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 962305697500.36
+    },
+    {
+      "tickerExchange": "BX.US",
+      "name": "Blackstone Group Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 948633442045.13
+    },
+    {
+      "tickerExchange": "VRTX.US",
+      "name": "Vertex Pharmaceuticals Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 948630150434.0
+    },
+    {
+      "tickerExchange": "UNA.AS",
+      "name": "Unilever PLC",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 943318043977.53
+    },
+    {
+      "tickerExchange": "ULVR.LSE",
+      "name": "Unilever PLC",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 940742493582.17
+    },
+    {
+      "tickerExchange": "DTE.XETRA",
+      "name": "Deutsche Telekom AG",
+      "sector_eng": "Communication Services",
+      "marketValueDKK": 932710537145.38
+    },
+    {
+      "tickerExchange": "CB.US",
+      "name": "Chubb Ltd",
+      "sector_eng": "Financials",
+      "marketValueDKK": 931676816998.4
+    },
+    {
+      "tickerExchange": "RR.LSE",
+      "name": "Rolls-Royce Holdings PLC",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 911517868672.8
+    },
+    {
+      "tickerExchange": "BA.US",
+      "name": "The Boeing Company",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 910395069779.15
+    },
+    {
+      "tickerExchange": "SPGI.US",
+      "name": "S&P Global Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 905761249342.26
+    },
+    {
+      "tickerExchange": "PGR.US",
+      "name": "Progressive Corp",
+      "sector_eng": "Financials",
+      "marketValueDKK": 897550435083.88
+    },
+    {
+      "tickerExchange": "INVE-B.ST",
+      "name": "Investor AB ser. B",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 892962303986.49
+    },
+    {
+      "tickerExchange": "UBER.US",
+      "name": "Uber Technologies Inc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 892529740618.14
+    },
+    {
+      "tickerExchange": "RIO.LSE",
+      "name": "Rio Tinto PLC",
+      "sector_eng": "Materials",
+      "marketValueDKK": 888938022704.48
+    },
+    {
+      "tickerExchange": "BATS.LSE",
+      "name": "British American Tobacco PLC",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 885144921287.69
+    },
+    {
+      "tickerExchange": "BP.LSE",
+      "name": "BP PLC",
+      "sector_eng": "Energy",
+      "marketValueDKK": 869595299491.16
+    },
+    {
+      "tickerExchange": "MO.US",
+      "name": "Altria Group",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 869231113535.49
+    },
+    {
+      "tickerExchange": "BBVA.MC",
+      "name": "Banco Bilbao Vizcaya Argentaria SA",
+      "sector_eng": "Financials",
+      "marketValueDKK": 865819749821.62
+    },
+    {
+      "tickerExchange": "AI.PA",
+      "name": "Air Liquide SA",
+      "sector_eng": "Materials",
+      "marketValueDKK": 862936880441.31
+    },
+    {
+      "tickerExchange": "BMY.US",
+      "name": "Bristol-Myers Squibb Company",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 855278357951.28
+    },
+    {
+      "tickerExchange": "SAF.PA",
+      "name": "Safran SA",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 852988810308.23
+    },
+    {
+      "tickerExchange": "COF.US",
+      "name": "Capital One Financial Corporation",
+      "sector_eng": "Financials",
+      "marketValueDKK": 841602756024.73
+    },
+    {
+      "tickerExchange": "PLD.US",
+      "name": "Prologis Inc",
+      "sector_eng": "Real Estate",
+      "marketValueDKK": 833137225924.61
+    },
+    {
+      "tickerExchange": "MDT.US",
+      "name": "Medtronic PLC",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 826974287534.49
+    },
+    {
+      "tickerExchange": "ENR.XETRA",
+      "name": "Siemens Energy AG",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 807216653199.62
+    },
+    {
+      "tickerExchange": "BMO.TO",
+      "name": "Bank of Montreal",
+      "sector_eng": "Financials",
+      "marketValueDKK": 796925290603.72
+    },
+    {
+      "tickerExchange": "SBUX.US",
+      "name": "Starbucks Corporation",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 791522648116.43
+    },
+    {
+      "tickerExchange": "CFR.SW",
+      "name": "Compagnie Financière Richemont SA",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 791281705506.1
+    },
+    {
+      "tickerExchange": "LOW.US",
+      "name": "Lowe's Companies Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 785531751268.35
+    },
+    {
+      "tickerExchange": "ADP.US",
+      "name": "Automatic Data Processing Inc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 776802727696.79
+    },
+    {
+      "tickerExchange": "MCK.US",
+      "name": "McKesson Corporation",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 776550480563.4
+    },
+    {
+      "tickerExchange": "CNQ.TO",
+      "name": "Canadian Natural Resources Ltd",
+      "sector_eng": "Energy",
+      "marketValueDKK": 774796844051.72
+    },
+    {
+      "tickerExchange": "CVS.US",
+      "name": "CVS Health Corp",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 772992029484.65
+    },
+    {
+      "tickerExchange": "EQNR.OL",
+      "name": "Equinor ASA",
+      "sector_eng": "Energy",
+      "marketValueDKK": 772161743169.12
+    },
+    {
+      "tickerExchange": "BKNG.US",
+      "name": "Booking Holdings Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 768677111306.65
+    },
+    {
+      "tickerExchange": "BNS.TO",
+      "name": "Bank of Nova Scotia",
+      "sector_eng": "Financials",
+      "marketValueDKK": 765522241458.5
+    },
+    {
+      "tickerExchange": "PH.US",
+      "name": "Parker-Hannifin Corporation",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 759942656576.72
+    },
+    {
+      "tickerExchange": "ZURN.SW",
+      "name": "Zurich Insurance Group AG",
+      "sector_eng": "Financials",
+      "marketValueDKK": 758527514815.17
+    },
+    {
+      "tickerExchange": "PDD.US",
+      "name": "PDD Holdings Inc.",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 749326387760.33
+    },
+    {
+      "tickerExchange": "SYK.US",
+      "name": "Stryker Corporation",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 744071220861.34
+    },
+    {
+      "tickerExchange": "NEM.US",
+      "name": "Newmont Goldcorp Corp",
+      "sector_eng": "Materials",
+      "marketValueDKK": 741927668829.39
+    },
+    {
+      "tickerExchange": "ENB.TO",
+      "name": "Enbridge Inc",
+      "sector_eng": "Energy",
+      "marketValueDKK": 738240949992.06
+    },
+    {
+      "tickerExchange": "NOW.US",
+      "name": "ServiceNow Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 730659990169.19
+    },
+    {
+      "tickerExchange": "CME.US",
+      "name": "CME Group Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 726630125515.57
+    },
+    {
+      "tickerExchange": "SNOW.US",
+      "name": "SNOWFLAKE INC",
+      "sector_eng": "Technology",
+      "marketValueDKK": 723154074435.58
+    },
+    {
+      "tickerExchange": "SO.US",
+      "name": "Southern Company",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 721918513335.5
+    },
+    {
+      "tickerExchange": "SAN.PA",
+      "name": "Sanofi SA",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 714111037328.0
+    },
+    {
+      "tickerExchange": "CM.TO",
+      "name": "Canadian Imperial Bank Of Commerce",
+      "sector_eng": "Financials",
+      "marketValueDKK": 709066544355.97
+    },
+    {
+      "tickerExchange": "BNP.PA",
+      "name": "BNP Paribas SA",
+      "sector_eng": "Financials",
+      "marketValueDKK": 701690676611.83
+    },
+    {
+      "tickerExchange": "MAR.US",
+      "name": "Marriott International Inc",
+      "sector_eng": "Consumer Discretionary",
+      "marketValueDKK": 697297426618.78
+    },
+    {
+      "tickerExchange": "GD.US",
+      "name": "General Dynamics Corporation",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 674251595271.37
+    },
+    {
+      "tickerExchange": "EQIX.US",
+      "name": "Equinix Inc",
+      "sector_eng": "Real Estate",
+      "marketValueDKK": 671986802229.25
+    },
+    {
+      "tickerExchange": "FTNT.US",
+      "name": "Fortinet Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 669541409456.13
+    },
+    {
+      "tickerExchange": "NET.US",
+      "name": "Cloudflare",
+      "sector_eng": "Technology",
+      "marketValueDKK": 669355762588.06
+    },
+    {
+      "tickerExchange": "GSK.LSE",
+      "name": "GlaxoSmithKline PLC",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 666670141409.62
+    },
+    {
+      "tickerExchange": "DUK.US",
+      "name": "Duke Energy Corporation",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 665168120040.65
+    },
+    {
+      "tickerExchange": "HCA.US",
+      "name": "HCA Holdings Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 661950844456.14
+    },
+    {
+      "tickerExchange": "ABNB.US",
+      "name": "Airbnb Inc.",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 659195327053.82
+    },
+    {
+      "tickerExchange": "ADBE.US",
+      "name": "Adobe Systems Incorporated",
+      "sector_eng": "Technology",
+      "marketValueDKK": 652198074961.1
+    },
+    {
+      "tickerExchange": "BNY.US",
+      "name": "Bank of New York Mellon",
+      "sector_eng": "Financials",
+      "marketValueDKK": 646114202633.01
+    },
+    {
+      "tickerExchange": "CSX.US",
+      "name": "CSX Corporation",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 644969971207.37
+    },
+    {
+      "tickerExchange": "CS.PA",
+      "name": "AXA SA",
+      "sector_eng": "Financials",
+      "marketValueDKK": 644273941454.07
+    },
+    {
+      "tickerExchange": "ICE.US",
+      "name": "Intercontinental Exchange Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 631931789777.31
+    },
+    {
+      "tickerExchange": "EL.PA",
+      "name": "EssilorLuxottica S. A.",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 631468291879.98
+    },
+    {
+      "tickerExchange": "CEG.US",
+      "name": "Constellation Energy Corp",
+      "sector_eng": "Utilities",
+      "marketValueDKK": 622555800036.97
+    },
+    {
+      "tickerExchange": "WM.US",
+      "name": "Waste Management Inc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 621649674351.41
+    },
+    {
+      "tickerExchange": "MNST.US",
+      "name": "Monster Beverage Corp",
+      "sector_eng": "Consumer Staples",
+      "marketValueDKK": 621071338274.82
+    },
+    {
+      "tickerExchange": "USB.US",
+      "name": "U.S. Bancorp",
+      "sector_eng": "Financials",
+      "marketValueDKK": 620298852001.38
+    },
+    {
+      "tickerExchange": "UPS.US",
+      "name": "United Parcel Service Inc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 616755871494.96
+    },
+    {
+      "tickerExchange": "EMR.US",
+      "name": "Emerson Electric Company",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 616129258455.04
+    },
+    {
+      "tickerExchange": "ATCO-A.ST",
+      "name": "Atlas Copco AB Series A",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 612253155319.47
+    },
+    {
+      "tickerExchange": "INTU.US",
+      "name": "Intuit Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 610423524851.71
+    },
+    {
+      "tickerExchange": "ELV.US",
+      "name": "Elevance Health Inc",
+      "sector_eng": "Health Care",
+      "marketValueDKK": 610080374390.78
+    },
+    {
+      "tickerExchange": "WMB.US",
+      "name": "Williams Companies Inc",
+      "sector_eng": "Energy",
+      "marketValueDKK": 609023767216.13
+    },
+    {
+      "tickerExchange": "PNC.US",
+      "name": "PNC Financial Services Group Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 606165496686.18
+    },
+    {
+      "tickerExchange": "JCI.US",
+      "name": "Johnson Controls International PLC",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 604544542782.26
+    },
+    {
+      "tickerExchange": "CDNS.US",
+      "name": "Cadence Design Systems Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 602485201135.21
+    },
+    {
+      "tickerExchange": "MMM.US",
+      "name": "3M Company",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 602116321247.23
+    },
+    {
+      "tickerExchange": "MMC.US",
+      "name": "Marsh & McLennan Companies Inc",
+      "sector_eng": "Financials",
+      "marketValueDKK": 601504630177.79
+    },
+    {
+      "tickerExchange": "TT.US",
+      "name": "Trane Technologies plc",
+      "sector_eng": "Industrials",
+      "marketValueDKK": 601018294632.45
+    },
+    {
+      "tickerExchange": "SNPS.US",
+      "name": "Synopsys Inc",
+      "sector_eng": "Technology",
+      "marketValueDKK": 600108328733.9
+    },
+    {
+      "tickerExchange": "INGA.AS",
+      "name": "ING Groep NV",
+      "sector_eng": "Financials",
+      "marketValueDKK": 600034918028.78
+    },
+    {
+      "tickerExchange": "NAB.AU",
+      "name": "National Australia Bank Ltd",
+      "sector_eng": "Financials",
+      "marketValueDKK": 598749500320.83
+    },
+    {
+      "tickerExchange": "MRNA.US",
+      "name": "Moderna Inc",
+      "sector_eng": "Growth and Innovation",
+      "marketValueDKK": 592791241759.13
+    }
+  ]
+}
