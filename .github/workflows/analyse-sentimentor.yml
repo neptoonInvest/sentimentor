@@ -1,0 +1,50 @@
+name: SentiMentor OLS Analysis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentimentor-ols-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyse-sentimentor:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install numpy scipy
+
+      - name: Run OLS analysis
+        run: |
+          python scripts/analyse_sentimentor.py
+
+      - name: Commit and push analysis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add beta_analysis.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update SentiMentor OLS analysis"
+            git push origin main
+          fi
