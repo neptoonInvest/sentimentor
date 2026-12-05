@@ -1,0 +1,53 @@
+name: SentiMentor Daily Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentimentor-daily-update
+  cancel-in-progress: false
+
+jobs:
+  update-sentimentor:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Build daily return database
+        env:
+          EODHD_TOKEN: ${{ secrets.EODHD_TOKEN }}
+        run: |
+          python scripts/update_sentimentor.py
+
+      - name: Commit and push JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add daily_history.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update SentiMentor daily history"
+            git push origin main
+          fi
