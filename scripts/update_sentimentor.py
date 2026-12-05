@@ -58,7 +58,7 @@ def fetch_daily_returns(ticker):
 
     prices = prices[-(TRADING_DAYS + 1):]
 
-    if len(prices) < TRADING_DAYS + 1:
+    if len(prices) < 101:
         raise ValueError(
             f"{ticker}: Insufficient price history "
             f"({len(prices)} observations)"
