@@ -89,8 +89,7 @@ def fetch_daily_returns(ticker):
 # =====================================================
 
 def build_daily_history():
-
-    with open("instruments.json", encoding="utf-8") as f:
+with open("universe.json", encoding="utf-8") as f:
         universe = json.load(f)
 
     benchmark = universe["benchmark"]
