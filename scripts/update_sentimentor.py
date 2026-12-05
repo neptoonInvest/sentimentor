@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 EODHD_TOKEN = os.environ["EODHD_TOKEN"]
 
-TRADING_DAYS = 100
+TRADING_DAYS = 125
 
 EODHD_URL = "https://eodhd.com/api/eod"
 
@@ -19,7 +19,7 @@ EODHD_URL = "https://eodhd.com/api/eod"
 def fetch_daily_returns(ticker):
 
     start_date = (
-        datetime.now(timezone.utc) - timedelta(days=180)
+        datetime.now(timezone.utc) - timedelta(days=250)
     ).strftime("%Y-%m-%d")
 
     response = requests.get(
