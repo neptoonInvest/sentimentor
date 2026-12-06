@@ -39,6 +39,30 @@ def load_data():
 
         raise ValueError("Unresolved instrument NAV errors")
 
+    if instrument_data.get("referenceCurrency") != "EUR":
+
+        raise ValueError("Instrument currency mismatch")
+
+    if instrument_data.get("fxAdjustment") != "USD-only":
+
+        raise ValueError("Instrument FX adjustment mismatch")
+
+    columns = instrument_data["columns"]
+
+    required_columns = [
+        "date",
+        "retDailyAdjClose_EUR",
+        "navEUR"
+    ]
+
+    for column in required_columns:
+
+        if column not in columns:
+
+            raise ValueError(
+                f"Missing instrument column: {column}"
+            )
+
     instruments = instrument_data["objInstruments"]
 
     return portfolios, instruments, instrument_data
@@ -48,7 +72,11 @@ def load_data():
 # 02 · CALCULATE MODEL NAV
 # =====================================================
 
-def calculate_model_nav(portfolio, instruments):
+def calculate_model_nav(
+    portfolio,
+    instruments,
+    columns
+):
 
     model_no = portfolio["modelNo"]
 
@@ -58,8 +86,21 @@ def calculate_model_nav(portfolio, instruments):
 
         raise ValueError(f"Model {model_no}: No holdings")
 
+    idx_date = columns.index("date")
+
+    idx_return = columns.index(
+        "retDailyAdjClose_EUR"
+    )
+
+    idx_nav = columns.index("navEUR")
+
     weights = {}
     histories = {}
+
+
+    # -------------------------------------------------
+    # VALIDATE HOLDINGS AND EXTRACT DAILY EUR RETURNS
+    # -------------------------------------------------
 
     for holding in holdings:
 
@@ -89,31 +130,67 @@ def calculate_model_nav(portfolio, instruments):
 
         series = instruments[ticker]
 
-        history = dict(series)
-
-        if len(history) != len(series):
+        if not series:
 
             raise ValueError(
-                f"{ticker}: Duplicate history dates"
+                f"{ticker}: Empty instrument history"
             )
 
-        if history.get(BASE_DATE) != BASE_NAV:
+        if series[0][idx_date] != BASE_DATE:
+
+            raise ValueError(
+                f"{ticker}: Invalid base date"
+            )
+
+        if series[0][idx_nav] != BASE_NAV:
 
             raise ValueError(
                 f"{ticker}: Invalid base NAV"
             )
 
-        for date, nav in history.items():
+        history = {}
 
-            if not math.isfinite(nav) or nav <= 0:
+        for row in series:
+
+            date = row[idx_date]
+
+            daily_return = float(
+                row[idx_return]
+            )
+
+            if date in history:
 
                 raise ValueError(
-                    f"{ticker}: Invalid NAV on {date}"
+                    f"{ticker}: Duplicate date {date}"
                 )
+
+            if (
+                not math.isfinite(daily_return)
+                or daily_return <= -1.0
+            ):
+
+                raise ValueError(
+                    f"{ticker}: Invalid return on {date}"
+                )
+
+            history[date] = daily_return
+
+        if history[BASE_DATE] != 0.0:
+
+            raise ValueError(
+                f"{ticker}: Invalid base return"
+            )
 
         histories[ticker] = history
 
-    total_weight = sum(weights.values())
+
+    # -------------------------------------------------
+    # VALIDATE FIXED WEIGHTS
+    # -------------------------------------------------
+
+    total_weight = math.fsum(
+        weights.values()
+    )
 
     if not math.isclose(
         total_weight,
@@ -129,15 +206,29 @@ def calculate_model_nav(portfolio, instruments):
 
 
     # -------------------------------------------------
-    # UNION OF CONSTITUENT TRADING DATES
+    # VALIDATE COMMON VALUATION CALENDAR
     # -------------------------------------------------
 
-    dates = sorted({
+    first_ticker = next(iter(histories))
+
+    common_dates = set(
+        histories[first_ticker].keys()
+    )
+
+    for ticker, history in histories.items():
+
+        if set(history.keys()) != common_dates:
+
+            raise ValueError(
+                f"Model {model_no}: "
+                f"Calendar mismatch for {ticker}"
+            )
+
+    dates = sorted([
         date
-        for history in histories.values()
-        for date in history
+        for date in common_dates
         if date > BASE_DATE
-    })
+    ])
 
     if not dates:
 
@@ -147,18 +238,13 @@ def calculate_model_nav(portfolio, instruments):
 
 
     # -------------------------------------------------
-    # INITIALIZE MODEL
+    # INITIALIZE MODEL NAV
     # -------------------------------------------------
-
-    previous_navs = {
-        ticker: BASE_NAV
-        for ticker in weights
-    }
 
     model_nav = BASE_NAV
 
     model_history = [
-        [BASE_DATE, BASE_NAV]
+        [BASE_DATE, 0.0, BASE_NAV]
     ]
 
 
@@ -168,33 +254,28 @@ def calculate_model_nav(portfolio, instruments):
 
     for date in dates:
 
-        model_return = 0.0
-
-        for ticker, weight in weights.items():
-
-            previous_nav = previous_navs[ticker]
-
-            current_nav = histories[ticker].get(
-                date,
-                previous_nav
-            )
-
-            daily_return = (
-                current_nav / previous_nav - 1
-            )
-
-            model_return += (
-                weight * daily_return
-            )
-
-            previous_navs[ticker] = current_nav
+        model_return = math.fsum(
+            weight * histories[ticker][date]
+            for ticker, weight in weights.items()
+        )
 
         model_nav *= (
             1 + model_return
         )
 
+        if (
+            not math.isfinite(model_nav)
+            or model_nav <= 0
+        ):
+
+            raise ValueError(
+                f"Model {model_no}: "
+                f"Invalid NAV on {date}"
+            )
+
         model_history.append([
             date,
+            model_return,
             model_nav
         ])
 
@@ -205,9 +286,14 @@ def calculate_model_nav(portfolio, instruments):
 # 03 · BUILD MODEL NAV DATABASE
 # =====================================================
 
-def build_model_nav(portfolios, instruments):
+def build_model_nav(
+    portfolios,
+    instruments,
+    columns
+):
 
     objModels = {}
+    objReferences = {}
 
     total = len(portfolios)
 
@@ -222,6 +308,8 @@ def build_model_nav(portfolios, instruments):
             "Expected modelNo 0–25"
         )
 
+    common_calendar = None
+
     for i, portfolio in enumerate(
         portfolios,
         start=1
@@ -231,29 +319,100 @@ def build_model_nav(portfolios, instruments):
 
         history = calculate_model_nav(
             portfolio,
-            instruments
+            instruments,
+            columns
         )
 
+        calendar = [
+            row[0]
+            for row in history
+        ]
+
+        if common_calendar is None:
+
+            common_calendar = calendar
+
+        elif calendar != common_calendar:
+
+            raise ValueError(
+                f"Model {model_no}: "
+                "Model valuation calendar mismatch"
+            )
+
         objModels[str(model_no)] = history
+
+        last_date = history[-1][0]
+
+        last_return = history[-1][1]
+
+        last_nav = history[-1][2]
+
+        objReferences[str(model_no)] = {
+            "lastValuationDate": last_date,
+            "lastDailyReturnEUR": last_return,
+            "lastNAVEUR": last_nav,
+            "totalReturnEUR": (
+                last_nav / BASE_NAV - 1
+            )
+        }
 
         print(
             f"[{i}/{total}] "
             f"Model {model_no} · "
             f"{portfolio['modelLabel']} · "
             f"{len(history)} observations · "
-            f"NAV {history[-1][1]:.2f}",
+            f"NAV EUR {last_nav:.2f} · "
+            f"Daily {last_return * 100:+.2f}%",
             flush=True
         )
 
     print("\nMODEL NAV SUMMARY")
     print(f"Requested: {total}")
     print(f"Successful: {len(objModels)}")
+    print(f"Last valuation date: {common_calendar[-1]}")
 
-    return objModels
+    return objModels, objReferences
 
 
 # =====================================================
-# 04 · MAIN
+# 04 · EXTRACT BENCHMARK HISTORY
+# =====================================================
+
+def build_benchmark_history(
+    instruments,
+    columns,
+    benchmark
+):
+
+    if benchmark not in instruments:
+
+        raise ValueError(
+            "Benchmark history unavailable"
+        )
+
+    idx_date = columns.index("date")
+
+    idx_return = columns.index(
+        "retDailyAdjClose_EUR"
+    )
+
+    idx_nav = columns.index("navEUR")
+
+    history = []
+
+    for row in instruments[benchmark]:
+
+        history.append([
+            row[idx_date],
+            row[idx_return],
+            row[idx_nav]
+        ])
+
+    return history
+
+
+# =====================================================
+# 05 · MAIN · ONE-TIME INITIALIZATION
 # =====================================================
 
 if __name__ == "__main__":
@@ -271,24 +430,66 @@ if __name__ == "__main__":
         load_data()
     )
 
-    models = build_model_nav(
+    columns = instrument_data["columns"]
+
+    models, references = build_model_nav(
         portfolios,
-        instruments
+        instruments,
+        columns
     )
 
+    benchmark = instrument_data["benchmark"]
+
+    benchmark_history = build_benchmark_history(
+        instruments,
+        columns,
+        benchmark
+    )
+
+    benchmark_dates = [
+        row[0]
+        for row in benchmark_history
+    ]
+
+    model_dates = [
+        row[0]
+        for row in models["0"]
+    ]
+
+    if benchmark_dates != model_dates:
+
+        raise ValueError(
+            "Benchmark valuation calendar mismatch"
+        )
+
     output = {
-        "version": "1.0",
+        "version": "2.0",
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "instrumentDataUpdatedAt": instrument_data["updatedAt"],
         "baseDate": BASE_DATE,
         "baseNAV": BASE_NAV,
         "frequency": "daily",
         "priceField": "adjusted_close",
-        "currencyBasis": "local",
+        "referenceCurrency": "EUR",
+        "fxAdjustment": "USD-only",
         "weightMethod": "fixed",
         "rebalanceFrequency": "daily",
-        "benchmark": instrument_data["benchmark"],
+        "lastValuationDate": model_dates[-1],
+
+        "columns": [
+            "date",
+            "retDailyAdjClose_EUR",
+            "navEUR"
+        ],
+
+        "benchmark": benchmark,
+
+        "objBenchmark": {
+            benchmark: benchmark_history
+        },
+
         "objModels": models,
+        "objReferences": references,
         "errors": {}
     }
 
