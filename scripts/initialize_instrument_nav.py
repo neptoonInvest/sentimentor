@@ -18,6 +18,7 @@ INPUT_FILE = "systemFixedPortfolios.json"
 OUTPUT_FILE = "systemInstrumentNAV.json"
 
 BENCHMARK = "EUNL.XETRA"
+FX_TICKER = "EURUSD.FOREX"
 
 
 # =====================================================
@@ -57,10 +58,10 @@ def load_tickers():
 
 
 # =====================================================
-# 02 · FETCH DAILY ADJUSTED PRICES
+# 02 · FETCH EODHD DATA
 # =====================================================
 
-def fetch_daily_prices(ticker):
+def fetch_eod_data(ticker):
 
     start_date = (
         datetime.strptime(BASE_DATE, "%Y-%m-%d")
@@ -92,6 +93,81 @@ def fetch_daily_prices(ticker):
             f"{ticker}: Invalid EODHD response"
         )
 
+    return data
+
+
+# =====================================================
+# 03 · FETCH EURUSD HISTORY
+# =====================================================
+
+def fetch_currency_history():
+
+    data = fetch_eod_data(FX_TICKER)
+
+    prices = {}
+
+    for row in data:
+
+        date = row.get("date")
+        close = row.get("close")
+
+        if date is None or close is None:
+            continue
+
+        close = float(close)
+
+        if not math.isfinite(close) or close <= 0:
+            continue
+
+        prices[date] = close
+
+    base_dates = sorted([
+        date
+        for date in prices
+        if date <= BASE_DATE
+    ])
+
+    if not base_dates:
+
+        raise ValueError(
+            "EURUSD: No price available at base date"
+        )
+
+    base_price_date = base_dates[-1]
+
+    history = {
+        BASE_DATE: prices[base_price_date]
+    }
+
+    for date, close in sorted(prices.items()):
+
+        if date > BASE_DATE:
+
+            history[date] = close
+
+    if len(history) < 2:
+
+        raise ValueError(
+            "EURUSD: Insufficient currency history"
+        )
+
+    print("\nEURUSD HISTORY")
+    print(f"Base price date: {base_price_date}")
+    print(f"Base EURUSD: {history[BASE_DATE]}")
+    print(f"Observations: {len(history)}")
+    print(f"Latest EURUSD: {list(history.values())[-1]}")
+
+    return history
+
+
+# =====================================================
+# 04 · FETCH DAILY INSTRUMENT PRICES
+# =====================================================
+
+def fetch_daily_prices(ticker):
+
+    data = fetch_eod_data(ticker)
+
     prices = {}
 
     for row in data:
@@ -100,30 +176,32 @@ def fetch_daily_prices(ticker):
         adjusted_close = row.get("adjusted_close")
         raw_close = row.get("close")
 
-        if date is None or adjusted_close is None:
+        if (
+            date is None
+            or adjusted_close is None
+            or raw_close is None
+        ):
             continue
 
         adjusted_close = float(adjusted_close)
+        raw_close = float(raw_close)
 
-        if not math.isfinite(adjusted_close):
+        if (
+            not math.isfinite(adjusted_close)
+            or adjusted_close <= 0
+        ):
             continue
 
-        if adjusted_close <= 0:
+        if (
+            not math.isfinite(raw_close)
+            or raw_close <= 0
+        ):
             continue
-
-        if raw_close is not None:
-
-            raw_close = float(raw_close)
-
-            if not math.isfinite(raw_close) or raw_close <= 0:
-                raw_close = None
 
         prices[date] = {
             "adjustedClose": adjusted_close,
             "close": raw_close
         }
-
-    prices = sorted(prices.items())
 
     if not prices:
 
@@ -135,74 +213,218 @@ def fetch_daily_prices(ticker):
 
 
 # =====================================================
-# 03 · INITIALIZE INSTRUMENT NAV
+# 05 · INITIALIZE INSTRUMENT NAV
 # =====================================================
 
-def calculate_instrument_nav(ticker, prices):
+def calculate_instrument_nav(
+    ticker,
+    prices,
+    currency_history,
+    valuation_dates
+):
 
-    base_prices = [
-        (date, row)
-        for date, row in prices
+    is_usd = ticker.endswith(".US")
+
+    base_dates = sorted([
+        date
+        for date in prices
         if date <= BASE_DATE
-    ]
+    ])
 
-    if not base_prices:
+    if not base_dates:
 
         raise ValueError(
             f"{ticker}: No price available at base date"
         )
 
-    base_price_date, base_row = base_prices[-1]
+    base_price_date = base_dates[-1]
+    base_row = prices[base_price_date]
 
-    base_price = base_row["adjustedClose"]
+    previous_adj_close = base_row["adjustedClose"]
+    previous_close = base_row["close"]
+
+    previous_eurusd = currency_history[BASE_DATE]
+
+    nav_local = BASE_NAV
+    nav_eur = BASE_NAV
+
+    last_price_date = base_price_date
+    last_fx_date = BASE_DATE
 
     history = [
-        [BASE_DATE, BASE_NAV]
+        [
+            BASE_DATE,
+            previous_close,
+            previous_adj_close,
+            0.0,
+            0.0,
+            0.0,
+            nav_local,
+            nav_eur
+        ]
     ]
 
-    for date, row in prices:
+
+    # -------------------------------------------------
+    # DAILY RETURN AND NAV CALCULATION
+    # -------------------------------------------------
+
+    for date in valuation_dates:
 
         if date <= BASE_DATE:
             continue
 
-        nav = (
-            BASE_NAV
-            * row["adjustedClose"]
-            / base_price
+        current_close = previous_close
+        current_adj_close = previous_adj_close
+        current_eurusd = previous_eurusd
+
+
+        # ---------------------------------------------
+        # LOCAL STOCK PRICE
+        # ---------------------------------------------
+
+        if date in prices:
+
+            current_close = prices[date]["close"]
+
+            current_adj_close = (
+                prices[date]["adjustedClose"]
+            )
+
+            last_price_date = date
+
+
+        # ---------------------------------------------
+        # EURUSD EXCHANGE RATE
+        # ---------------------------------------------
+
+        if date in currency_history:
+
+            current_eurusd = currency_history[date]
+
+            last_fx_date = date
+
+
+        # ---------------------------------------------
+        # LOCAL ADJUSTED RETURN
+        # ---------------------------------------------
+
+        ret_daily_local = (
+            current_adj_close
+            / previous_adj_close
+            - 1
         )
+
+
+        # ---------------------------------------------
+        # USD-ONLY FX ADJUSTMENT
+        # ---------------------------------------------
+
+        fx_factor = 1.0
+
+        if is_usd:
+
+            fx_factor = (
+                previous_eurusd
+                / current_eurusd
+            )
+
+        ret_daily_fx = fx_factor - 1
+
+
+        # ---------------------------------------------
+        # TOTAL EUR-ADJUSTED RETURN
+        # ---------------------------------------------
+
+        ret_daily_eur = (
+            (1 + ret_daily_local)
+            * fx_factor
+            - 1
+        )
+
+
+        # ---------------------------------------------
+        # COMPOUND NAV
+        # ---------------------------------------------
+
+        nav_local *= (
+            1 + ret_daily_local
+        )
+
+        nav_eur *= (
+            1 + ret_daily_eur
+        )
+
+
+        # ---------------------------------------------
+        # STORE DAILY OBSERVATION
+        # ---------------------------------------------
 
         history.append([
             date,
-            nav
+            current_close,
+            current_adj_close,
+            ret_daily_local,
+            ret_daily_fx,
+            ret_daily_eur,
+            nav_local,
+            nav_eur
         ])
 
-    last_date, last_row = prices[-1]
+
+        # ---------------------------------------------
+        # UPDATE REFERENCES
+        # ---------------------------------------------
+
+        previous_close = current_close
+
+        previous_adj_close = current_adj_close
+
+        previous_eurusd = current_eurusd
+
+
+    # -------------------------------------------------
+    # FINAL INSTRUMENT REFERENCES
+    # -------------------------------------------------
 
     reference = {
+        "isUSD": is_usd,
         "basePriceDate": base_price_date,
-        "baseAdjustedClose": base_price,
-        "lastPriceDate": last_date,
-        "lastAdjustedClose": last_row["adjustedClose"],
-        "lastClose": last_row["close"],
-        "lastNAV": history[-1][1]
+        "baseAdjustedClose": base_row["adjustedClose"],
+        "lastPriceDate": last_price_date,
+        "lastAdjustedClose": previous_adj_close,
+        "lastClose": previous_close,
+        "lastFXDate": last_fx_date,
+        "lastEURUSD": previous_eurusd,
+        "lastValuationDate": history[-1][0],
+        "lastNAVLocal": nav_local,
+        "lastNAVEUR": nav_eur
     }
 
     return history, reference
 
 
 # =====================================================
-# 04 · BUILD INSTRUMENT NAV DATABASE
+# 06 · BUILD INSTRUMENT NAV DATABASE
 # =====================================================
 
 def build_instrument_nav():
 
     tickers = load_tickers()
 
+    currency_history = fetch_currency_history()
+
+    objPrices = {}
     objInstruments = {}
     objReferences = {}
     errors = {}
 
     total = len(tickers)
+
+
+    # -------------------------------------------------
+    # FETCH ALL INSTRUMENT HISTORIES
+    # -------------------------------------------------
 
     for i, ticker in enumerate(tickers, start=1):
 
@@ -210,20 +432,11 @@ def build_instrument_nav():
 
             prices = fetch_daily_prices(ticker)
 
-            history, reference = (
-                calculate_instrument_nav(
-                    ticker,
-                    prices
-                )
-            )
-
-            objInstruments[ticker] = history
-            objReferences[ticker] = reference
+            objPrices[ticker] = prices
 
             print(
                 f"[{i}/{total}] {ticker} "
-                f"OK · {len(history)} observations "
-                f"· NAV {history[-1][1]:.2f}",
+                f"FETCHED · {len(prices)} prices",
                 flush=True
             )
 
@@ -242,6 +455,78 @@ def build_instrument_nav():
                 flush=True
             )
 
+
+    # -------------------------------------------------
+    # COMMON VALUATION CALENDAR
+    # -------------------------------------------------
+
+    valuation_dates = set(currency_history.keys())
+
+    for prices in objPrices.values():
+
+        valuation_dates.update(prices.keys())
+
+    valuation_dates = sorted([
+        date
+        for date in valuation_dates
+        if date > BASE_DATE
+    ])
+
+    print(
+        f"\nCommon valuation dates: "
+        f"{len(valuation_dates)}"
+    )
+
+
+    # -------------------------------------------------
+    # CALCULATE ALL INSTRUMENT NAV SERIES
+    # -------------------------------------------------
+
+    for ticker, prices in objPrices.items():
+
+        try:
+
+            history, reference = (
+                calculate_instrument_nav(
+                    ticker,
+                    prices,
+                    currency_history,
+                    valuation_dates
+                )
+            )
+
+            objInstruments[ticker] = history
+
+            objReferences[ticker] = reference
+
+            print(
+                f"{ticker} OK "
+                f"· NAV LOCAL "
+                f"{reference['lastNAVLocal']:.2f} "
+                f"· NAV EUR "
+                f"{reference['lastNAVEUR']:.2f}",
+                flush=True
+            )
+
+        except Exception as e:
+
+            message = str(e).replace(
+                EODHD_TOKEN,
+                "[REDACTED]"
+            )
+
+            errors[ticker] = message
+
+            print(
+                f"{ticker} ERROR: {message}",
+                flush=True
+            )
+
+
+    # -------------------------------------------------
+    # VALIDATION
+    # -------------------------------------------------
+
     if BENCHMARK not in objInstruments:
 
         raise RuntimeError(
@@ -253,11 +538,23 @@ def build_instrument_nav():
     print(f"Successful: {len(objInstruments)}")
     print(f"Failed: {len(errors)}")
 
-    return objInstruments, objReferences, errors
+    if errors:
+
+        raise RuntimeError(
+            "Unresolved instrument errors. "
+            "NAV initialization aborted."
+        )
+
+    return (
+        objInstruments,
+        objReferences,
+        currency_history,
+        errors
+    )
 
 
 # =====================================================
-# 05 · MAIN · ONE-TIME INITIALIZATION
+# 07 · MAIN · ONE-TIME INITIALIZATION
 # =====================================================
 
 if __name__ == "__main__":
@@ -271,19 +568,56 @@ if __name__ == "__main__":
             "Initialization aborted to protect NAV history."
         )
 
-    instruments, references, errors = (
-        build_instrument_nav()
-    )
+    try:
+
+        (
+            instruments,
+            references,
+            currency_history,
+            errors
+        ) = build_instrument_nav()
+
+    except Exception as e:
+
+        message = str(e).replace(
+            EODHD_TOKEN,
+            "[REDACTED]"
+        )
+
+        raise RuntimeError(message) from None
 
     output = {
-        "version": "1.0",
+        "version": "2.0",
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "baseDate": BASE_DATE,
         "baseNAV": BASE_NAV,
         "frequency": "daily",
         "priceField": "adjusted_close",
-        "currencyBasis": "local",
+        "referenceCurrency": "EUR",
+        "fxAdjustment": "USD-only",
+        "fxTicker": FX_TICKER,
+        "fxQuoteConvention": "USD per EUR",
         "benchmark": BENCHMARK,
+
+        "columns": [
+            "date",
+            "priceLocal",
+            "adjCloseLocal",
+            "retDailyAdjClose_Local",
+            "retDailyEUR_FX",
+            "retDailyAdjClose_EUR",
+            "navLocal",
+            "navEUR"
+        ],
+
+        "objCurrencies": {
+            FX_TICKER: [
+                [date, close]
+                for date, close
+                in currency_history.items()
+            ]
+        },
+
         "objInstruments": instruments,
         "objReferences": references,
         "errors": errors
