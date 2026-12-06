@@ -214,7 +214,7 @@
         },
         {
           "instrumentName": "Emerson Electric",
-          "tickerExchange": "GEV.US",
+          "tickerExchange": "EMR.US",
           "weight": 0.25
         },
         {
@@ -696,8 +696,8 @@
   "imagePath": null,
 "arrayFallbacks": [
   {
-    "instrumentName": "Core Scientific Inc",
-    "tickerExchange": "CORZ.US"
+    "instrumentName": "Marathon Digital (MARA Holdings)",
+    "tickerExchange": "MARA.US"
   },
   {
     "instrumentName": "Credo Technology",
