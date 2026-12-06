@@ -8,7 +8,16 @@
       "descriptionLong": "The companies building the intelligence of tomorrow.",
       "descriptionLong_da": "Virksomhederne, der bygger fremtidens kunstige intelligens.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+    "arrayFallbacks": [
+  {
+    "instrumentName": "Micron Technology",
+    "tickerExchange": "MU.US"
+  },
+  {
+    "instrumentName": "Arista Networks",
+    "tickerExchange": "ANET.US"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "NVIDIA Corporation",
@@ -44,7 +53,16 @@
       "descriptionLong": "From electric vehicles and autonomous robots to the machinery that builds our physical world.",
       "descriptionLong_da": "Fra elbiler og autonome robotter til maskinerne, der bygger vores fysiske verden.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+     "arrayFallbacks": [
+  {
+    "instrumentName": "Deere & Company",
+    "tickerExchange": "DE.US"
+  },
+  {
+    "instrumentName": "ABB Ltd",
+    "tickerExchange": "ABBN.SW"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "Tesla Inc",
@@ -80,7 +98,16 @@
       "descriptionLong": "The emerging commercial economy of space travel, satellite communication and future aviation.",
       "descriptionLong_da": "Den nye kommercielle økonomi inden for rumfart, satellitkommunikation og fremtidens luftfart.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+  "arrayFallbacks": [
+  {
+    "instrumentName": "Joby Aviation Inc",
+    "tickerExchange": "JOBY.US"
+  },
+  {
+    "instrumentName": "GE Aerospace",
+    "tickerExchange": "GE.US"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "Rocket Lab USA Inc",
@@ -117,7 +144,16 @@
       "descriptionLong": "Companies challenging traditional ideas about money, commerce and financial ownership.",
       "descriptionLong_da": "Virksomheder, der udfordrer traditionelle forestillinger om penge, handel og finansielt ejerskab.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+      "arrayFallbacks": [
+  {
+    "instrumentName": "Core Scientific Inc",
+    "tickerExchange": "CORZ.US"
+  },
+  {
+    "instrumentName": "Sezzle Inc",
+    "tickerExchange": "SEZL.US"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "Coinbase Global Inc",
@@ -160,7 +196,16 @@
       "descriptionLong": "The electricity, equipment and raw materials behind an increasingly electrified world.",
       "descriptionLong_da": "Elektriciteten, udstyret og råstofferne bag en verden, der i stigende grad elektrificeres.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+    "arrayFallbacks": [
+  {
+    "instrumentName": "Emerson Electric Company",
+    "tickerExchange": "EMR.US"
+  },
+  {
+    "instrumentName": "BHP Group Limited",
+    "tickerExchange": "BHP.AU"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "Siemens Energy AG",
@@ -196,7 +241,16 @@
       "descriptionLong": "The industrial ecosystem behind the manufacturing of advanced computer chips.",
       "descriptionLong_da": "Det industrielle økosystem bag produktionen af avancerede computerchips.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+    "arrayFallbacks": [
+  {
+    "instrumentName": "NVIDIA Corporation",
+    "tickerExchange": "NVDA.US"
+  },
+  {
+    "instrumentName": "KLA Corporation",
+    "tickerExchange": "KLAC.US"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "ASML Holding NV",
@@ -232,7 +286,16 @@
       "descriptionLong": "The infrastructure connecting people, businesses, machines and information across the planet.",
       "descriptionLong_da": "Infrastrukturen, der forbinder mennesker, virksomheder, maskiner og information på tværs af kloden.",
       "imagePath": null,
-      "fallbackTicker": "EUNL.XETRA",
+  "arrayFallbacks": [
+  {
+    "instrumentName": "Marvell Technology",
+    "tickerExchange": "MRVL.US"
+  },
+  {
+    "instrumentName": "Credo Technology",
+    "tickerExchange": "CRDO.US"
+  }
+],
       "arrayHoldings": [
         {
           "instrumentName": "Cisco Systems Inc",
@@ -270,7 +333,16 @@
         "descriptionLong": "The familiar brands behind everyday household life.",
         "descriptionLong_da": "De velkendte mærker bag hverdagens husholdning.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+      "arrayFallbacks": [
+  {
+    "instrumentName": "PepsiCo Inc",
+    "tickerExchange": "PEP.US"
+  },
+  {
+    "instrumentName": "Colgate-Palmolive Company",
+    "tickerExchange": "CL.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "The Coca-Cola Company",
@@ -306,7 +378,16 @@
         "descriptionLong": "Luxury, travel and experiences that make life memorable.",
         "descriptionLong_da": "Luksus, rejser og oplevelser, der gør livet mindeværdigt.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+     "arrayFallbacks": [
+  {
+    "instrumentName": "Compagnie Financière Richemont SA",
+    "tickerExchange": "CFR.SW"
+  },
+  {
+    "instrumentName": "McDonald's Corporation",
+    "tickerExchange": "MCD.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "LVMH Moët Hennessy - Louis Vuitton Société Européenne",
@@ -342,7 +423,16 @@
         "descriptionLong": "Global healthcare companies developing medicines and treatments.",
         "descriptionLong_da": "Globale sundhedsvirksomheder, der udvikler medicin og behandlinger.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+      "arrayFallbacks": [
+  {
+    "instrumentName": "AbbVie Inc",
+    "tickerExchange": "ABBV.US"
+  },
+  {
+    "instrumentName": "GSK PLC",
+    "tickerExchange": "GSK.LSE"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "Novo Nordisk A/S",
@@ -378,7 +468,16 @@
         "descriptionLong": "Established companies supplying electricity and essential energy.",
         "descriptionLong_da": "Etablerede virksomheder, der leverer elektricitet og essentiel energi.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+      "arrayFallbacks": [
+  {
+    "instrumentName": "Southern Company",
+    "tickerExchange": "SO.US"
+  },
+  {
+    "instrumentName": "Chevron Corp",
+    "tickerExchange": "CVX.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "Shell PLC",
@@ -414,7 +513,16 @@
         "descriptionLong": "Banks, payment networks and insurers behind everyday financial life.",
         "descriptionLong_da": "Banker, betalingsnetværk og forsikringsselskaber bag hverdagens økonomi.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+     "arrayFallbacks": [
+  {
+    "instrumentName": "Chubb Ltd",
+    "tickerExchange": "CB.US"
+  },
+  {
+    "instrumentName": "CME Group Inc",
+    "tickerExchange": "CME.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "JPMorgan Chase & Co",
@@ -450,7 +558,16 @@
         "descriptionLong": "Established networks and media companies connecting people.",
         "descriptionLong_da": "Etablerede netværks- og medievirksomheder, der forbinder mennesker.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+      "arrayFallbacks": [
+  {
+    "instrumentName": "Walt Disney Company",
+    "tickerExchange": "DIS.US"
+  },
+  {
+    "instrumentName": "International Business Machines",
+    "tickerExchange": "IBM.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "Deutsche Telekom AG",
@@ -486,7 +603,16 @@
         "descriptionLong": "The businesses behind homes, shopping, deliveries and essential services.",
         "descriptionLong_da": "Virksomhederne bag boliger, indkøb, leverancer og essentielle tjenester.",
         "imagePath": null,
-        "fallbackTicker": "EUNL.XETRA",
+    "arrayFallbacks": [
+  {
+    "instrumentName": "Walmart Inc",
+    "tickerExchange": "WMT.US"
+  },
+  {
+    "instrumentName": "Procter & Gamble Company",
+    "tickerExchange": "PG.US"
+  }
+],
         "arrayHoldings": [
           {
             "instrumentName": "McDonald’s Corporation",
@@ -523,7 +649,16 @@
   "descriptionLong": "High-sensitivity companies driving artificial intelligence and advanced computing.",
   "descriptionLong_da": "Markedsfølsomme virksomheder inden for kunstig intelligens og avanceret computerteknologi.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+ "arrayFallbacks": [
+  {
+    "instrumentName": "Marvell Technology",
+    "tickerExchange": "MRVL.US"
+  },
+  {
+    "instrumentName": "Arm Holdings ADR",
+    "tickerExchange": "ARM.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "NVIDIA Corporation",
@@ -559,7 +694,16 @@
   "descriptionLong": "High-sensitivity companies pursuing new technological and commercial frontiers.",
   "descriptionLong_da": "Markedsfølsomme virksomheder inden for nye teknologiske og kommercielle områder.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "Core Scientific Inc",
+    "tickerExchange": "CORZ.US"
+  },
+  {
+    "instrumentName": "Credo Technology",
+    "tickerExchange": "CRDO.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Rocket Lab USA Inc",
@@ -595,7 +739,16 @@
   "descriptionLong": "High-sensitivity companies building the physical infrastructure of the digital economy.",
   "descriptionLong_da": "Markedsfølsomme virksomheder, der bygger den digitale økonomis fysiske infrastruktur.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "Micron Technology",
+    "tickerExchange": "MU.US"
+  },
+  {
+    "instrumentName": "KLA Corporation",
+    "tickerExchange": "KLAC.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Intel Corporation",
@@ -632,7 +785,16 @@
   "descriptionLong": "Leading companies shaping artificial intelligence, enterprise software and digital infrastructure.",
   "descriptionLong_da": "Førende virksomheder inden for kunstig intelligens, virksomhedssoftware og digital infrastruktur.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+ "arrayFallbacks": [
+  {
+    "instrumentName": "Texas Instruments Incorporated",
+    "tickerExchange": "TXN.US"
+  },
+  {
+    "instrumentName": "Cadence Design Systems Inc",
+    "tickerExchange": "CDNS.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Oracle Corporation",
@@ -668,7 +830,16 @@
   "descriptionLong": "Companies powering global electrification, energy production and industrial expansion.",
   "descriptionLong_da": "Virksomheder, der driver global elektrificering, energiproduktion og industriel vækst.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+ "arrayFallbacks": [
+  {
+    "instrumentName": "Amphenol Corporation",
+    "tickerExchange": "APH.US"
+  },
+  {
+    "instrumentName": "Southern Copper Corporation",
+    "tickerExchange": "SCCO.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Siemens Energy AG",
@@ -704,7 +875,16 @@
   "descriptionLong": "Companies connecting mobility, electronics, digital commerce and cloud computing.",
   "descriptionLong_da": "Virksomheder, der forbinder mobilitet, elektronik, digital handel og cloudteknologi.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "ASML Holding NV",
+    "tickerExchange": "ASML.AS"
+  },
+  {
+    "instrumentName": "Palantir Technologies Inc.",
+    "tickerExchange": "PLTR.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Tesla Inc",
@@ -741,7 +921,16 @@
   "descriptionLong": "Established global companies combining digital growth with mature business operations.",
   "descriptionLong_da": "Etablerede globale virksomheder, der kombinerer digital vækst med modne forretningsområder.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+ "arrayFallbacks": [
+  {
+    "instrumentName": "Fortinet Inc",
+    "tickerExchange": "FTNT.US"
+  },
+  {
+    "instrumentName": "CrowdStrike Holdings Inc",
+    "tickerExchange": "CRWD.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Amazon.com Inc",
@@ -777,7 +966,16 @@
   "descriptionLong": "Companies supplying the industrial economy with materials, energy and essential infrastructure.",
   "descriptionLong_da": "Virksomheder, der forsyner industriøkonomien med råvarer, energi og central infrastruktur.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "GE Aerospace",
+    "tickerExchange": "GE.US"
+  },
+  {
+    "instrumentName": "Blackstone Inc",
+    "tickerExchange": "BX.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Emerson Electric Company",
@@ -813,7 +1011,16 @@
   "descriptionLong": "Companies operating across cybersecurity, enterprise software, capital markets and digital commerce.",
   "descriptionLong_da": "Virksomheder inden for cybersikkerhed, virksomhedssoftware, kapitalmarkeder og digital handel.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "Meta Platforms Inc.",
+    "tickerExchange": "META.US"
+  },
+  {
+    "instrumentName": "ServiceNow Inc",
+    "tickerExchange": "NOW.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Fortinet Inc",
@@ -850,7 +1057,16 @@
   "descriptionLong": "Established companies supplying the essential products households use every day.",
   "descriptionLong_da": "Etablerede virksomheder, der leverer de nødvendige produkter, som husholdninger bruger hver dag.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "PepsiCo Inc",
+    "tickerExchange": "PEP.US"
+  },
+  {
+    "instrumentName": "The Coca-Cola Company",
+    "tickerExchange": "KO.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Unilever PLC",
@@ -886,7 +1102,16 @@
   "descriptionLong": "Recognizable global brands built around recurring everyday consumption.",
   "descriptionLong_da": "Velkendte globale brands med forretninger baseret på hverdagens tilbagevendende forbrug.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "Nestlé S.A.",
+    "tickerExchange": "NESN.SW"
+  },
+  {
+    "instrumentName": "Walmart Inc",
+    "tickerExchange": "WMT.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "The Coca-Cola Company",
@@ -922,7 +1147,16 @@
   "descriptionLong": "Companies providing essential electricity, communications and waste management services.",
   "descriptionLong_da": "Virksomheder, der leverer nødvendige tjenester inden for elektricitet, kommunikation og affaldshåndtering.",
   "imagePath": null,
-  "fallbackTicker": "EUNL.XETRA",
+"arrayFallbacks": [
+  {
+    "instrumentName": "AT&T Inc",
+    "tickerExchange": "T.US"
+  },
+  {
+    "instrumentName": "Colgate-Palmolive Company",
+    "tickerExchange": "CL.US"
+  }
+],
   "arrayHoldings": [
     {
       "instrumentName": "Duke Energy Corporation",
