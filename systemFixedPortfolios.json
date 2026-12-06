@@ -1,0 +1,746 @@
+{
+  "version": "1.0",
+  "arrayPortfolios": [
+    {
+      "modelNo": 0,
+      "modelLabel": "The AI Revolution",
+      "mood": "hyper",
+      "descriptionLong": "The companies building the intelligence of tomorrow.",
+      "descriptionLong_da": "Virksomhederne, der bygger fremtidens kunstige intelligens.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "NVIDIA Corporation",
+          "tickerExchange": "NVDA.US",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "Advanced Micro Devices",
+          "tickerExchange": "AMD.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "Broadcom Inc",
+          "tickerExchange": "AVGO.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "Palantir Technologies Inc",
+          "tickerExchange": "PLTR.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Oracle Corporation",
+          "tickerExchange": "ORCL.US",
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "modelNo": 1,
+      "modelLabel": "Life in Motion",
+      "mood": "hyper",
+      "descriptionLong": "From electric vehicles and autonomous robots to the machinery that builds our physical world.",
+      "descriptionLong_da": "Fra elbiler og autonome robotter til maskinerne, der bygger vores fysiske verden.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "Tesla Inc",
+          "tickerExchange": "TSLA.US",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "Caterpillar Inc",
+          "tickerExchange": "CAT.US",
+          "weight": 0.25
+        },
+        {
+          "instrumentName": "Serve Robotics Inc",
+          "tickerExchange": "SERV.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Ouster Inc",
+          "tickerExchange": "OUST.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "QuantumScape Corp",
+          "tickerExchange": "QS.US",
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "modelNo": 2,
+      "modelLabel": "Beyond Earth",
+      "mood": "hyper",
+      "descriptionLong": "The emerging commercial economy of space travel, satellite communication and future aviation.",
+      "descriptionLong_da": "Den nye kommercielle økonomi inden for rumfart, satellitkommunikation og fremtidens luftfart.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "Rocket Lab USA Inc",
+          "tickerExchange": "RKLB.US",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "Intuitive Machines Inc",
+          "tickerExchange": "LUNR.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "AST SpaceMobile Inc",
+          "tickerExchange": "ASTS.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "Archer Aviation Inc",
+          "tickerExchange": "ACHR.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Qualcomm Incorporated",
+          "tickerExchange": "QCOM.US",
+          "weight": 0.15
+        }
+      ]
+    },
+             "weight": 0.25
+        },
+        {
+          "instrumentName": "Strategy Inc",
+          "tickerExchange": "MSTR.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Hut 8",
+          "tickerExchange": "HUT.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Riot Platforms Inc",
+          "tickerExchange": "RIOT.US",
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "modelNo": 4,
+      "modelLabel": "Powering Tomorrow",
+      "mood": "hyper",
+      "descriptionLong": "The electricity, equipment and raw materials behind an increasingly electrified world.",
+      "descriptionLong_da": "Elektriciteten, udstyret og råstofferne bag en verden, der i stigende grad elektrificeres.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "Siemens Energy AG",
+          "tickerExchange": "ENR.XETRA",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "GE Vernova",
+          "tickerExchange": "GEV.US",
+          "weight": 0.25
+        },
+        {
+          "instrumentName": "Constellation Energy Corp",
+          "tickerExchange": "CEG.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Eaton Corporation PLC",
+          "tickerExchange": "ETN.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Southern Copper Corporation",
+          "tickerExchange": "SCCO.US",
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "modelNo": 5,
+      "modelLabel": "The Silicon Empire",
+      "mood": "hyper",
+      "descriptionLong": "The industrial ecosystem behind the manufacturing of advanced computer chips.",
+      "descriptionLong_da": "Det industrielle økosystem bag produktionen af avancerede computerchips.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "ASML Holding NV",
+          "tickerExchange": "ASML.AS",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "Intel Corporation",
+          "tickerExchange": "INTC.US",
+          "weight": 0.25
+        },
+        {
+          "instrumentName": "Micron Technology",
+          "tickerExchange": "MU.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Lam Research Corp",
+          "tickerExchange": "LRCX.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Applied Materials",
+          "tickerExchange": "AMAT.US",
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "modelNo": 6,
+      "modelLabel": "The Connected World",
+      "mood": "hyper",
+      "descriptionLong": "The infrastructure connecting people, businesses, machines and information across the planet.",
+      "descriptionLong_da": "Infrastrukturen, der forbinder mennesker, virksomheder, maskiner og information på tværs af kloden.",
+      "imagePath": null,
+      "fallbackTicker": "EUNL.XETRA",
+      "arrayHoldings": [
+        {
+          "instrumentName": "Cisco Systems Inc",
+          "tickerExchange": "CSCO.US",
+          "weight": 0.3
+        },
+        {
+          "instrumentName": "Arista Networks",
+          "tickerExchange": "ANET.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "Cloudflare",
+          "tickerExchange": "NET.US",
+          "weight": 0.2
+        },
+        {
+          "instrumentName": "Snowflake Inc",
+          "tickerExchange": "SNOW.US",
+          "weight": 0.15
+        },
+        {
+          "instrumentName": "Amphenol Corporation",
+          "tickerExchange": "APH.US",
+          "weight": 0.15
+        }
+      ]
+    },
+
+ {
+        "modelNo": 0,
+        "modelLabel": "The AI Revolution",
+        "mood": "hyper",
+        "descriptionLong": "The companies building the intelligence of tomorrow.",
+        "descriptionLong_da": "Virksomhederne, der bygger fremtidens kunstige intelligens.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "NVIDIA Corporation",
+            "tickerExchange": "NVDA.US",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Advanced Micro Devices",
+            "tickerExchange": "AMD.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Broadcom Inc",
+            "tickerExchange": "AVGO.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Palantir Technologies Inc",
+            "tickerExchange": "PLTR.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Oracle Corporation",
+            "tickerExchange": "ORCL.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 1,
+        "modelLabel": "Life in Motion",
+        "mood": "hyper",
+        "descriptionLong": "From electric vehicles and autonomous robots to the machinery that builds our physical world.",
+        "descriptionLong_da": "Fra elbiler og autonome robotter til maskinerne, der bygger vores fysiske verden.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Tesla Inc",
+            "tickerExchange": "TSLA.US",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Caterpillar Inc",
+            "tickerExchange": "CAT.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Serve Robotics Inc",
+            "tickerExchange": "SERV.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Ouster Inc",
+            "tickerExchange": "OUST.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "QuantumScape Corp",
+            "tickerExchange": "QS.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 2,
+        "modelLabel": "Beyond Earth",
+        "mood": "hyper",
+        "descriptionLong": "The emerging commercial economy of space travel, satellite communication and future aviation.",
+        "descriptionLong_da": "Den nye kommercielle økonomi inden for rumfart, satellitkommunikation og fremtidens luftfart.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Rocket Lab USA Inc",
+            "tickerExchange": "RKLB.US",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Intuitive Machines Inc",
+            "tickerExchange": "LUNR.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "AST SpaceMobile Inc",
+            "tickerExchange": "ASTS.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Archer Aviation Inc",
+            "tickerExchange": "ACHR.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Qualcomm Incorporated",
+            "tickerExchange": "QCOM.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 3,
+        "modelLabel": "Money Reinvented",
+        "mood": "hyper",
+        "descriptionLong": "Companies challenging traditional ideas about money, commerce and financial ownership.",
+        "descriptionLong_da": "Virksomheder, der udfordrer traditionelle forestillinger om penge, handel og finansielt ejerskab.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Coinbase Global Inc",
+            "tickerExchange": "COIN.US",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Shopify Inc",
+            "tickerExchange": "SHOP.TO",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Strategy Inc",
+            "tickerExchange": "MSTR.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Hut 8",
+            "tickerExchange": "HUT.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Riot Platforms Inc",
+            "tickerExchange": "RIOT.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 4,
+        "modelLabel": "Powering Tomorrow",
+        "mood": "hyper",
+        "descriptionLong": "The electricity, equipment and raw materials behind an increasingly electrified world.",
+        "descriptionLong_da": "Elektriciteten, udstyret og råstofferne bag en verden, der i stigende grad elektrificeres.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Siemens Energy AG",
+            "tickerExchange": "ENR.XETRA",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "GE Vernova",
+            "tickerExchange": "GEV.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Constellation Energy Corp",
+            "tickerExchange": "CEG.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Eaton Corporation PLC",
+            "tickerExchange": "ETN.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Southern Copper Corporation",
+            "tickerExchange": "SCCO.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 5,
+        "modelLabel": "The Silicon Empire",
+        "mood": "hyper",
+        "descriptionLong": "The industrial ecosystem behind the manufacturing of advanced computer chips.",
+        "descriptionLong_da": "Det industrielle økosystem bag produktionen af avancerede computerchips.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "ASML Holding NV",
+            "tickerExchange": "ASML.AS",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Intel Corporation",
+            "tickerExchange": "INTC.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Micron Technology",
+            "tickerExchange": "MU.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Lam Research Corp",
+            "tickerExchange": "LRCX.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Applied Materials",
+            "tickerExchange": "AMAT.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 6,
+        "modelLabel": "The Connected World",
+        "mood": "hyper",
+        "descriptionLong": "The infrastructure connecting people, businesses, machines and information across the planet.",
+        "descriptionLong_da": "Infrastrukturen, der forbinder mennesker, virksomheder, maskiner og information på tværs af kloden.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Cisco Systems Inc",
+            "tickerExchange": "CSCO.US",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Arista Networks",
+            "tickerExchange": "ANET.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Cloudflare",
+            "tickerExchange": "NET.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Snowflake Inc",
+            "tickerExchange": "SNOW.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Amphenol Corporation",
+            "tickerExchange": "APH.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 7,
+        "modelLabel": "Everyday Essentials",
+        "mood": "afraid",
+        "descriptionLong": "The familiar brands behind everyday household life.",
+        "descriptionLong_da": "De velkendte mærker bag hverdagens husholdning.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "The Coca-Cola Company",
+            "tickerExchange": "KO.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Nestlé S.A.",
+            "tickerExchange": "NESN.SW",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Unilever PLC",
+            "tickerExchange": "UNA.AS",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Procter & Gamble Company",
+            "tickerExchange": "PG.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Walmart Inc",
+            "tickerExchange": "WMT.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 8,
+        "modelLabel": "The Good Life",
+        "mood": "afraid",
+        "descriptionLong": "Luxury, travel and experiences that make life memorable.",
+        "descriptionLong_da": "Luksus, rejser og oplevelser, der gør livet mindeværdigt.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "LVMH Moët Hennessy - Louis Vuitton Société Européenne",
+            "tickerExchange": "MC.PA",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Hermes International SCA",
+            "tickerExchange": "RMS.PA",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Walt Disney Company",
+            "tickerExchange": "DIS.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Marriott International Inc",
+            "tickerExchange": "MAR.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Starbucks Corporation",
+            "tickerExchange": "SBUX.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 9,
+        "modelLabel": "Living Longer",
+        "mood": "afraid",
+        "descriptionLong": "Global healthcare companies developing medicines and treatments.",
+        "descriptionLong_da": "Globale sundhedsvirksomheder, der udvikler medicin og behandlinger.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Novo Nordisk A/S",
+            "tickerExchange": "NOVO-B.CO",
+            "weight": 0.3
+          },
+          {
+            "instrumentName": "Johnson & Johnson",
+            "tickerExchange": "JNJ.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Roche Holding AG",
+            "tickerExchange": "RO.SW",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Novartis AG",
+            "tickerExchange": "NOVN.SW",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "AstraZeneca PLC",
+            "tickerExchange": "AZN.LSE",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 10,
+        "modelLabel": "Keeping the Lights On",
+        "mood": "afraid",
+        "descriptionLong": "Established companies supplying electricity and essential energy.",
+        "descriptionLong_da": "Etablerede virksomheder, der leverer elektricitet og essentiel energi.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Shell PLC",
+            "tickerExchange": "SHELL.AS",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Iberdrola S.A.",
+            "tickerExchange": "IBE.MC",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Exxon Mobil Corp",
+            "tickerExchange": "XOM.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Nextera Energy Inc",
+            "tickerExchange": "NEE.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Duke Energy Corporation",
+            "tickerExchange": "DUK.US",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 11,
+        "modelLabel": "The Financial Backbone",
+        "mood": "afraid",
+        "descriptionLong": "Banks, payment networks and insurers behind everyday financial life.",
+        "descriptionLong_da": "Banker, betalingsnetværk og forsikringsselskaber bag hverdagens økonomi.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "JPMorgan Chase & Co",
+            "tickerExchange": "JPM.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Visa Inc. Class A",
+            "tickerExchange": "V.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Mastercard Inc",
+            "tickerExchange": "MA.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Allianz SE VNA O.N.",
+            "tickerExchange": "ALV.XETRA",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Zurich Insurance Group AG",
+            "tickerExchange": "ZURN.SW",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 12,
+        "modelLabel": "Always Connected",
+        "mood": "afraid",
+        "descriptionLong": "Established networks and media companies connecting people.",
+        "descriptionLong_da": "Etablerede netværks- og medievirksomheder, der forbinder mennesker.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "Deutsche Telekom AG",
+            "tickerExchange": "DTE.XETRA",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Verizon Communications Inc",
+            "tickerExchange": "VZ.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "AT&T Inc",
+            "tickerExchange": "T.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "Netflix Inc",
+            "tickerExchange": "NFLX.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "SAP SE",
+            "tickerExchange": "SAP.XETRA",
+            "weight": 0.15
+          }
+        ]
+      },
+      {
+        "modelNo": 13,
+        "modelLabel": "The Everyday Economy",
+        "mood": "afraid",
+        "descriptionLong": "The businesses behind homes, shopping, deliveries and essential services.",
+        "descriptionLong_da": "Virksomhederne bag boliger, indkøb, leverancer og essentielle tjenester.",
+        "imagePath": null,
+        "fallbackTicker": "EUNL.XETRA",
+        "arrayHoldings": [
+          {
+            "instrumentName": "McDonald’s Corporation",
+            "tickerExchange": "MCD.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Costco Wholesale Corp",
+            "tickerExchange": "COST.US",
+            "weight": 0.25
+          },
+          {
+            "instrumentName": "Home Depot Inc",
+            "tickerExchange": "HD.US",
+            "weight": 0.2
+          },
+          {
+            "instrumentName": "United Parcel Service Inc",
+            "tickerExchange": "UPS.US",
+            "weight": 0.15
+          },
+          {
+            "instrumentName": "Waste Management Inc",
+            "tickerExchange": "WM.US",
+            "weight": 0.15
+          }
+        ]
+      }
+
+  ]
+}
