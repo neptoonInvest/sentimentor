@@ -55,12 +55,7 @@
   "sector_eng": "Technology",
   "marketValueDKK": 30508554971.14
 },
-{
-  "tickerExchange": "CORZ.US",
-  "name": "Core Scientific",
-  "sector_eng": "Technology",
-  "marketValueDKK": 28513374025.52
-},
+
 {
   "tickerExchange": "HUT.US",
   "name": "Hut 8",
@@ -73,12 +68,7 @@
   "sector_eng": "Growth and Innovation",
   "marketValueDKK": 32191967196.36
 },
-{
-  "tickerExchange": "SERV.US",
-  "name": "Serve Robotics Inc.",
-  "sector_eng": "Growth and Innovation",
-  "marketValueDKK": 1509723270.39
-},
+
 {
   "tickerExchange": "MSTR.US",
   "name": "Strategy Inc. (MicroStrategy)",
@@ -591,12 +581,7 @@
       "sector_eng": "Materials",
       "marketValueDKK": 1580975421430.17
     },
-    {
-      "tickerExchange": "GEV.US",
-      "name": "GE Vernova LLC",
-      "sector_eng": "Utilities",
-      "marketValueDKK": 1520565469734.5
-    },
+
     {
       "tickerExchange": "SIE.XETRA",
       "name": "Siemens Aktiengesellschaft",
