@@ -4,7 +4,7 @@
     {
       "modelNo": 0,
       "modelLabel": "The AI Revolution",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "The companies building the intelligence of tomorrow.",
       "descriptionLong_da": "Virksomhederne, der bygger fremtidens kunstige intelligens.",
       "imagePath": null,
@@ -49,7 +49,7 @@
     {
       "modelNo": 1,
       "modelLabel": "Life in Motion",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "From electric vehicles and autonomous robots to the machinery that builds our physical world.",
       "descriptionLong_da": "Fra elbiler og autonome robotter til maskinerne, der bygger vores fysiske verden.",
       "imagePath": null,
@@ -75,8 +75,8 @@
           "weight": 0.25
         },
         {
-          "instrumentName": "Serve Robotics Inc",
-          "tickerExchange": "SERV.US",
+          "instrumentName": "ABB",
+          "tickerExchange": "ABBN.SW",
           "weight": 0.15
         },
         {
@@ -94,7 +94,7 @@
     {
       "modelNo": 2,
       "modelLabel": "Beyond Earth",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "The emerging commercial economy of space travel, satellite communication and future aviation.",
       "descriptionLong_da": "Den nye kommercielle økonomi inden for rumfart, satellitkommunikation og fremtidens luftfart.",
       "imagePath": null,
@@ -140,14 +140,14 @@
 {
       "modelNo": 3,
       "modelLabel": "Money Reinvented",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "Companies challenging traditional ideas about money, commerce and financial ownership.",
       "descriptionLong_da": "Virksomheder, der udfordrer traditionelle forestillinger om penge, handel og finansielt ejerskab.",
       "imagePath": null,
       "arrayFallbacks": [
   {
-    "instrumentName": "Core Scientific Inc",
-    "tickerExchange": "CORZ.US"
+    "instrumentName": "Marathon Digital (MARA Holdings)",
+    "tickerExchange": "MARA.US"
   },
   {
     "instrumentName": "Sezzle Inc",
@@ -192,7 +192,7 @@
     {
       "modelNo": 4,
       "modelLabel": "Powering Tomorrow",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "The electricity, equipment and raw materials behind an increasingly electrified world.",
       "descriptionLong_da": "Elektriciteten, udstyret og råstofferne bag en verden, der i stigende grad elektrificeres.",
       "imagePath": null,
@@ -213,7 +213,7 @@
           "weight": 0.3
         },
         {
-          "instrumentName": "GE Vernova",
+          "instrumentName": "Emerson Electric",
           "tickerExchange": "GEV.US",
           "weight": 0.25
         },
@@ -224,7 +224,7 @@
         },
         {
           "instrumentName": "Eaton Corporation PLC",
-          "tickerExchange": "ETN.US",
+          "tickerExchange": "EMR.US",
           "weight": 0.15
         },
         {
@@ -237,7 +237,7 @@
     {
       "modelNo": 5,
       "modelLabel": "The Silicon Empire",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "The industrial ecosystem behind the manufacturing of advanced computer chips.",
       "descriptionLong_da": "Det industrielle økosystem bag produktionen af avancerede computerchips.",
       "imagePath": null,
@@ -282,7 +282,7 @@
     {
       "modelNo": 6,
       "modelLabel": "The Connected World",
-      "mood": "hyper",
+      "mood": "hyper_welcome",
       "descriptionLong": "The infrastructure connecting people, businesses, machines and information across the planet.",
       "descriptionLong_da": "Infrastrukturen, der forbinder mennesker, virksomheder, maskiner og information på tværs af kloden.",
       "imagePath": null,
@@ -329,7 +329,7 @@
       {
         "modelNo": 7,
         "modelLabel": "Everyday Essentials",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "The familiar brands behind everyday household life.",
         "descriptionLong_da": "De velkendte mærker bag hverdagens husholdning.",
         "imagePath": null,
@@ -374,7 +374,7 @@
       {
         "modelNo": 8,
         "modelLabel": "The Good Life",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "Luxury, travel and experiences that make life memorable.",
         "descriptionLong_da": "Luksus, rejser og oplevelser, der gør livet mindeværdigt.",
         "imagePath": null,
@@ -419,7 +419,7 @@
       {
         "modelNo": 9,
         "modelLabel": "Living Longer",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "Global healthcare companies developing medicines and treatments.",
         "descriptionLong_da": "Globale sundhedsvirksomheder, der udvikler medicin og behandlinger.",
         "imagePath": null,
@@ -464,7 +464,7 @@
       {
         "modelNo": 10,
         "modelLabel": "Keeping the Lights On",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "Established companies supplying electricity and essential energy.",
         "descriptionLong_da": "Etablerede virksomheder, der leverer elektricitet og essentiel energi.",
         "imagePath": null,
@@ -509,7 +509,7 @@
       {
         "modelNo": 11,
         "modelLabel": "The Financial Backbone",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "Banks, payment networks and insurers behind everyday financial life.",
         "descriptionLong_da": "Banker, betalingsnetværk og forsikringsselskaber bag hverdagens økonomi.",
         "imagePath": null,
@@ -554,7 +554,7 @@
       {
         "modelNo": 12,
         "modelLabel": "Always Connected",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "Established networks and media companies connecting people.",
         "descriptionLong_da": "Etablerede netværks- og medievirksomheder, der forbinder mennesker.",
         "imagePath": null,
@@ -599,7 +599,7 @@
       {
         "modelNo": 13,
         "modelLabel": "The Everyday Economy",
-        "mood": "afraid",
+        "mood": "afraid_welcome",
         "descriptionLong": "The businesses behind homes, shopping, deliveries and essential services.",
         "descriptionLong_da": "Virksomhederne bag boliger, indkøb, leverancer og essentielle tjenester.",
         "imagePath": null,
@@ -847,8 +847,8 @@
       "weight": 0.30
     },
     {
-      "instrumentName": "GE Vernova LLC",
-      "tickerExchange": "GEV.US",
+      "instrumentName": "Emerson Electric",
+      "tickerExchange": "EMR.US",
       "weight": 0.20
     },
     {
