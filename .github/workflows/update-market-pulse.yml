@@ -1,0 +1,58 @@
+name: Update SentiMentor Market Pulse
+
+on:
+  workflow_dispatch:
+
+  repository_dispatch:
+    types: [update-market-pulse]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentimentor-nav-initialization
+  cancel-in-progress: false
+
+jobs:
+  update-market-pulse:
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Update Market Pulse
+        env:
+          EODHD_TOKEN: ${{ secrets.EODHD_TOKEN }}
+        run: |
+          python scripts/market_pulse.py
+
+      - name: Commit Market Pulse
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add market_pulse.json
+
+          if git diff --cached --quiet; then
+            echo "No market changes"
+          else
+            git commit -m "Update SentiMentor Market Pulse"
+            git push origin main
+          fi
