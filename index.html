@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Neptoon Wealth · SentiMentor</title>
+
+</head>
+
+<body>
+
+  <h1>SentiMentor</h1>
+
+  <p id="engine-status">
+    Loading financial engine...
+  </p>
+
+  <script src="./engine.js"></script>
+
+  <script>
+
+    async function init(){
+
+      const success =
+        await loadSentiMentorData();
+
+      document.getElementById(
+        "engine-status"
+      ).textContent = success
+
+        ? "Financial engine ready"
+
+        : "Engine error: " + SM_STATE.error;
+
+    }
+
+    init();
+
+  </script>
+
+</body>
+
+</html>
