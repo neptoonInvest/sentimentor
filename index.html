@@ -1244,7 +1244,69 @@
 }
 
 
+/* =====================================================
+   HEADER · MEMBERSHIP
+===================================================== */
 
+.header-controls{
+  align-items:center;
+  gap:12px;
+}
+
+#member-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+
+  padding:4px 2px;
+
+  background:transparent;
+  border:0;
+  border-radius:0;
+
+  color:var(--muted);
+
+  font-size:11px;
+  font-weight:400;
+
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+#member-button svg{
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+
+#member-button.is-member{
+  color:#4E79BD;
+}
+
+#member-button:hover{
+  color:#4E79BD;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .header-controls{
+    gap:9px;
+  }
+
+  #member-button{
+    font-size:10px;
+  }
+
+  #member-button svg{
+    width:15px;
+    height:15px;
+  }
+
+}
 
 
 
@@ -1324,9 +1386,51 @@
 
     </button>
 
-    <div class="row">
+
+    <!-- HEADER CONTROLS -->
+
+    <div class="row header-controls">
 
       <small id="market-status"></small>
+
+
+      <!-- MEMBERSHIP -->
+
+      <button
+        type="button"
+        id="member-button"
+        class="member-button"
+        aria-label="My account"
+        data-lang-aria-label="authAccount"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+
+          <circle cx="12" cy="8" r="3.5"/>
+
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+
+        </svg>
+
+        <span
+          id="member-label"
+          data-lang="authVisitor"
+        >
+          Visitor
+        </span>
+
+      </button>
+
+
+      <!-- LANGUAGE -->
 
       <button
         id="language"
@@ -2731,6 +2835,9 @@ mrMonitoringNote: "You will receive an email when your target is reached. Monito
     mpIncludeWealth: 'Also include a long-term wealth plan',
 
     mpActivate: 'Activate my NAV alert',
+authVisitor: "Visitor",
+authMember: "Member",
+authAccount: "My account",
 
     mpFree: 'Free. No account. No obligation.'
 
@@ -2763,6 +2870,10 @@ mrMonitoringNote: "You will receive an email when your target is reached. Monito
     inspiration: 'Inspiration',
     pulse: 'Markedspuls',
     myPortfolio: 'Min portefølje',
+
+authVisitor: "Gæst",
+authMember: "Medlem",
+authAccount: "Min konto",
 
 
     /* -------------------------------------------------
@@ -3691,6 +3802,43 @@ function getMRSourceLabel(journey){
       return "";
 
   }
+
+}
+
+/* =====================================================
+   AUTHENTICATION · HEADER RENDERER
+===================================================== */
+
+function renderMemberHeader(){
+
+  const button =
+    $("member-button");
+
+  const label =
+    $("member-label");
+
+  if(!button || !label) return;
+
+
+  const member =
+    isMember();
+
+
+  const key =
+    member
+      ? "authMember"
+      : "authVisitor";
+
+
+  button.classList.toggle(
+    "is-member",
+    member
+  );
+
+
+  label.dataset.lang = key;
+
+  label.textContent = t(key);
 
 }
 
@@ -4645,6 +4793,25 @@ $("splash-icons").innerHTML =
 /* =====================================================
    START SENTIMENTOR
 ===================================================== */
+
+/* =====================================================
+   MEMBERSHIP · STATE LISTENER
+===================================================== */
+
+window.addEventListener(
+
+  "sentimentor:authchange",
+
+  renderMemberHeader
+
+);
+
+
+/* =====================================================
+   START SENTIMENTOR
+===================================================== */
+
+init();
 
 init();
 
