@@ -4519,9 +4519,134 @@ document.addEventListener('click',e=>{
 $('st-ticker').addEventListener('touchstart',()=> $('st-ticker').classList.add('paused'),{passive:true});
 for(const event of ['touchend','touchcancel']) $('st-ticker').addEventListener(event,()=> $('st-ticker').classList.remove('paused'),{passive:true});
 
-async function init(){applyLang();$('retry').hidden=true;$('loading').textContent=t('loading');try{const [ok]=await Promise.all([loadSentiMentorData(),new Promise(r=>setTimeout(r,1100))]);if(!ok)throw new Error(SM_STATE.error||'Engine unavailable');await initMyPortfolio();$('app').hidden=false;$('splash').hidden=true;$('market-status').textContent='NAV · '+SM_STATE.lastValuationDate;render();}catch(e)
+/* =====================================================
+   SENTIMENTOR · APPLICATION INITIALIZATION
+===================================================== */
 
-{$('app').hidden=true;$('splash').hidden=false;$('loading').textContent=e.message;$('retry').hidden=false;}}$('retry').onclick=init;document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));$('splash-icons').innerHTML=MOODS.map(([k,c])=>icon(k,c)).join('');init();
+async function init(){
+
+  applyLang();
+
+  $("retry").hidden = true;
+
+  $("loading").textContent = t("loading");
+
+
+  try {
+
+    /* INITIALIZE BOTH ENGINES IN PARALLEL */
+
+    const [ok, authOK] = await Promise.all([
+
+      loadSentiMentorData(),
+
+      initAuth().catch(error => {
+
+        console.warn(
+          "SENTIMENTOR · AUTH UNAVAILABLE",
+          error.message
+        );
+
+        return false;
+
+      }),
+
+      new Promise(r => setTimeout(r,1100))
+
+    ]);
+
+
+    /* FINANCIAL ENGINE VALIDATION */
+
+    if(!ok){
+
+      throw new Error(
+        SM_STATE.error || "Engine unavailable"
+      );
+
+    }
+
+
+    /* AUTHENTICATION STATUS */
+
+    console.log(
+
+      "SENTIMENTOR · MEMBERSHIP STATUS",
+
+      {
+        authReady:authOK,
+        isMember:isMember()
+      }
+
+    );
+
+
+    /* INITIALIZE MY PORTFOLIO */
+
+    await initMyPortfolio();
+
+
+    /* SHOW APPLICATION */
+
+    $("app").hidden = false;
+
+    $("splash").hidden = true;
+
+
+    /* MARKET STATUS */
+
+    $("market-status").textContent =
+      "NAV · " + SM_STATE.lastValuationDate;
+
+
+    /* RENDER APPLICATION */
+
+    render();
+
+
+  }catch(e){
+
+    $("app").hidden = true;
+
+    $("splash").hidden = false;
+
+    $("loading").textContent = e.message;
+
+    $("retry").hidden = false;
+
+  }
+
+}
+
+
+/* =====================================================
+   APPLICATION BINDINGS
+===================================================== */
+
+$("retry").onclick = init;
+
+
+document
+  .querySelectorAll("[data-icon]")
+  .forEach(e => {
+
+    e.innerHTML = icon(e.dataset.icon);
+
+  });
+
+
+$("splash-icons").innerHTML =
+
+  MOODS
+    .map(([k,c]) => icon(k,c))
+    .join("");
+
+
+/* =====================================================
+   START SENTIMENTOR
+===================================================== */
+
+init();
 
 </script>
 </body>
