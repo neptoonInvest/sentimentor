@@ -502,6 +502,763 @@
 }
 
 
+/* =====================================================
+   FIVE-TAB NAVIGATION · MY ROOM
+===================================================== */
+
+.nav{
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+}
+
+.nav button{
+  position:relative;
+  min-width:0;
+}
+
+.nav-notification{
+  position:absolute;
+  top:4px;
+  left:calc(50% + 8px);
+  min-width:15px;
+  height:15px;
+  padding:0 3px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#47855C;
+  color:#FFFFFF;
+  font-size:9px;
+  font-weight:500;
+  border-radius:0;
+}
+
+.nav-notification[hidden]{
+  display:none !important;
+}
+
+
+/* =====================================================
+   PAGE 5 · MY ROOM
+===================================================== */
+
+#page5{
+  padding-bottom:20px;
+}
+
+
+/* =====================================================
+   01 · HERO
+===================================================== */
+
+.mr-hero{
+  padding:12px 0 18px;
+}
+
+.mr-hero h1{
+  margin:8px 0 6px;
+  font-weight:400;
+}
+
+.mr-hero p{
+  margin:0;
+  font-size:14px;
+  line-height:1.5;
+}
+
+
+/* =====================================================
+   02 · SUMMARY
+===================================================== */
+
+.mr-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin-bottom:22px;
+}
+
+.mr-summary-cell{
+  min-width:0;
+  padding:12px 10px;
+  background:#E5E9EE;
+}
+
+.mr-summary-cell .kicker{
+  font-size:10px;
+  letter-spacing:.5px;
+}
+
+.mr-summary-value{
+  margin-top:6px;
+  font-size:28px;
+  font-weight:400;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+  color:#25364B;
+}
+
+#mr-active{
+  color:#4E79BD;
+}
+
+#mr-reached{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   03 · TOOLBAR
+===================================================== */
+
+.mr-toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.mr-toolbar h2{
+  margin:0;
+  font-weight:400;
+  font-size:22px;
+}
+
+.mr-count{
+  font-size:13px;
+  color:#7B8795;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* =====================================================
+   04 · FILTERS
+===================================================== */
+
+.mr-filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:3px;
+  margin-bottom:12px;
+}
+
+.mr-filters button{
+  min-width:0;
+  min-height:34px;
+  padding:7px 4px;
+
+  background:#E5E9EE;
+  color:#526579;
+
+  border:0;
+  border-radius:0;
+
+  font-family:inherit;
+  font-size:12px;
+  font-weight:400;
+
+  cursor:pointer;
+}
+
+.mr-filters button.active{
+  background:#4E79BD;
+  color:#FFFFFF;
+}
+
+.mr-filters button:not(.active):hover{
+  background:#D8DFE7;
+}
+
+
+/* =====================================================
+   05 · JOURNEY LIST
+===================================================== */
+
+.mr-journeys{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.mr-journey{
+  min-width:0;
+  background:#FAFBFC;
+  border:1px solid #CCD3DB;
+  border-radius:0;
+}
+
+
+/* =====================================================
+   06 · JOURNEY HEADER
+===================================================== */
+
+.mr-journey-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+
+  width:100%;
+  padding:12px 12px 8px;
+
+  background:transparent;
+  color:inherit;
+  border:0;
+  border-radius:0;
+
+  font-family:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+
+.mr-journey-head .grow{
+  min-width:0;
+}
+
+.mr-journey-no{
+  margin-bottom:5px;
+  font-size:9px;
+  letter-spacing:1px;
+  color:#7B8795;
+}
+
+.mr-journey-name{
+  margin:0;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.4;
+  color:#25364B;
+  overflow-wrap:anywhere;
+}
+
+.mr-journey-source{
+  margin-top:3px;
+  font-size:11px;
+  color:#7B8795;
+}
+
+.mr-journey-head svg{
+  width:15px;
+  height:15px;
+  flex-shrink:0;
+  color:#7B8795;
+}
+
+.mr-journey-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+}
+
+
+/* =====================================================
+   07 · JOURNEY STATUS
+===================================================== */
+
+.mr-status{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.4px;
+  white-space:nowrap;
+
+  color:#4E79BD;
+}
+
+.mr-status-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  flex-shrink:0;
+  background:currentColor;
+  border-radius:50%;
+}
+
+.mr-status.reached{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   08 · NAV METRICS
+===================================================== */
+
+.mr-nav-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:10px 12px;
+}
+
+.mr-nav-cell{
+  min-width:0;
+}
+
+.mr-nav-label{
+  display:block;
+  margin-bottom:5px;
+  font-size:10px;
+  color:#7B8795;
+}
+
+.mr-nav-value{
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+  color:#25364B;
+  font-variant-numeric:tabular-nums;
+}
+
+.mr-nav-cell.current .mr-nav-value{
+  font-size:22px;
+}
+
+.mr-journey.reached
+.mr-nav-cell.current .mr-nav-value{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   09 · JOURNEY PROGRESS
+===================================================== */
+
+.mr-progress{
+  padding:4px 12px 12px;
+}
+
+.mr-progress-track{
+  position:relative;
+  height:4px;
+  margin:8px 0 10px;
+  background:#CCD3DB;
+}
+
+.mr-progress-fill{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:0%;
+  background:#4E79BD;
+}
+
+.mr-progress-marker{
+  position:absolute;
+  top:50%;
+  left:0%;
+
+  width:9px;
+  height:9px;
+
+  background:#4E79BD;
+  border-radius:50%;
+
+  transform:translate(-50%,-50%);
+}
+
+.mr-progress-destination{
+  position:absolute;
+  right:0;
+  top:-5px;
+  bottom:-5px;
+  width:1px;
+  background:#47855C;
+}
+
+.mr-journey.reached .mr-progress-fill,
+.mr-journey.reached .mr-progress-marker{
+  background:#47855C;
+}
+
+.mr-progress-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+
+.mr-direction{
+  font-size:11px;
+  color:#7B8795;
+}
+
+.mr-distance{
+  font-size:12px;
+  color:#4E79BD;
+  font-variant-numeric:tabular-nums;
+}
+
+.mr-journey.reached .mr-distance{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   10 · EXPANDED JOURNEY
+===================================================== */
+
+.mr-detail{
+  padding:12px;
+  border-top:1px solid #CCD3DB;
+}
+
+.mr-detail-section{
+  margin-top:16px;
+}
+
+.mr-detail-section:first-child{
+  margin-top:0;
+}
+
+.mr-detail-section h3{
+  margin:0 0 8px;
+  font-size:14px;
+  font-weight:400;
+}
+
+.mr-detail-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+
+  margin-bottom:8px;
+
+  font-size:10px;
+  color:#7B8795;
+}
+
+.mr-detail canvas{
+  display:block;
+  width:100%;
+  height:185px;
+  touch-action:pan-y;
+}
+
+.mr-hit-note{
+  margin:12px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:#47855C;
+}
+
+
+/* =====================================================
+   11 · JOURNEY ACTIONS
+===================================================== */
+
+.mr-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  margin-top:16px;
+}
+
+.mr-actions button{
+  min-height:40px;
+  padding:8px;
+
+  font-family:inherit;
+  font-size:12px;
+  font-weight:400;
+
+  border-radius:0;
+  cursor:pointer;
+}
+
+.mr-modify{
+  background:#4E79BD;
+  color:#FFFFFF;
+  border:1px solid #4E79BD;
+}
+
+.mr-close{
+  background:transparent;
+  color:#526579;
+  border:1px solid #CCD3DB;
+}
+
+.mr-modify:hover{
+  background:#416BAA;
+}
+
+.mr-close:hover{
+  background:#E5E9EE;
+}
+
+.mr-actions button:disabled{
+  opacity:.45;
+  cursor:default;
+}
+
+
+/* =====================================================
+   12 · MODIFY TARGET
+===================================================== */
+
+.mr-modify-panel{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid #CCD3DB;
+}
+
+.mr-target-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:12px 0;
+}
+
+.mr-target-value{
+  font-size:24px;
+  font-weight:400;
+  color:#4E79BD;
+  font-variant-numeric:tabular-nums;
+}
+
+.mr-target-return{
+  font-size:13px;
+  color:#7B8795;
+}
+
+.mr-target-warning{
+  margin:8px 0;
+  font-size:11px;
+  line-height:1.5;
+  color:#A84B43;
+}
+
+.mr-modify-panel .primary{
+  width:100%;
+  margin-top:10px;
+}
+
+
+/* =====================================================
+   13 · PORTFOLIO REPORT
+===================================================== */
+
+.mr-report{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+
+  width:100%;
+  padding:10px 0 2px;
+
+  background:transparent;
+  border:0;
+  color:#4E79BD;
+
+  font-family:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.mr-report svg{
+  width:14px;
+  height:14px;
+}
+
+
+/* =====================================================
+   14 · EMPTY ROOM
+===================================================== */
+
+.mr-empty{
+  padding:30px 18px;
+  text-align:center;
+}
+
+.mr-empty svg{
+  width:36px;
+  height:36px;
+  margin-bottom:12px;
+  color:#4E79BD;
+}
+
+.mr-empty h2{
+  margin:0 0 8px;
+  font-size:21px;
+  font-weight:400;
+}
+
+.mr-empty p{
+  max-width:320px;
+  margin:0 auto;
+  font-size:13px;
+  line-height:1.6;
+}
+
+
+/* =====================================================
+   15 · LAUNCH ANOTHER JOURNEY
+===================================================== */
+
+.mr-launch{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  width:100%;
+  min-height:44px;
+  margin-top:14px;
+  padding:10px;
+
+  background:transparent;
+  color:#4E79BD;
+
+  border:1px solid #CCD3DB;
+  border-radius:0;
+
+  font-family:inherit;
+  font-size:13px;
+  font-weight:400;
+
+  cursor:pointer;
+}
+
+.mr-launch svg{
+  width:16px;
+  height:16px;
+}
+
+.mr-launch:hover{
+  background:#E5E9EE;
+}
+
+
+/* =====================================================
+   16 · FOOTER
+===================================================== */
+
+.mr-footer{
+  margin-top:20px;
+  padding:12px 0;
+  border-top:1px solid #CCD3DB;
+}
+
+.mr-monitoring-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+
+  font-size:11px;
+  color:#7B8795;
+}
+
+.mr-footer p{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.6;
+  color:#7B8795;
+}
+
+
+/* =====================================================
+   17 · MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+  .mr-hero{
+    padding:8px 0 14px;
+  }
+
+  .mr-summary{
+    gap:4px;
+    margin-bottom:18px;
+  }
+
+  .mr-summary-cell{
+    padding:10px 8px;
+  }
+
+  .mr-summary-cell .kicker{
+    font-size:9px;
+  }
+
+  .mr-summary-value{
+    font-size:25px;
+  }
+
+  .mr-journey-name{
+    font-size:14px;
+  }
+
+  .mr-nav-value{
+    font-size:16px;
+  }
+
+  .mr-nav-cell.current .mr-nav-value{
+    font-size:20px;
+  }
+
+  .mr-nav-grid{
+    gap:5px;
+  }
+
+}
+
+
+/* =====================================================
+   18 · DESKTOP
+===================================================== */
+
+@media(min-width:601px){
+
+  .mr-summary-cell{
+    padding:16px;
+  }
+
+  .mr-summary-value{
+    font-size:32px;
+  }
+
+  .mr-journey-head{
+    padding:16px 16px 10px;
+  }
+
+  .mr-nav-grid{
+    padding:12px 16px;
+  }
+
+  .mr-progress{
+    padding:4px 16px 16px;
+  }
+
+  .mr-detail{
+    padding:16px;
+  }
+
+  .mr-detail canvas{
+    height:220px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 
 
@@ -1274,73 +2031,340 @@
     </section>
 
 
+<!-- ===============================================
+     PAGE 5 · MY ROOM
+================================================ -->
+
+<section id="page5" hidden>
+
+
+  <!-- INTRODUCTION -->
+
+  <div class="mr-hero">
+
+    <div class="kicker" data-lang="mrKicker">
+      YOUR PERSONAL SPACE
+    </div>
+
+    <h1 data-lang="mrTitle">
+      My Room
+    </h1>
+
+    <p class="muted" data-lang="mrSub">
+      Your market ideas in motion.
+    </p>
+
+  </div>
+
+
+  <!-- JOURNEY SUMMARY -->
+
+  <div class="mr-summary">
+
+    <div class="mr-summary-cell">
+
+      <span class="kicker" data-lang="mrJourneys">
+        Journeys
+      </span>
+
+      <div class="mr-summary-value" id="mr-total">
+        04
+      </div>
+
+    </div>
+
+
+    <div class="mr-summary-cell">
+
+      <span class="kicker" data-lang="mrMonitoring">
+        Monitoring
+      </span>
+
+      <div class="mr-summary-value" id="mr-active">
+        03
+      </div>
+
+    </div>
+
+
+    <div class="mr-summary-cell">
+
+      <span class="kicker" data-lang="mrReached">
+        Reached
+      </span>
+
+      <div class="mr-summary-value" id="mr-reached">
+        01
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JOURNEY TOOLBAR -->
+
+  <div class="mr-toolbar">
+
+    <div class="grow">
+
+      <h2 data-lang="mrJourneyTitle">
+        My Journeys
+      </h2>
+
+    </div>
+
+    <span class="mr-count" id="mr-count">
+      4
+    </span>
+
+  </div>
+
+
+  <!-- JOURNEY FILTER -->
+
+  <div class="mr-filters" id="mr-filters">
+
+    <button
+      type="button"
+      class="active"
+      data-mr-filter="all"
+      aria-pressed="true"
+    >
+
+      <span data-lang="mrAll">
+        All
+      </span>
+
+    </button>
+
+
+    <button
+      type="button"
+      data-mr-filter="active"
+      aria-pressed="false"
+    >
+
+      <span data-lang="mrMonitoring">
+        Monitoring
+      </span>
+
+    </button>
+
+
+    <button
+      type="button"
+      data-mr-filter="reached"
+      aria-pressed="false"
+    >
+
+      <span data-lang="mrReached">
+        Reached
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- JOURNEY LIST -->
+
+  <div id="mr-journeys" class="mr-journeys">
+
+    <!--
+      Journey cards dynamically rendered here.
+
+      Each journey contains:
+
+      · Portfolio name
+      · Portfolio source
+      · Monitoring status
+      · Initial NAV
+      · Current NAV
+      · Target NAV
+      · Distance to target
+      · Progress indicator
+      · Expandable NAV chart
+      · Portfolio holdings
+      · Modify target
+      · Close journey
+    -->
+
+  </div>
+
+
+  <!-- EMPTY ROOM -->
+
+  <div class="panel mr-empty" id="mr-empty" hidden>
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>
+    </svg>
+
+    <h2 data-lang="mrEmptyTitle">
+      Your next journey starts here.
+    </h2>
+
+    <p class="muted" data-lang="mrEmptySub">
+      Choose a portfolio and set a personal
+      NAV target to start monitoring.
+    </p>
+
+  </div>
+
+
+  <!-- LAUNCH ANOTHER JOURNEY -->
+
+  <button
+    type="button"
+    class="mr-launch"
+    id="mr-launch"
+    data-page="1"
+  >
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    >
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+
+    <span data-lang="mrLaunch">
+      Launch another journey
+    </span>
+
+  </button>
+
+
+  <!-- MONITORING INFORMATION -->
+
+  <div class="mr-footer">
+
+    <div class="mr-monitoring-status">
+
+      <span class="mr-status-dot"></span>
+
+      <span data-lang="mrSystemStatus">
+        Automatic target monitoring
+      </span>
+
+    </div>
+
+    <p class="muted" data-lang="mrMonitoringNote">
+      You will receive an email when your target
+      is reached. Monitoring then stops automatically.
+    </p>
+
+  </div>
+
+
+</section>	
+
   </main>
 
+<!-- =================================================
+     FIVE-TAB BOTTOM NAVIGATION
+================================================== -->
+
+<nav class="nav" id="nav">
+
+  <button data-page="1" class="active">
+
+    <span data-icon="home"></span>
+
+    <span data-lang="welcome">
+      Welcome
+    </span>
+
+  </button>
 
 
-  <!-- =================================================
-       FOUR-TAB BOTTOM NAVIGATION
-  ================================================== -->
+  <button data-page="2">
 
-  <nav class="nav" id="nav">
+    <span data-icon="compass"></span>
 
-    <button data-page="1" class="active">
+    <span data-lang="inspiration">
+      Inspiration
+    </span>
 
-      <span data-icon="home"></span>
-
-      <span data-lang="welcome">
-        Welcome
-      </span>
-
-    </button>
+  </button>
 
 
-    <button data-page="2">
+  <button data-page="3">
 
-      <span data-icon="compass"></span>
+    <span data-icon="activity"></span>
 
-      <span data-lang="inspiration">
-        Inspiration
-      </span>
+    <span data-lang="pulse">
+      Market Pulse
+    </span>
 
-    </button>
-
-
-    <button data-page="3">
-
-      <span data-icon="activity"></span>
-
-      <span data-lang="pulse">
-        Market Pulse
-      </span>
-
-    </button>
+  </button>
 
 
-    <button data-page="4">
+  <button data-page="4">
 
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-      >
-        <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
-        <path d="m3 12 9 5 9-5"/>
-        <path d="m3 16 9 5 9-5"/>
-      </svg>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+      <path d="m3 12 9 5 9-5"/>
+      <path d="m3 16 9 5 9-5"/>
+    </svg>
 
-      <span data-lang="myPortfolio">
-        My Portfolio
-      </span>
+    <span data-lang="myPortfolio">
+      My Portfolio
+    </span>
 
-    </button>
+  </button>
 
-  </nav>
+
+  <!-- MY ROOM -->
+
+  <button data-page="5" id="my-room-nav">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="8" r="3.5"/>
+      <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+    </svg>
+
+    <span
+      id="my-room-notification"
+      class="nav-notification"
+      hidden
+    >
+      0
+    </span>
+
+    <span data-lang="myRoom">
+      My Room
+    </span>
+
+  </button>
+
+</nav>
 
 </div>
-
-
 
 <script src="./engine.js"></script><script>
 'use strict';
@@ -1371,7 +2395,30 @@ const MP_STATE = {
   targetNAV:null
 };
 
+/* =====================================================
+   MY ROOM · STATE
+===================================================== */
+/* =====================================================
+   MY ROOM · STATE
+===================================================== */
 
+const MR_STATE = {
+
+  initialized:false,
+
+  loading:false,
+
+  journeys:[],
+
+  filter:"all",
+
+  openJourney:null,
+
+  modifyJourney:null,
+
+  minimumTargetDistance:0.02
+
+};
 
 
 const TXT = {
@@ -1596,6 +2643,53 @@ const TXT = {
 
     mpMethodNote: 'Hypothetical portfolio performance based on equal weights and daily rebalancing.',
 
+myRoom: "My Room",
+
+mrKicker: "YOUR PERSONAL SPACE",
+mrTitle: "My Room",
+mrSub: "Your market ideas in motion.",
+
+mrJourneys: "Journeys",
+mrJourney: "Journey",
+mrJourneyTitle: "My Journeys",
+
+mrMonitoring: "Monitoring",
+mrReached: "Reached",
+mrAll: "All",
+
+mrDeparture: "Departure",
+mrCurrentNAV: "Current NAV",
+mrTargetNAV: "Target NAV",
+mrHitNAV: "HIT NAV",
+
+mrUpperTarget: "Upper target",
+mrLowerTarget: "Lower target",
+mrToTarget: "to target",
+
+mrDestinationReached: "Destination reached",
+
+mrSourceModel: "Market story",
+
+mrSince: "Since",
+
+mrHitNote: "Your target was reached. Monitoring has stopped.",
+
+mrModify: "Modify target",
+mrClose: "Close journey",
+mrReport: "Portfolio report",
+
+mrLaunch: "Launch another journey",
+
+mrEmptyTitle: "Your next journey starts here.",
+
+mrEmptySub: "Choose a portfolio and set a personal NAV target to start monitoring.",
+
+mrNoResults: "No journeys in this category.",
+
+mrSystemStatus: "Automatic target monitoring",
+
+mrMonitoringNote: "You will receive an email when your target is reached. Monitoring then stops automatically.",
+
 
     /* -------------------------------------------------
        13 · MY PORTFOLIO · PERSONAL TARGET
@@ -1680,6 +2774,55 @@ const TXT = {
 
     viewRows: 'Listevisning',
     viewCards: 'Kortvisning',
+
+/* MY ROOM */
+
+myRoom: "Mit Rum",
+
+mrKicker: "DIT PERSONLIGE RUM",
+mrTitle: "MitRum",
+mrSub: "Dine markedsideer i bevægelse.",
+
+mrJourneys: "Rejser",
+mrJourney: "Rejse",
+mrJourneyTitle: "Mine rejser",
+
+mrMonitoring: "Overvåges",
+mrReached: "Nået",
+mrAll: "Alle",
+
+mrDeparture: "Start-NAV",
+mrCurrentNAV: "Aktuel NAV",
+mrTargetNAV: "Ønsket NAV",
+mrHitNAV: "Opnået NAV",
+
+mrUpperTarget: "Øvre mål",
+mrLowerTarget: "Nedre mål",
+mrToTarget: "til målet",
+
+mrDestinationReached: "Målet er nået",
+
+mrSourceModel: "Markedsfortælling",
+
+mrSince: "Siden",
+
+mrHitNote: "Dit mål er nået. Overvågningen er stoppet.",
+
+mrModify: "Ændr mål",
+mrClose: "Afslut rejse",
+mrReport: "Porteføljerapport",
+
+mrLaunch: "Start en ny rejse",
+
+mrEmptyTitle: "Din næste rejse starter her.",
+
+mrEmptySub: "Vælg en portefølje og sæt dit personlige NAV-mål for at starte overvågningen.",
+
+mrNoResults: "Ingen rejser i denne kategori.",
+
+mrSystemStatus: "Automatisk overvågning",
+
+mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen stopper derefter automatisk.",
 
     attention: 'Stærkest denne uge',
 
@@ -2351,6 +3494,722 @@ function targetHTML(id, h){
 /* =====================================================
    MY PORTFOLIO · EQUAL WEIGHT CONSTRUCTION
 ===================================================== */
+
+/* =====================================================
+   MY ROOM · DUMMY DATA
+===================================================== */
+
+function initMyRoom(){
+
+  if(MR_STATE.initialized) return;
+
+  MR_STATE.journeys = [
+
+    {
+      id:"001",
+
+      source:"model",
+      modelNo:2,
+
+      portfolioName:"Neptoon ST Aggressive 3",
+
+      initialNAV:484.29,
+      currentNAV:523.82,
+      targetNAV:550.00,
+
+      isTargetAbove:true,
+      isTargetReached:false,
+
+      reachedNAV:null,
+      reachedAt:null,
+
+      createdAt:"2026-11-25",
+
+      holdings:[]
+    },
+
+    {
+      id:"002",
+
+      source:"custom",
+      modelNo:null,
+
+      portfolioName:"My Technology Portfolio",
+
+      initialNAV:312.45,
+      currentNAV:341.72,
+      targetNAV:340.00,
+
+      isTargetAbove:true,
+      isTargetReached:true,
+
+      reachedNAV:341.72,
+      reachedAt:"2026-12-08",
+
+      createdAt:"2026-11-26",
+
+      holdings:[]
+    },
+
+    {
+      id:"003",
+
+      source:"model",
+      modelNo:8,
+
+      portfolioName:"Neptoon ST Defensive 2",
+
+      initialNAV:242.80,
+      currentNAV:231.65,
+      targetNAV:210.00,
+
+      isTargetAbove:false,
+      isTargetReached:false,
+
+      reachedNAV:null,
+      reachedAt:null,
+
+      createdAt:"2026-11-27",
+
+      holdings:[]
+    },
+
+    {
+      id:"004",
+
+      source:"inspiration",
+      modelNo:null,
+
+      portfolioName:"European Opportunities",
+
+      initialNAV:186.42,
+      currentNAV:181.32,
+      targetNAV:220.00,
+
+      isTargetAbove:true,
+      isTargetReached:false,
+
+      reachedNAV:null,
+      reachedAt:null,
+
+      createdAt:"2026-12-01",
+
+      holdings:[]
+    }
+
+  ];
+
+  MR_STATE.initialized = true;
+
+  console.log(
+    "SENTIMENTOR · MY ROOM INITIALIZED",
+    MR_STATE.journeys
+  );
+
+}
+
+/* =====================================================
+   MY ROOM · JOURNEY CALCULATIONS
+===================================================== */
+
+function getMRProgress(journey){
+
+  if(journey.isTargetReached){
+    return 100;
+  }
+
+  const distance =
+    journey.targetNAV - journey.initialNAV;
+
+  if(!Number.isFinite(distance) || distance === 0){
+    return 0;
+  }
+
+  const progress =
+
+    (
+      (journey.currentNAV - journey.initialNAV)
+      / distance
+    ) * 100;
+
+  return Math.max(
+    0,
+    Math.min(100,progress)
+  );
+
+}
+
+
+function getMRTargetDistance(journey){
+
+  if(journey.isTargetReached){
+    return 0;
+  }
+
+  if(
+    !Number.isFinite(journey.currentNAV) ||
+    journey.currentNAV <= 0
+  ){
+    return null;
+  }
+
+  return (
+    journey.targetNAV / journey.currentNAV
+  ) - 1;
+
+}
+
+
+function getMRSourceLabel(journey){
+
+  switch(journey.source){
+
+    case "model":
+      return t("mrSourceModel");
+
+    case "inspiration":
+      return t("inspiration");
+
+    case "custom":
+      return t("myPortfolio");
+
+    default:
+      return "";
+
+  }
+
+}
+
+/* =====================================================
+   MY ROOM · JOURNEY CARD
+===================================================== */
+
+function mrJourneyHTML(journey){
+
+  const id = journey.id;
+
+  const reached =
+    journey.isTargetReached;
+
+  const open =
+    MR_STATE.openJourney === id;
+
+  const progress =
+    getMRProgress(journey);
+
+  const distance =
+    getMRTargetDistance(journey);
+
+  const source =
+    getMRSourceLabel(journey);
+
+  const displayNAV =
+    reached
+      ? journey.reachedNAV
+      : journey.currentNAV;
+
+
+  return `
+
+    <article
+      class="mr-journey ${reached ? "reached" : ""}"
+      id="mr-journey-${id}"
+    >
+
+
+      <!-- JOURNEY HEADER -->
+
+      <button
+        type="button"
+        class="mr-journey-head"
+        data-mr-open="${id}"
+        aria-expanded="${open}"
+      >
+
+        <div class="grow">
+
+          <div class="mr-journey-no">
+            ${esc(t("mrJourney"))} · ${id}
+          </div>
+
+          <h3 class="mr-journey-name">
+            ${esc(journey.portfolioName)}
+          </h3>
+
+          <div class="mr-journey-source">
+            ${esc(source)}
+          </div>
+
+        </div>
+
+
+        <div class="mr-journey-meta">
+
+          <span class="mr-status ${reached ? "reached" : ""}">
+
+            <span class="mr-status-dot"></span>
+
+            ${esc(
+              t(reached ? "mrReached" : "mrMonitoring")
+            )}
+
+          </span>
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+
+            ${
+              open
+                ? '<path d="m6 15 6-6 6 6"/>'
+                : '<path d="m6 9 6 6 6-6"/>'
+            }
+
+          </svg>
+
+        </div>
+
+      </button>
+
+
+      <!-- NAV METRICS -->
+
+      <div class="mr-nav-grid">
+
+        <div class="mr-nav-cell">
+
+          <span class="mr-nav-label">
+            ${esc(t("mrDeparture"))}
+          </span>
+
+          <div class="mr-nav-value">
+            ${fmt(journey.initialNAV)}
+          </div>
+
+        </div>
+
+
+        <div class="mr-nav-cell current">
+
+          <span class="mr-nav-label">
+
+            ${esc(
+              t(reached ? "mrHitNAV" : "mrCurrentNAV")
+            )}
+
+          </span>
+
+          <div class="mr-nav-value">
+            ${fmt(displayNAV)}
+          </div>
+
+        </div>
+
+
+        <div class="mr-nav-cell">
+
+          <span class="mr-nav-label">
+            ${esc(t("mrTargetNAV"))}
+          </span>
+
+          <div class="mr-nav-value">
+            ${fmt(journey.targetNAV)}
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- JOURNEY PROGRESS -->
+
+      <div class="mr-progress">
+
+        <div class="mr-progress-track">
+
+          <div
+            class="mr-progress-fill"
+            style="width:${progress}%"
+          ></div>
+
+          <div
+            class="mr-progress-marker"
+            style="left:${progress}%"
+          ></div>
+
+          <div class="mr-progress-destination"></div>
+
+        </div>
+
+
+        <div class="mr-progress-meta">
+
+          <span class="mr-direction">
+
+            ${
+              journey.isTargetAbove
+                ? "↑ " + esc(t("mrUpperTarget"))
+                : "↓ " + esc(t("mrLowerTarget"))
+            }
+
+          </span>
+
+
+          <span class="mr-distance">
+
+            ${
+              reached
+
+                ? esc(t("mrDestinationReached"))
+
+                : pct(distance) + " " +
+                  esc(t("mrToTarget"))
+            }
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- EXPANDED DETAILS -->
+
+      ${
+        open
+          ? mrJourneyDetailHTML(journey)
+          : ""
+      }
+
+    </article>
+
+  `;
+
+}
+
+/* =====================================================
+   MY ROOM · JOURNEY DETAILS
+===================================================== */
+
+function mrJourneyDetailHTML(journey){
+
+  const id = journey.id;
+
+  return `
+
+    <div class="mr-detail">
+
+
+      <!-- JOURNEY HISTORY -->
+
+      <div class="mr-detail-section">
+
+        <div class="mr-detail-meta">
+
+          <span>
+            ${esc(t("mrSince"))}
+            ${esc(journey.createdAt)}
+          </span>
+
+          <span>EUR NAV</span>
+
+        </div>
+
+        ${chartHTML("mr-" + id)}
+
+      </div>
+
+
+      <!-- TARGET REACHED INFORMATION -->
+
+      ${
+        journey.isTargetReached
+
+          ? `
+
+            <p class="mr-hit-note">
+              ${esc(t("mrHitNote"))}
+            </p>
+
+          `
+
+          : ""
+      }
+
+
+      <!-- PORTFOLIO HOLDINGS -->
+
+      ${
+        journey.holdings?.length
+
+          ? `
+
+            <div class="mr-detail-section">
+
+              <div class="row between">
+
+                <span class="kicker">
+                  ${esc(t("companies"))}
+                </span>
+
+                <small>
+                  ${esc(t("weight"))}
+                </small>
+
+              </div>
+
+              ${
+                journey.holdings
+                  .map(h => holdingHTML(h))
+                  .join("")
+              }
+
+            </div>
+
+          `
+
+          : ""
+      }
+
+
+      <!-- JOURNEY ACTIONS -->
+
+      <div class="mr-actions">
+
+        <button
+          type="button"
+          class="mr-modify"
+          data-mr-modify="${id}"
+          disabled
+        >
+
+          ${esc(t("mrModify"))}
+
+        </button>
+
+
+        <button
+          type="button"
+          class="mr-close"
+          data-mr-close="${id}"
+          disabled
+        >
+
+          ${esc(t("mrClose"))}
+
+        </button>
+
+      </div>
+
+
+      <!-- PORTFOLIO REPORT -->
+
+      <button
+        type="button"
+        class="mr-report"
+        data-mr-report="${id}"
+        disabled
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+
+          <path d="M6 3h8l4 4v14H6Z"/>
+          <path d="M14 3v5h4"/>
+          <path d="M9 12h6M9 16h6"/>
+
+        </svg>
+
+        ${esc(t("mrReport"))}
+
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   MY ROOM · MAIN RENDER
+===================================================== */
+
+function renderMyRoom(){
+
+  initMyRoom();
+
+  const container =
+    document.getElementById("mr-journeys");
+
+  if(!container) return;
+
+
+  const journeys =
+    MR_STATE.journeys;
+
+  const total =
+    journeys.length;
+
+  const reached =
+    journeys.filter(
+      j => j.isTargetReached
+    ).length;
+
+  const active =
+    total - reached;
+
+
+  /* SUMMARY COUNTERS */
+
+  document.getElementById("mr-total").textContent =
+    String(total).padStart(2,"0");
+
+  document.getElementById("mr-active").textContent =
+    String(active).padStart(2,"0");
+
+  document.getElementById("mr-reached").textContent =
+    String(reached).padStart(2,"0");
+
+
+  /* FILTER JOURNEYS */
+
+  const filtered = journeys.filter(journey => {
+
+    if(MR_STATE.filter === "active"){
+      return !journey.isTargetReached;
+    }
+
+    if(MR_STATE.filter === "reached"){
+      return journey.isTargetReached;
+    }
+
+    return true;
+
+  });
+
+
+  document.getElementById("mr-count").textContent =
+    filtered.length;
+
+
+  /* FILTER BUTTONS */
+
+  document
+    .querySelectorAll("[data-mr-filter]")
+    .forEach(button => {
+
+      const active =
+        button.dataset.mrFilter === MR_STATE.filter;
+
+      button.classList.toggle(
+        "active",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+
+  /* RENDER JOURNEYS */
+
+  container.innerHTML =
+
+    filtered.length
+
+      ? filtered
+          .map(journey => mrJourneyHTML(journey))
+          .join("")
+
+      : total > 0
+
+        ? `<p class="muted">${esc(t("mrNoResults"))}</p>`
+
+        : "";
+
+
+  /* EMPTY ROOM */
+
+  document.getElementById("mr-empty").hidden =
+    total > 0;
+
+}
+
+/* =====================================================
+   MY ROOM · EVENT BINDINGS
+===================================================== */
+
+function bindMyRoom(){
+
+  const page =
+    document.getElementById("page5");
+
+  if(!page) return;
+
+  if(page.dataset.mrBound === "true") return;
+
+  page.dataset.mrBound = "true";
+
+
+  page.addEventListener("click",event => {
+
+
+    /* FILTER */
+
+    const filterButton =
+      event.target.closest("[data-mr-filter]");
+
+    if(filterButton){
+
+      MR_STATE.filter =
+        filterButton.dataset.mrFilter;
+
+      MR_STATE.openJourney = null;
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* EXPAND / COLLAPSE */
+
+    const openButton =
+      event.target.closest("[data-mr-open]");
+
+    if(openButton){
+
+      const id =
+        openButton.dataset.mrOpen;
+
+      MR_STATE.openJourney =
+
+        MR_STATE.openJourney === id
+
+          ? null
+
+          : id;
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+  });
+
+}
 
 function getMPHoldingRows(){
 
