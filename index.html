@@ -419,9 +419,97 @@
 
 }
 
+/* =====================================================
+   NAV TARGET · RELATIVE SLIDER
+===================================================== */
+
+.target-slider-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  height:26px;
+}
+
+.target-zero-divider{
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:#7B8795;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:1;
+}
+
+.target-relative{
+  position:relative;
+  width:100%;
+  margin:0;
+  z-index:2;
+  background:transparent;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+.target-relative::-webkit-slider-runnable-track{
+  height:5px;
+  background:#CCD3DB;
+  border:none;
+}
+
+.target-relative::-webkit-slider-thumb{
+  appearance:none;
+  -webkit-appearance:none;
+  width:14px;
+  height:14px;
+  margin-top:-4.5px;
+  border:none;
+  border-radius:50%;
+  background:#4E79BD;
+}
+
+.target-relative::-moz-range-track{
+  height:5px;
+  background:#CCD3DB;
+  border:none;
+}
+
+.target-relative::-moz-range-thumb{
+  width:14px;
+  height:14px;
+  border:none;
+  border-radius:50%;
+  background:#4E79BD;
+}
+
+.target-percent-scale{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  font-size:11px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.target-percent-scale span:nth-child(2){
+  text-align:center;
+  color:var(--ink);
+  font-weight:500;
+}
+
+.target-percent-scale span:last-child{
+  text-align:right;
+}
 
 
-</style></head><body>
+</style>
+
+
+
+
+
+
+</head><body>
 
 <body>
 
@@ -580,7 +668,7 @@
 
           <img
             class="cover-art"
-            src="./images/up.svg"
+            src="https://static.wixstatic.com/shapes/ebacf4_b3385b26768f4b14beb50dbeb5010205.svg"
             alt=""
           />
 
@@ -607,7 +695,7 @@
 
           <img
             class="cover-art"
-            src="./images/down.svg"
+            src="https://static.wixstatic.com/shapes/ebacf4_b3385b26768f4b14beb50dbeb5010205.svg"
             alt=""
           />
 
@@ -705,7 +793,7 @@
 
       <div id="story-cards" hidden></div>
 
-    </section>
+    </section>	
 
 
 
@@ -1071,18 +1159,34 @@
 
         </div>
 
-        <input
-          id="mp-target-slider"
-          class="target"
-          type="range"
-          min="0"
-          max="100"
-          step="0.01"
-          value="50"
-          data-lang-aria-label="mpTargetLabel"
-          aria-label="Desired NAV"
-          disabled
-        />
+<div class="target-slider-wrap">
+
+  <div class="target-zero-divider"></div>
+
+  <input
+    id="mp-target-slider"
+    class="target target-relative"
+    type="range"
+    min="-50"
+    max="50"
+    step="0.05"
+    value="0"
+    data-lang-aria-label="mpTargetLabel"
+    aria-label="Desired NAV"
+    disabled
+  />
+
+</div>
+
+<div class="target-percent-scale">
+
+  <span>−50%</span>
+
+  <span>0%</span>
+
+  <span>+50%</span>
+
+</div>
 
         <div class="row between">
 
@@ -1801,10 +1905,448 @@ function holdingHTML(h,extra=''){const meta=[h.country,h.sector_eng||h.sector].f
 
 function chartHTML(id){return `<div class="row between chart-readout" id="read-${id}"></div><canvas id="chart-${id}" aria-label="NAV history"></canvas><div class="row between"><small>${tr('base')}</small><small>${tr('accumulated')}</small></div>`;}
 
-function drawChart(id,h,target=null,benchmark=[]){const canvas=$('chart-'+id);if(!canvas||!h.length)return;const w=canvas.clientWidth,H=canvas.clientHeight;if(!w||!H)return;const dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const pad={l:42,r:12,t:12,b:24};const vals=[...h,...benchmark].map(r=>r.navEUR).filter(Number.isFinite);if(Number.isFinite(target))vals.push(target);let lo=Math.min(100,...vals),hi=Math.max(100,...vals);const spread=Math.max(10,hi-lo);lo=Math.max(0,lo-spread*.08);hi+=spread*.08;const start=Date.parse(h[0].date),end=Date.parse(h.at(-1).date);const x=r=>pad.l+(Date.parse(r.date)-start)/Math.max(1,end-start)*(w-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);function paint(i=h.length-1){ctx.clearRect(0,0,w,H);ctx.font='10px system-ui';ctx.textAlign='right';for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4;ctx.strokeStyle='#CCD3DB';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(pad.l,y(v));ctx.lineTo(w-pad.r,y(v));ctx.stroke();ctx.fillStyle='#7B8795';ctx.fillText(fmt(v,0),pad.l-5,y(v)+3);}function line(rows,color){ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();rows.forEach((r,j)=>{if(j)ctx.lineTo(x(r),y(r.navEUR));else ctx.moveTo(x(r),y(r.navEUR));});ctx.stroke();}if(benchmark.length)line(benchmark,'#9CA8B5');line(h,'#4E79BD');if(Number.isFinite(target)){ctx.strokeStyle='#47855C';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(pad.l,y(target));ctx.lineTo(w-pad.r,y(target));ctx.stroke();ctx.setLineDash([]);}const r=h[i];ctx.strokeStyle='#7B8795';ctx.beginPath();ctx.moveTo(x(r),pad.t);ctx.lineTo(x(r),H-pad.b);ctx.stroke();ctx.fillStyle='#4E79BD';ctx.beginPath();ctx.arc(x(r),y(r.navEUR),3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7B8795';ctx.textAlign='left';ctx.fillText(h[0].date.slice(0,4),pad.l,H-5);ctx.textAlign='right';ctx.fillText(h.at(-1).date.slice(0,4),w-pad.r,H-5);$('read-'+id).innerHTML=`<span>${esc(r.date)} · <b>${fmt(r.navEUR)}</b>${r.indicative?' · '+esc(t('indicative')):''}</span><b class="${cls(r.navEUR/100-1)}">${pct(r.navEUR/100-1)}</b>`;}canvas.onpointermove=e=>{const xx=e.clientX-canvas.getBoundingClientRect().left;const time=start+(xx-pad.l)/(w-pad.l-pad.r)*(end-start);let a=0,b=h.length-1;while(a<b){const m=(a+b)>>1;if(Date.parse(h[m].date)<time)a=m+1;else b=m;}if(a>0&&Math.abs(Date.parse(h[a-1].date)-time)<Math.abs(Date.parse(h[a].date)-time))a--;paint(a);};canvas.onpointerleave=canvas.onpointerup=canvas.onpointercancel=()=>paint();paint();}
+function drawChart(id,h,target=null,benchmark=[]){const canvas=$('chart-'+id);if(!canvas||!h.length)return;const w=canvas.clientWidth,H=canvas.clientHeight;if(!w||!H)return;const dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const pad={l:42,r:12,t:12,b:24};const vals=[...h,...benchmark].map(r=>r.navEUR).filter(Number.isFinite);if(Number.isFinite(target))vals.push(target);let lo=Math.min(100,...vals),hi=Math.max(100,...vals);const spread=Math.max(10,hi-lo);lo=Math.max(0,lo-spread*.08);hi+=spread*.08;const start=Date.parse(h[0].date),end=Date.parse(h.at(-1).date);const x=r=>pad.l+(Date.parse(r.date)-start)/Math.max(1,end-start)*(w-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
 
 
-function targetHTML(id,h){const n=h.at(-1)?.navEUR;if(!Number.isFinite(n)||n<=0)return '';const min=Math.max(.01,n*.5),max=n*1.5,step=Math.max(.01,n/200);const v=Math.min(max,Math.max(min,UI.targets[id]??n));UI.targets[id]=v;return `<div class="section"><div class="kicker">${tr('target')}</div><h3>${tr('targetQuestion')}</h3><div class="row between"><div class="metric" id="target-value-${id}">${fmt(v)}</div><div class="right"><b id="target-pct-${id}">${pct(v/n-1)}</b><small class="sub">${tr('fromCurrent')}</small></div></div><input class="target" id="target-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-lang-aria-label="target"/><div class="row between"><small>${fmt(min,0)}</small><small>${fmt(max,0)}</small></div><div class="section"><h3>${tr('report')}</h3><input class="email" type="email" autocomplete="email" disabled data-lang-placeholder="email" placeholder="${esc(t('email'))}"/><label class="row"><input type="checkbox" disabled/> <small>${tr('notify')}</small></label><label class="row"><input type="checkbox" disabled/> <small>${tr('includeWealth')}</small></label><button class="primary" disabled>${tr('send')}</button><p class="notice">${tr('pending')} · ${tr('privacy')}</p></div></div>`;}
+
+
+/* =====================================================
+   CHART · PAINT
+===================================================== */
+
+function paint(i = h.length - 1, showCrosshair = false){
+
+  ctx.clearRect(0, 0, w, H);
+
+  ctx.font = '10px system-ui';
+  ctx.textAlign = 'right';
+
+
+  /* ---------------------------------------------------
+     Y AXIS & GRID
+  --------------------------------------------------- */
+
+  for(let j = 0; j <= 4; j++){
+
+    const v = lo + (hi - lo) * j / 4;
+
+    ctx.strokeStyle = '#CCD3DB';
+    ctx.lineWidth = 0.6;
+
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y(v));
+    ctx.lineTo(w - pad.r, y(v));
+    ctx.stroke();
+
+    ctx.fillStyle = '#7B8795';
+
+    ctx.fillText(
+      fmt(v, 0),
+      pad.l - 5,
+      y(v) + 3
+    );
+
+  }
+
+
+  /* ---------------------------------------------------
+     TIME SERIES
+  --------------------------------------------------- */
+
+  function line(rows, color){
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+
+    rows.forEach((r, j) => {
+
+      if(j){
+
+        ctx.lineTo(x(r), y(r.navEUR));
+
+      }else{
+
+        ctx.moveTo(x(r), y(r.navEUR));
+
+      }
+
+    });
+
+    ctx.stroke();
+
+  }
+
+  if(benchmark.length){
+
+    line(benchmark, '#9CA8B5');
+
+  }
+
+  line(h, '#4E79BD');
+
+
+  /* ---------------------------------------------------
+     PERSONAL NAV TARGET
+  --------------------------------------------------- */
+
+  if(Number.isFinite(target)){
+
+    ctx.save();
+
+    ctx.strokeStyle = '#47855C';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y(target));
+    ctx.lineTo(w - pad.r, y(target));
+    ctx.stroke();
+
+    ctx.restore();
+
+  }
+
+
+  /* ---------------------------------------------------
+     INTERACTIVE CROSSHAIR
+  --------------------------------------------------- */
+
+  const r = h[i];
+
+  if(showCrosshair){
+
+    ctx.save();
+
+    ctx.strokeStyle = '#9CA8B5';
+    ctx.lineWidth = 0.8;
+    ctx.setLineDash([2, 4]);
+
+    ctx.beginPath();
+    ctx.moveTo(x(r), pad.t);
+    ctx.lineTo(x(r), H - pad.b);
+    ctx.stroke();
+
+    ctx.restore();
+
+
+    /* HOLLOW NAV MARKER */
+
+    ctx.save();
+
+    ctx.fillStyle = '#FAFBFC';
+    ctx.strokeStyle = '#4E79BD';
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.arc(x(r), y(r.navEUR), 3.5, 0, Math.PI * 2);
+
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+
+  }
+
+
+  /* ---------------------------------------------------
+     X AXIS LABELS
+  --------------------------------------------------- */
+
+  ctx.fillStyle = '#7B8795';
+
+  ctx.textAlign = 'left';
+
+  ctx.fillText(
+    h[0].date.slice(0, 4),
+    pad.l,
+    H - 5
+  );
+
+  ctx.textAlign = 'right';
+
+  ctx.fillText(
+    h.at(-1).date.slice(0, 4),
+    w - pad.r,
+    H - 5
+  );
+
+
+  /* ---------------------------------------------------
+     NAV READOUT
+  --------------------------------------------------- */
+
+  $('read-' + id).innerHTML = `
+
+    <span>
+      ${esc(r.date)} ·
+      <b>${fmt(r.navEUR)}</b>
+      ${r.indicative ? ' · ' + esc(t('indicative')) : ''}
+    </span>
+
+    <b class="${cls(r.navEUR / 100 - 1)}">
+      ${pct(r.navEUR / 100 - 1)}
+    </b>
+
+  `;
+
+}
+
+
+/* =====================================================
+   CHART · POINTER INTERACTION
+===================================================== */
+
+canvas.onpointermove = e => {
+
+  const xx =
+    e.clientX -
+    canvas.getBoundingClientRect().left;
+
+  const time =
+    start +
+    (xx - pad.l) /
+    (w - pad.l - pad.r) *
+    (end - start);
+
+
+  /* FIND NEAREST VALUATION DATE */
+
+  let a = 0;
+  let b = h.length - 1;
+
+  while(a < b){
+
+    const m = (a + b) >> 1;
+
+    if(Date.parse(h[m].date) < time){
+
+      a = m + 1;
+
+    }else{
+
+      b = m;
+
+    }
+
+  }
+
+  if(
+    a > 0 &&
+    Math.abs(Date.parse(h[a - 1].date) - time) <
+    Math.abs(Date.parse(h[a].date) - time)
+  ){
+
+    a--;
+
+  }
+
+  paint(a, true);
+
+};
+
+
+/* =====================================================
+   CHART · RESET INTERACTION
+===================================================== */
+
+canvas.onpointerleave =
+canvas.onpointerup =
+canvas.onpointercancel = () => {
+
+  paint();
+
+};
+
+
+/* =====================================================
+   CHART · INITIAL PAINT
+===================================================== */
+
+paint();
+
+}
+
+
+
+/* =====================================================
+   NAV TARGET · HTML
+===================================================== */
+
+function targetHTML(id, h){
+
+  const n = h.at(-1)?.navEUR;
+
+  if(!Number.isFinite(n) || n <= 0) return '';
+
+
+  /* ---------------------------------------------------
+     RELATIVE TARGET SCALE
+  --------------------------------------------------- */
+
+  const min = -50;
+  const max = 50;
+  const step = 0.05;
+
+  const storedNAV = UI.targets[id] ?? n;
+
+  const relative = Math.min(
+    max,
+    Math.max(
+      min,
+      (storedNAV / n - 1) * 100
+    )
+  );
+
+  const relativeValue =
+    Math.round(relative / step) * step;
+
+  const v =
+    n * (1 + relativeValue / 100);
+
+  UI.targets[id] = v;
+
+
+  /* ---------------------------------------------------
+     HTML
+  --------------------------------------------------- */
+
+  return `
+
+    <div class="section">
+
+      <div class="kicker">
+        ${tr('target')}
+      </div>
+
+      <h3>${tr('targetQuestion')}</h3>
+
+
+      <!-- TARGET READOUT -->
+
+      <div class="row between">
+
+        <div
+          class="metric"
+          id="target-value-${id}"
+        >
+          ${fmt(v)}
+        </div>
+
+        <div class="right">
+
+          <b id="target-pct-${id}">
+            ${pct(v / n - 1)}
+          </b>
+
+          <small class="sub">
+            ${tr('fromCurrent')}
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- RELATIVE NAV SLIDER -->
+
+      <div class="target-slider-wrap">
+
+        <div class="target-zero-divider"></div>
+
+        <input
+          class="target target-relative"
+          id="target-${id}"
+          type="range"
+          min="${min}"
+          max="${max}"
+          step="${step}"
+          value="${relativeValue}"
+          data-lang-aria-label="target"
+        />
+
+      </div>
+
+
+      <!-- PERCENTAGE SCALE -->
+
+      <div class="target-percent-scale">
+
+        <span>−50%</span>
+
+        <span>0%</span>
+
+        <span>+50%</span>
+
+      </div>
+
+
+      <!-- ABSOLUTE NAV SCALE -->
+
+      <div class="target-percent-scale">
+
+        <span>${fmt(n * 0.5, 0)}</span>
+
+        <span>${fmt(n, 0)}</span>
+
+        <span>${fmt(n * 1.5, 0)}</span>
+
+      </div>
+
+
+      <!-- PERSONAL REPORT -->
+
+      <div class="section">
+
+        <h3>${tr('report')}</h3>
+
+        <input
+          class="email"
+          type="email"
+          autocomplete="email"
+          disabled
+          data-lang-placeholder="email"
+          placeholder="${esc(t('email'))}"
+        />
+
+        <label class="row">
+
+          <input type="checkbox" disabled/>
+
+          <small>${tr('notify')}</small>
+
+        </label>
+
+        <label class="row">
+
+          <input type="checkbox" disabled/>
+
+          <small>${tr('includeWealth')}</small>
+
+        </label>
+
+        <button class="primary" disabled>
+
+          ${tr('send')}
+
+        </button>
+
+        <p class="notice">
+
+          ${tr('pending')} · ${tr('privacy')}
+
+        </p>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
 
 /* =====================================================
    MY PORTFOLIO · EQUAL WEIGHT CONSTRUCTION
@@ -1856,7 +2398,70 @@ function getSTModelName(modelNo){
 
 }
 
-function bindTarget(id,h,b=[]){const el=$('target-'+id);if(!el)return;el.oninput=()=>{const v=Number(el.value);UI.targets[id]=v;$('target-value-'+id).textContent=fmt(v);$('target-pct-'+id).textContent=pct(v/h.at(-1).navEUR-1);drawChart(id,h,v,b);};drawChart(id,h,UI.targets[id],b);}
+/* =====================================================
+   NAV TARGET · BIND RELATIVE SLIDER
+===================================================== */
+
+function bindTarget(id, h, b = []){
+
+  const el = $('target-' + id);
+
+  const n = h.at(-1)?.navEUR;
+
+  if(!el || !Number.isFinite(n) || n <= 0) return;
+
+
+  /* ---------------------------------------------------
+     SLIDER INTERACTION
+  --------------------------------------------------- */
+
+  el.oninput = () => {
+
+    const relative =
+      Number(el.value) / 100;
+
+    const v =
+      n * (1 + relative);
+
+
+    /* STORE ABSOLUTE NAV */
+
+    UI.targets[id] = v;
+
+
+    /* UPDATE READOUT */
+
+    $('target-value-' + id).textContent =
+      fmt(v);
+
+    $('target-pct-' + id).textContent =
+      pct(relative);
+
+
+    /* UPDATE CHART */
+
+    drawChart(
+      id,
+      h,
+      v,
+      b
+    );
+
+  };
+
+
+  /* ---------------------------------------------------
+     INITIAL CHART
+  --------------------------------------------------- */
+
+  drawChart(
+    id,
+    h,
+    UI.targets[id],
+    b
+  );
+
+}
 
 
 function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');if(UI.open!==null)bindTarget('m'+UI.open,history(UI.open));}
