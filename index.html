@@ -1251,34 +1251,20 @@
    MY PORTFOLIO · STATE
 ===================================================== */
 
+
+
+/* =====================================================
+   MY PORTFOLIO · STATE AND ELIGIBLE STOCK UNIVERSE
+===================================================== */
 const MP_STATE = {
-
-  initialized: false,
-
-  maxHoldings: 7,
-
-  minHoldings: 1,
-
-  initialCount: 4,
-
-  universe: [],
-
-  initialHoldings: [],
-
-  holdings: [],
-
-  undoStack: [],
-
-  activeSlot: null,
-
-  history: [],
-
-  currentNAV: null,
-
-  targetNAV: null,
-
-  includeLongTermWealthPlan: false
-
+  initialized:false,
+  universe:[],
+  initialHoldings:[],
+  holdings:Array(7).fill(null),
+  undoStack:[],
+  activeSlot:null,
+  history:[],
+  targetNAV:null
 };
 
 
@@ -1927,19 +1913,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('language').onclick=()=>{LANG=LANG==='da'?'en':'da';render();};$('brand').onclick=()=>go(1);$('company-search').oninput=()=>{UI.company=null;renderCompanies();};$('all-companies').onclick=()=>{UI.all=!UI.all;renderCompanies();};let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(SM_STATE.loaded)render();},150);});
 
 
-/* =====================================================
-   MY PORTFOLIO · STATE AND ELIGIBLE STOCK UNIVERSE
-===================================================== */
-const MP_STATE = {
-  initialized:false,
-  universe:[],
-  initialHoldings:[],
-  holdings:Array(7).fill(null),
-  undoStack:[],
-  activeSlot:null,
-  history:[],
-  targetNAV:null
-};
+
 
 async function initMyPortfolio(){
   if(MP_STATE.initialized) return;
