@@ -2,45 +2,2075 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Neptoon Wealth · SentiMentor</title>
 <style>
 :root{--bg:#E5E9EE;--paper:#FAFBFC;--ink:#25364B;--muted:#7B8795;--blue:#4E79BD;--green:#47855C;--red:#A84B43;--line:#CCD3DB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,input,select{font:inherit;border-radius:0}button{cursor:pointer;color:inherit;border:0;background:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}header,main{max-width:760px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--line)}.brand{text-align:left;padding:0}.brand small{letter-spacing:.18em;font-size:10px}.brand strong{display:block;font:32px Georgia,serif;font-weight:400}main{padding:16px 12px 100px}h1,h2,h3,p{margin:0}h1{font:30px Georgia,serif}h2{font:23px Georgia,serif}h3{font-size:15px;font-weight:500}.center{text-align:center}.muted,small{color:var(--muted)}.kicker{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.hero{margin:8px 0 20px}.hero p{margin-top:7px}.grid2,.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moods{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{padding:0;text-align:left;background:var(--paper);border-bottom:3px solid transparent}.cover.active{border-color:var(--blue)}.cover-art{height:clamp(110px,25vw,220px);display:block;width:100%;object-fit:cover}.cover-copy{padding:10px}.cover-copy b{font:24px Georgia,serif;display:block}.panel,.story{background:var(--paper);margin:8px 0;padding:14px}.story{padding:0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.right{text-align:right;font-variant-numeric:tabular-nums}.story-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px}.story-head .right{min-width:80px}.sub{display:block;font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.attention{color:var(--blue)}.detail{padding:0 12px 14px}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.holding{padding:7px 0;border-bottom:1px solid var(--bg)}.weight{width:48px;text-align:right}.bar{width:55px;height:4px;background:var(--bg)}.bar i{display:block;height:100%;background:var(--blue)}canvas{width:100%;height:185px;display:block;touch-action:pan-y}.chart-readout{font-size:13px;margin:6px 0}.target{width:100%;accent-color:var(--blue)}.email{width:100%;padding:10px;border:1px solid var(--line);background:white;margin:8px 0}.primary{background:var(--blue);color:white;padding:11px;width:100%;margin-top:10px}.mood{padding:12px 1px;border-bottom:3px solid var(--line);font-size:10px}.mood svg{display:block;margin:0 auto 7px;width:30px;height:30px}.mood.active{background:var(--paper);border-color:var(--mood)}.mood-quote{padding:16px 0}.mood-quote h2{margin-bottom:5px}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}.nav button{width:min(33.33%,250px);padding:10px 0;font-size:11px;color:var(--muted)}.nav button.active{color:var(--blue)}.nav svg{display:block;width:22px;height:22px;margin:0 auto 4px}.splash{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center}.splash h1{font-size:42px}.splash .moods{max-width:180px;margin:24px auto}.splash .moods svg{width:32px;height:32px;margin:auto}.progress{height:2px;background:var(--line);margin:22px auto;width:180px;overflow:hidden}.progress i{display:block;width:40%;height:100%;background:var(--blue);animation:load 1s infinite alternate}@keyframes load{to{transform:translateX(150%)}}.meter{height:8px;background:var(--bg);position:relative;flex:1}.meter:after{content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--muted)}.meter i{position:absolute;height:100%}.pulse-row{padding:9px 0;border-bottom:1px solid var(--bg)}.metric{font-size:25px;font-weight:400}.error{color:var(--red);padding:12px}.dots button{padding:4px 10px}.notice{font-size:11px;color:var(--muted);margin-top:8px} @media(min-width:650px){main{padding:24px 20px 100px}.panel{padding:20px}canvas{height:220px}}
+
+
+/* =====================================================
+   SENTIMENTOR · WELCOME TICKER
+===================================================== */
+
+.st-ticker{
+  background:#25364B;
+  color:#fff;
+  overflow:hidden;
+  max-width:760px;
+  margin:0 auto;
+}
+
+.st-ticker-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 12px 0;
+  font-size:9px;
+  letter-spacing:.10em;
+  color:#B9C3CE;
+}
+
+.st-ticker-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.st-ticker-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#A3D5B3;
+}
+
+.st-ticker-window{
+  overflow:hidden;
+  padding:8px 0 11px;
+}
+
+.st-ticker-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+}
+
+.st-ticker-track.running{
+  animation:stTickerRoll 100s linear infinite;
+}
+
+.st-ticker-group{
+  display:flex;
+  flex-shrink:0;
+}
+
+.st-ticker:hover .st-ticker-track,
+.st-ticker:focus-within .st-ticker-track,
+.st-ticker.paused .st-ticker-track{
+  animation-play-state:paused;
+}
+
+.st-ticker-item{
+  flex:0 0 185px;
+  width:185px;
+  padding:0 14px;
+  text-align:left;
+  border-right:1px solid rgba(255,255,255,.15);
+}
+
+.st-ticker-name{
+  font-size:10px;
+  color:#D3DBE3;
+  white-space:nowrap;
+}
+
+.st-ticker-value{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  margin-top:3px;
+  white-space:nowrap;
+}
+
+.st-ticker-nav{
+  font-size:17px;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+
+.st-ticker-return{
+  font-size:11px;
+}
+
+.st-ticker .positive{
+  color:#A3D5B3;
+}
+
+.st-ticker .negative{
+  color:#E5A5A0;
+}
+
+.st-ticker-meta{
+  font-size:10px;
+  color:#9CA8B5;
+  margin-top:2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+@keyframes stTickerRoll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .st-ticker-track.running{
+    animation:none;
+  }
+
+  .st-ticker-window{
+    overflow-x:auto;
+  }
+
+}
+
+
+/* =====================================================
+   WELCOME · EDITORIAL PRESENTATION
+===================================================== */
+
+.welcome-hero{
+  margin:6px 0 18px;
+  padding:8px 4px;
+}
+
+.welcome-hero h1{
+  font-size:28px;
+  line-height:1.15;
+}
+
+.welcome-hero p{
+  font-size:13px;
+  line-height:1.6;
+  margin-top:10px;
+}
+
+.cover-copy b{
+  font-size:21px;
+  font-weight:400;
+}
+
+.cover-copy span{
+  display:block;
+  font-size:12px;
+  margin-top:3px;
+}
+
+.cover-art{
+  height:clamp(100px,24vw,200px);
+}
+
+.st-family-head{
+  margin:18px 0 8px;
+}
+
+.st-family-head h2{
+  font-size:21px;
+}
+
+.st-view-controls{
+  display:flex;
+  gap:3px;
+}
+
+.st-view-controls button{
+  padding:7px;
+  color:var(--muted);
+}
+
+.st-view-controls button.active{
+  color:var(--blue);
+  background:var(--paper);
+}
+
+.st-view-controls svg{
+  width:19px;
+  height:19px;
+  display:block;
+}
+
+#stories .story{
+  margin:0;
+  border-bottom:1px solid var(--line);
+}
+
+#stories .story-head{
+  padding:13px 11px;
+}
+
+.st-model-name{
+  font-size:13px;
+  font-weight:500;
+}
+
+.st-model-meta{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+
+/* =====================================================
+   PAGE 4 · MY PORTFOLIO
+===================================================== */
+
+.mp-hero{
+  margin:8px 0 18px;
+}
+
+.mp-hero h1{
+  font-size:28px;
+}
+
+.mp-hero p{
+  font-size:13px;
+  margin-top:7px;
+}
+
+.mp-toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.mp-toolbar button{
+  padding:5px;
+  color:var(--muted);
+}
+
+.mp-toolbar svg{
+  width:19px;
+  height:19px;
+  display:block;
+}
+
+.mp-count{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.mp-basket{
+  padding:12px;
+}
+
+.mp-column-head{
+  display:flex;
+  justify-content:space-between;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+
+.mp-slot{
+  position:relative;
+  border-bottom:1px solid var(--bg);
+  min-height:48px;
+  touch-action:pan-y;
+}
+
+.mp-slot-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  padding:7px 0;
+  background:var(--paper);
+}
+
+.mp-slot-no{
+  width:18px;
+  flex-shrink:0;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.mp-stock-name{
+  font-size:13px;
+}
+
+.mp-stock-meta{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.mp-stock-weight{
+  font-size:13px;
+  min-width:48px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.mp-slot.empty .mp-slot-inner{
+  color:var(--blue);
+}
+
+.mp-add-label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.mp-add-icon{
+  font-size:18px;
+  font-weight:300;
+  color:var(--blue);
+}
+
+.mp-search-panel{
+  padding:8px;
+  background:var(--bg);
+}
+
+.mp-search-input{
+  width:100%;
+  border:1px solid var(--line);
+  padding:9px;
+  background:white;
+  font-size:13px;
+  color:var(--ink);
+}
+
+.mp-search-result{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  text-align:left;
+  padding:9px 4px;
+  border-bottom:1px solid var(--line);
+}
+
+.mp-search-result:last-child{
+  border-bottom:0;
+}
+
+.mp-total{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:12px;
+}
+
+.mp-total span{
+  font-size:12px;
+}
+
+.mp-method{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.mp-method svg{
+  width:12px;
+  height:12px;
+}
+
+.mp-delete{
+  color:var(--muted);
+  padding:5px;
+}
+
+.mp-delete:hover{
+  color:var(--red);
+}
+
+
+/* =====================================================
+   FOUR-TAB BOTTOM NAVIGATION
+===================================================== */
+
+.nav button{
+  width:min(25%,190px);
+  font-size:10px;
+}
+
+.nav svg{
+  width:21px;
+  height:21px;
+}
+
+@media(max-width:400px){
+
+  .nav button{
+    font-size:9px;
+  }
+
+  .welcome-hero h1{
+    font-size:26px;
+  }
+
+  .cover-copy b{
+    font-size:19px;
+  }
+
+  .st-model-name{
+    font-size:12px;
+  }
+
+}
+
+
+
 </style></head><body>
-<div id="splash" class="splash"><div><div class="kicker">NEPTOON WEALTH</div><h1>SentiMentor</h1><div id="splash-icons" class="moods"></div><p data-lang="tagline">One market. Four moods.</p><div class="progress"><i></i></div><small id="loading" data-lang="loading">Loading market data…</small><button id="retry" hidden data-lang="retry">Retry</button></div></div>
-<div id="app" hidden><header><button class="brand" id="brand"><small>NEPTOON WEALTH</small><strong>SentiMentor</strong></button><div class="row"><small id="market-status"></small><button id="language" aria-label="Language">DA</button></div></header><main>
-<section id="page1"><div class="hero center"><h1 data-lang="welcomeTitle">How do you see tomorrow?</h1><p class="muted" data-lang="welcomeSub">Two perspectives. Fourteen market stories.</p></div><div class="grid2" id="covers"><button class="cover active" data-side="up"><img class="cover-art" src="./images/up.svg" alt=""/><div class="cover-copy"><b>UP</b><span data-lang="upSub">A world of possibilities.</span></div></button><button class="cover" data-side="down"><img class="cover-art" src="./images/down.svg" alt=""/><div class="cover-copy"><b>DOWN</b><span data-lang="downSub">A world of uncertainty.</span></div></button></div><div class="row between" style="margin-top:18px"><h2 id="side-title">UP</h2><small data-lang="seven">7 market stories</small></div><div id="stories"></div></section>
-<section id="page2" hidden><div class="hero center"><h1 data-lang="tagline">One market. Four moods.</h1><p class="muted" data-lang="moodQuestion">How do you feel about the market today?</p></div><div id="mood-selectors" class="moods"></div><div class="mood-quote center" id="mood-quote"></div><div id="inspiration"></div></section>
-<section id="page3" hidden><div class="hero"><div id="pulse-date" class="kicker"></div><h1 data-lang="pulseTitle">The market today.</h1></div><div id="pulse-metrics" class="grid2"></div><div class="panel"><div class="kicker" data-lang="temperature">01 · Market temperature</div><h2 data-lang="moodWinning">Which mood is winning?</h2><div class="row" id="periods"><button data-period="today" data-lang="today">Today</button><button data-period="week" data-lang="week">1 week</button><button data-period="month" data-lang="month">1 month</button></div><div id="temperature"></div><p class="notice" data-lang="moodNote">Performance of representative portfolios, not a sentiment survey.</p></div><div class="panel"><div class="kicker" data-lang="moving">02 · Stories in motion</div><div id="movers"></div></div><div class="panel"><div class="kicker" data-lang="companiesFocus">03 · Companies in focus</div><input id="company-search" class="email" data-lang-placeholder="search" placeholder="Find a company"/><div id="companies"></div><button id="all-companies" data-lang="showAll">View all companies</button></div></section>
-</main><nav class="nav" id="nav"><button data-page="1" class="active"><span data-icon="home"></span><span data-lang="welcome">Welcome</span></button><button data-page="2"><span data-icon="compass"></span><span data-lang="inspiration">Inspiration</span></button><button data-page="3"><span data-icon="activity"></span><span data-lang="pulse">Market Pulse</span></button></nav></div>
+
+<body>
+
+<!-- ==================================================
+     PAGE 0 · SPLASH
+=================================================== -->
+
+<div id="splash" class="splash">
+
+  <div>
+
+    <div class="kicker">NEPTOON WEALTH</div>
+
+    <h1>SentiMentor</h1>
+
+    <div id="splash-icons" class="moods"></div>
+
+    <p data-lang="tagline">
+      One market. Four moods.
+    </p>
+
+    <div class="progress">
+      <i></i>
+    </div>
+
+    <small id="loading" data-lang="loading">
+      Loading market data…
+    </small>
+
+    <button id="retry" hidden data-lang="retry">
+      Retry
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ==================================================
+     MAIN APPLICATION
+=================================================== -->
+
+<div id="app" hidden>
+
+
+  <!-- BRAND HEADER -->
+
+  <header>
+
+    <button class="brand" id="brand">
+
+      <small>NEPTOON WEALTH</small>
+
+      <strong>SentiMentor</strong>
+
+    </button>
+
+    <div class="row">
+
+      <small id="market-status"></small>
+
+      <button
+        id="language"
+        aria-label="Language"
+        data-lang-aria-label="languageLabel"
+      >
+        DA
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =================================================
+       ROLLING ST PORTFOLIO TICKER
+  ================================================== -->
+
+  <div id="st-ticker" class="st-ticker">
+
+    <div class="st-ticker-head">
+
+      <div class="st-ticker-status">
+
+        <span class="st-ticker-dot"></span>
+
+        <span
+          id="st-ticker-status"
+          data-lang="tickerStatus"
+        >
+          NEPTOON ST · MARKET DATA
+        </span>
+
+      </div>
+
+      <span id="st-ticker-time">—</span>
+
+    </div>
+
+    <div
+      class="st-ticker-window"
+      id="st-ticker-window"
+    >
+
+      <div
+        class="st-ticker-track"
+        id="st-ticker-track"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <main>
+
+
+    <!-- ===============================================
+         PAGE 1 · WELCOME
+    ================================================ -->
+
+    <section id="page1">
+
+      <div class="welcome-hero center">
+
+        <h1 data-lang="welcomeTitle">
+          How do you see tomorrow?
+        </h1>
+
+        <p class="muted">
+
+          <span data-lang="welcomeAction">
+            Find your story. Set your target.
+          </span>
+
+          <br/>
+
+          <span data-lang="welcomePromise">
+            We'll let you know.
+          </span>
+
+        </p>
+
+      </div>
+
+
+      <!-- TWO MARKET STATES -->
+
+      <div class="grid2" id="covers">
+
+        <button
+          class="cover active"
+          data-side="up"
+          aria-pressed="true"
+        >
+
+          <img
+            class="cover-art"
+            src="./images/up.svg"
+            alt=""
+          />
+
+          <div class="cover-copy">
+
+            <b data-lang="upTitle">
+              Optimism
+            </b>
+
+            <span data-lang="upSub">
+              A world of possibilities.
+            </span>
+
+          </div>
+
+        </button>
+
+
+        <button
+          class="cover"
+          data-side="down"
+          aria-pressed="false"
+        >
+
+          <img
+            class="cover-art"
+            src="./images/down.svg"
+            alt=""
+          />
+
+          <div class="cover-copy">
+
+            <b data-lang="downTitle">
+              Uncertainty
+            </b>
+
+            <span data-lang="downSub">
+              A world facing headwinds.
+            </span>
+
+          </div>
+
+        </button>
+
+      </div>
+
+
+      <!-- PORTFOLIO FAMILY HEADER -->
+
+      <div class="row between st-family-head">
+
+        <div class="grow">
+
+          <h2 id="side-title">
+            ST Aggressive
+          </h2>
+
+          <small data-lang="seven">
+            7 short-term model portfolios
+          </small>
+
+        </div>
+
+
+        <!-- ROW / CARD PRESENTATION -->
+
+        <div
+          class="st-view-controls"
+          id="st-view-controls"
+        >
+
+          <button
+            class="active"
+            data-st-view="rows"
+            data-lang-aria-label="viewRows"
+            aria-label="List view"
+            aria-pressed="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M4 5h16M4 12h16M4 19h16"/>
+            </svg>
+
+          </button>
+
+          <button
+            data-st-view="cards"
+            data-lang-aria-label="viewCards"
+            aria-label="Card view"
+            aria-pressed="false"
+            disabled
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <rect x="7" y="3" width="10" height="18"/>
+              <path d="M3 6v12M21 6v12"/>
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- EXISTING PORTFOLIO RENDERER -->
+
+      <div id="stories"></div>
+
+
+      <!-- FUTURE CARD RENDERER -->
+
+      <div id="story-cards" hidden></div>
+
+    </section>
+
+
+
+    <!-- ===============================================
+         PAGE 2 · INSPIRATION
+    ================================================ -->
+
+    <section id="page2" hidden>
+
+      <div class="hero center">
+
+        <h1 data-lang="tagline">
+          One market. Four moods.
+        </h1>
+
+        <p class="muted" data-lang="moodQuestion">
+          How do you feel about the market today?
+        </p>
+
+      </div>
+
+      <div
+        id="mood-selectors"
+        class="moods"
+      ></div>
+
+      <div
+        class="mood-quote center"
+        id="mood-quote"
+      ></div>
+
+      <div id="inspiration"></div>
+
+    </section>
+
+
+
+    <!-- ===============================================
+         PAGE 3 · MARKET PULSE
+    ================================================ -->
+
+    <section id="page3" hidden>
+
+      <div class="hero">
+
+        <div id="pulse-date" class="kicker"></div>
+
+        <h1 data-lang="pulseTitle">
+          The market today.
+        </h1>
+
+      </div>
+
+
+      <div id="pulse-metrics" class="grid2"></div>
+
+
+      <!-- MARKET TEMPERATURE -->
+
+      <div class="panel">
+
+        <div
+          class="kicker"
+          data-lang="temperature"
+        >
+          01 · Market temperature
+        </div>
+
+        <h2 data-lang="moodWinning">
+          Which mood is winning?
+        </h2>
+
+        <div class="row" id="periods">
+
+          <button
+            data-period="today"
+            data-lang="today"
+          >
+            Today
+          </button>
+
+          <button
+            data-period="week"
+            data-lang="week"
+          >
+            1 week
+          </button>
+
+          <button
+            data-period="month"
+            data-lang="month"
+          >
+            1 month
+          </button>
+
+        </div>
+
+        <div id="temperature"></div>
+
+        <p class="notice" data-lang="moodNote">
+          Performance of representative portfolios,
+          not a sentiment survey.
+        </p>
+
+      </div>
+
+
+      <!-- PORTFOLIO MOVERS -->
+
+      <div class="panel">
+
+        <div class="kicker" data-lang="moving">
+          02 · Stories in motion
+        </div>
+
+        <div id="movers"></div>
+
+      </div>
+
+
+      <!-- COMPANIES -->
+
+      <div class="panel">
+
+        <div
+          class="kicker"
+          data-lang="companiesFocus"
+        >
+          03 · Companies in focus
+        </div>
+
+        <input
+          id="company-search"
+          class="email"
+          data-lang-placeholder="search"
+          placeholder="Find a company"
+        />
+
+        <div id="companies"></div>
+
+        <button
+          id="all-companies"
+          data-lang="showAll"
+        >
+          View all companies
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===============================================
+         PAGE 4 · MY PORTFOLIO
+    ================================================ -->
+
+    <section id="page4" hidden>
+
+
+      <!-- INTRODUCTION -->
+
+      <div class="mp-hero">
+
+        <div class="kicker" data-lang="mpKicker">
+          YOUR PERSONAL MARKET IDEA
+        </div>
+
+        <h1 data-lang="mpTitle">
+          Your companies. Your ideas.
+        </h1>
+
+        <p class="muted" data-lang="mpSub">
+          Create your own portfolio with up to
+          seven companies.
+        </p>
+
+      </div>
+
+
+      <!-- BASKET TOOLBAR -->
+
+      <div class="mp-toolbar">
+
+        <div class="grow">
+
+          <h2 data-lang="mpBasketTitle">
+            My Portfolio
+          </h2>
+
+        </div>
+
+        <span class="mp-count" id="mp-count">
+          4 / 7
+        </span>
+
+
+        <!-- UNDO -->
+
+        <button
+          id="mp-undo"
+          aria-label="Undo"
+          data-lang-aria-label="mpUndo"
+          disabled
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M9 14 4 9l5-5"/>
+            <path d="M4 9h10a6 6 0 0 1 0 12h-2"/>
+          </svg>
+
+        </button>
+
+
+        <!-- RESET -->
+
+        <button
+          id="mp-reset"
+          aria-label="Reset portfolio"
+          data-lang-aria-label="mpReset"
+          disabled
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M3 12a9 9 0 1 1 3 6.7"/>
+            <path d="M3 5v7h7"/>
+          </svg>
+
+        </button>
+
+      </div>
+
+
+      <!-- SEVEN-SLOT BASKET -->
+
+      <div class="panel mp-basket">
+
+        <div class="mp-column-head">
+
+          <span class="kicker" data-lang="mpCompany">
+            Company
+          </span>
+
+          <span class="kicker" data-lang="mpWeight">
+            Weight
+          </span>
+
+        </div>
+
+
+        <!-- POPULATED BY JAVASCRIPT -->
+
+        <div id="mp-slots"></div>
+
+
+        <!-- LOCKED ALLOCATION -->
+
+        <div class="mp-total">
+
+          <div class="mp-method">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <rect x="5" y="10" width="14" height="11"/>
+              <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+            </svg>
+
+            <span data-lang="mpEqualWeight">
+              Equal weighted
+            </span>
+
+          </div>
+
+          <span id="mp-total-weight">100%</span>
+
+        </div>
+
+        <p class="notice" data-lang="mpInstructions">
+          Tap to replace. Swipe to remove.
+        </p>
+
+      </div>
+
+
+      <!-- HISTORICAL NAV -->
+
+      <div class="panel" id="mp-history-panel">
+
+        <div class="kicker" data-lang="mpJourney">
+          A · Your portfolio journey
+        </div>
+
+        <div
+          id="mp-chart-readout"
+          class="chart-readout"
+        ></div>
+
+        <canvas id="mp-chart"></canvas>
+
+        <div class="row between">
+
+          <small data-lang="mpBase">
+            Base 100 · EUR
+          </small>
+
+          <small data-lang="mpAccumulated">
+            Accumulated return
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- PERSONAL NAV TARGET -->
+
+      <div class="panel" id="mp-target-panel">
+
+        <div class="kicker" data-lang="mpTargetKicker">
+          B · Your personal target
+        </div>
+
+        <h3 data-lang="mpTargetQuestion">
+          At what NAV would your portfolio
+          interest you?
+        </h3>
+
+        <div
+          class="row between"
+          style="margin-top:8px"
+        >
+
+          <div id="mp-target-value" class="metric">
+            —
+          </div>
+
+          <div class="right">
+
+            <strong id="mp-target-return">—</strong>
+
+            <small
+              class="sub"
+              data-lang="mpFromCurrent"
+            >
+              From current NAV
+            </small>
+
+          </div>
+
+        </div>
+
+        <input
+          id="mp-target-slider"
+          class="target"
+          type="range"
+          min="0"
+          max="100"
+          step="0.01"
+          value="50"
+          data-lang-aria-label="mpTargetLabel"
+          aria-label="Desired NAV"
+          disabled
+        />
+
+        <div class="row between">
+
+          <small id="mp-target-min">—</small>
+
+          <small id="mp-target-max">—</small>
+
+        </div>
+
+
+        <!-- EMAIL AND PDF -->
+
+        <div class="section">
+
+          <h3 data-lang="mpReportTitle">
+            Your personal portfolio report
+          </h3>
+
+          <p class="notice" data-lang="mpReportSub">
+            Receive your report and a notification
+            when your desired NAV is reached.
+          </p>
+
+          <input
+            id="mp-email"
+            class="email"
+            type="email"
+            autocomplete="email"
+            placeholder="Your email address"
+            data-lang-placeholder="mpEmail"
+            data-lang-aria-label="mpEmail"
+            aria-label="Your email address"
+          />
+
+
+          <!-- OPTIONAL LONG-TERM WEALTH PLAN -->
+
+          <label class="row">
+
+            <input
+              id="mp-include-wealth-plan"
+              type="checkbox"
+            />
+
+            <span
+              data-lang="mpIncludeWealth"
+              style="font-size:13px"
+            >
+              Also include a long-term wealth plan
+            </span>
+
+          </label>
+
+
+          <!-- DELIVERY NOT CONNECTED YET -->
+
+          <button
+            id="mp-send"
+            class="primary"
+            data-lang="mpActivate"
+            disabled
+          >
+            Activate my NAV alert
+          </button>
+
+          <p
+            class="notice center"
+            data-lang="mpFree"
+          >
+            Free. No account. No obligation.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- METHODOLOGY -->
+
+      <p class="notice" data-lang="mpMethodNote">
+        Hypothetical portfolio performance based on
+        equal weights and daily rebalancing.
+      </p>
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- =================================================
+       FOUR-TAB BOTTOM NAVIGATION
+  ================================================== -->
+
+  <nav class="nav" id="nav">
+
+    <button data-page="1" class="active">
+
+      <span data-icon="home"></span>
+
+      <span data-lang="welcome">
+        Welcome
+      </span>
+
+    </button>
+
+
+    <button data-page="2">
+
+      <span data-icon="compass"></span>
+
+      <span data-lang="inspiration">
+        Inspiration
+      </span>
+
+    </button>
+
+
+    <button data-page="3">
+
+      <span data-icon="activity"></span>
+
+      <span data-lang="pulse">
+        Market Pulse
+      </span>
+
+    </button>
+
+
+    <button data-page="4">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+        <path d="m3 12 9 5 9-5"/>
+        <path d="m3 16 9 5 9-5"/>
+      </svg>
+
+      <span data-lang="myPortfolio">
+        My Portfolio
+      </span>
+
+    </button>
+
+  </nav>
+
+</div>
+
+
+
 <script src="./engine.js"></script><script>
 'use strict';
-const TXT={en:{tagline:'One market. Four moods.',loading:'Loading market data…',retry:'Retry',welcomeTitle:'How do you see tomorrow?',welcomeSub:'Two perspectives. Fourteen market stories.',upSub:'A world of possibilities.',downSub:'A world of uncertainty.',seven:'7 market stories',welcome:'Welcome',inspiration:'Inspiration',pulse:'Market Pulse',moodQuestion:'How do you feel about the market today?',pulseTitle:'The market today.',temperature:'01 · Market temperature',moodWinning:'Which mood is winning?',today:'Today',week:'1 week',month:'1 month',moodNote:'Performance of representative portfolios, not a sentiment survey.',moving:'02 · Stories in motion',companiesFocus:'03 · Companies in focus',search:'Find a company',showAll:'View all companies',showLess:'Show fewer companies',attention:'Strongest this week',journey:'A · The journey',companies:'B · The companies',weight:'Weight',target:'C · Your personal target',targetQuestion:'At what NAV would this story interest you?',fromCurrent:'From current NAV',report:'Your personal portfolio report',email:'Your email address',notify:'Notify me when my NAV target is reached.',send:'Send my free report',pending:'Report and email delivery will be connected later.',privacy:'No account. No subscription.',accumulated:'Accumulated return',indicative:'Indicative',historical:'Latest valuation',undo:'Undo',next:'Next idea',keep:'Keep idea',remove:'Remove company',strongest:'Strongest story',weakest:'Weakest story',global:'Global equities',fx:'EUR / USD',related:'Find this company in these stories',noData:'Data unavailable',listed:'Listed equity',hyper:'I don’t want to miss out.',confident:'I believe in the market.',cautious:'I’m not entirely convinced.',afraid:'I’m worried about the market.',base:'Base 100 · EUR',previous:'Previous idea',language:'Switch language'},da:{tagline:'Ét marked. Fire stemninger.',loading:'Henter markedsdata…',retry:'Prøv igen',welcomeTitle:'Hvordan ser du morgendagen?',welcomeSub:'To perspektiver. Fjorten markedshistorier.',upSub:'En verden af muligheder.',downSub:'En verden af usikkerhed.',seven:'7 markedshistorier',welcome:'Velkommen',inspiration:'Inspiration',pulse:'Markedspuls',moodQuestion:'Hvordan har du det med markedet i dag?',pulseTitle:'Markedet i dag.',temperature:'01 · Markedets temperatur',moodWinning:'Hvilken stemning fører?',today:'I dag',week:'1 uge',month:'1 måned',moodNote:'Afkast på repræsentative porteføljer, ikke en stemningsmåling.',moving:'02 · Historier i bevægelse',companiesFocus:'03 · Virksomheder i fokus',search:'Find en virksomhed',showAll:'Vis alle virksomheder',showLess:'Vis færre virksomheder',attention:'Stærkest denne uge',journey:'A · Rejsen',companies:'B · Virksomhederne',weight:'Vægt',target:'C · Dit personlige mål',targetQuestion:'Ved hvilken NAV bliver historien interessant for dig?',fromCurrent:'Fra aktuel NAV',report:'Din personlige porteføljerapport',email:'Din e-mailadresse',notify:'Giv mig besked, når mit NAV-mål nås.',send:'Send min gratis rapport',pending:'Rapport og e-mail tilkobles senere.',privacy:'Ingen konto. Intet abonnement.',accumulated:'Akkumuleret afkast',indicative:'Indikativ',historical:'Seneste værdiansættelse',undo:'Fortryd',next:'Næste idé',keep:'Behold idé',remove:'Fjern virksomhed',strongest:'Stærkeste historie',weakest:'Svageste historie',global:'Globale aktier',fx:'EUR / USD',related:'Find virksomheden i disse historier',noData:'Data ikke tilgængelige',listed:'Børsnoteret aktie',hyper:'Jeg vil ikke gå glip af noget.',confident:'Jeg tror på markedet.',cautious:'Jeg er ikke helt overbevist.',afraid:'Jeg er bekymret for markedet.',base:'Basis 100 · EUR',previous:'Forrige idé',language:'Skift sprog'}};
+
+
+
+/* =====================================================
+   SENTIMENTOR · LANGUAGE DICTIONARY
+   EN / DA
+===================================================== */
+/* =====================================================
+   MY PORTFOLIO · STATE
+===================================================== */
+
+const MP_STATE = {
+
+  initialized: false,
+
+  maxHoldings: 7,
+
+  minHoldings: 1,
+
+  initialCount: 4,
+
+  universe: [],
+
+  initialHoldings: [],
+
+  holdings: [],
+
+  undoStack: [],
+
+  activeSlot: null,
+
+  history: [],
+
+  currentNAV: null,
+
+  targetNAV: null,
+
+  includeLongTermWealthPlan: false
+
+};
+
+
+
+
+const TXT = {
+
+  /* ===================================================
+     ENGLISH
+  =================================================== */
+
+  en: {
+
+    /* -------------------------------------------------
+       01 · GENERAL & SPLASH
+    ------------------------------------------------- */
+
+    tagline: 'One market. Four moods.',
+    loading: 'Loading market data…',
+    retry: 'Retry',
+    language: 'Switch language',
+    languageLabel: 'Language',
+    noData: 'Data unavailable',
+
+
+    /* -------------------------------------------------
+       02 · BOTTOM NAVIGATION
+    ------------------------------------------------- */
+
+    welcome: 'Welcome',
+    inspiration: 'Inspiration',
+    pulse: 'Market Pulse',
+    myPortfolio: 'My Portfolio',
+
+
+    /* -------------------------------------------------
+       03 · WELCOME PAGE
+    ------------------------------------------------- */
+
+    welcomeTitle: 'How do you see tomorrow?',
+    welcomeSub: 'Two perspectives. Fourteen market stories.',
+
+    welcomeAction: 'Find your story. Set your target.',
+    welcomePromise: 'We’ll let you know.',
+
+    upTitle: 'Optimism',
+    upSub: 'A world of possibilities.',
+
+    downTitle: 'Uncertainty',
+    downSub: 'A world facing headwinds.',
+
+    seven: '7 short-term model portfolios',
+
+    stAggressive: 'ST Aggressive',
+    stDefensive: 'ST Defensive',
+
+    viewRows: 'List view',
+    viewCards: 'Card view',
+
+    attention: 'Strongest this week',
+
+
+    /* -------------------------------------------------
+       04 · ROLLING NAV TICKER
+    ------------------------------------------------- */
+
+    tickerStatus: 'NEPTOON ST · MARKET DATA',
+    tickerIndicative: 'Indicative NAV',
+    tickerHistorical: 'Latest valuation',
+    tickerUpdated: 'Updated',
+
+
+    /* -------------------------------------------------
+       05 · INSPIRATION
+    ------------------------------------------------- */
+
+    moodQuestion: 'How do you feel about the market today?',
+
+    hyper: 'I don’t want to miss out.',
+    confident: 'I believe in the market.',
+    cautious: 'I’m not entirely convinced.',
+    afraid: 'I’m worried about the market.',
+
+    previous: 'Previous idea',
+    next: 'Next idea',
+    keep: 'Keep idea',
+
+    undo: 'Undo',
+    remove: 'Remove company',
+
+
+    /* -------------------------------------------------
+       06 · MARKET PULSE
+    ------------------------------------------------- */
+
+    pulseTitle: 'The market today.',
+
+    temperature: '01 · Market temperature',
+    moodWinning: 'Which mood is winning?',
+
+    today: 'Today',
+    week: '1 week',
+    month: '1 month',
+
+    moodNote: 'Performance of representative portfolios, not a sentiment survey.',
+
+    moving: '02 · Stories in motion',
+    companiesFocus: '03 · Companies in focus',
+
+    strongest: 'Strongest story',
+    weakest: 'Weakest story',
+
+    global: 'Global equities',
+    fx: 'EUR / USD',
+
+    search: 'Find a company',
+    showAll: 'View all companies',
+    showLess: 'Show fewer companies',
+
+    related: 'Find this company in these stories',
+    listed: 'Listed equity',
+
+
+    /* -------------------------------------------------
+       07 · PORTFOLIO HISTORY & HOLDINGS
+    ------------------------------------------------- */
+
+    journey: 'A · The journey',
+
+    base: 'Base 100 · EUR',
+    accumulated: 'Accumulated return',
+
+    indicative: 'Indicative',
+    historical: 'Latest valuation',
+
+    companies: 'B · The companies',
+    weight: 'Weight',
+
+
+    /* -------------------------------------------------
+       08 · PERSONAL NAV TARGET
+    ------------------------------------------------- */
+
+    target: 'C · Your personal target',
+
+    targetQuestion: 'At what NAV would this story interest you?',
+
+    fromCurrent: 'From current NAV',
+
+    targetLabel: 'Desired NAV',
+
+
+    /* -------------------------------------------------
+       09 · EMAIL, REPORT & NAV NOTIFICATION
+    ------------------------------------------------- */
+
+    report: 'Your personal portfolio report',
+
+    email: 'Your email address',
+
+    notify: 'Notify me when my NAV target is reached.',
+
+    send: 'Send my free report',
+
+    activate: 'Activate my NAV alert',
+
+    includeWealth: 'Also include a long-term wealth plan',
+
+    wealthNote: 'A different perspective on your long-term wealth.',
+
+    pending: 'Report and email delivery will be connected later.',
+
+    privacy: 'No account. No subscription.',
+
+    free: 'Free. No account. No obligation.',
+
+
+    /* -------------------------------------------------
+       10 · MY PORTFOLIO · INTRODUCTION
+    ------------------------------------------------- */
+
+    mpKicker: 'YOUR PERSONAL MARKET IDEA',
+
+    mpTitle: 'Your companies. Your ideas.',
+
+    mpSub: 'Create your own portfolio with up to seven companies.',
+
+    mpBasketTitle: 'My Portfolio',
+
+
+    /* -------------------------------------------------
+       11 · MY PORTFOLIO · STOCK BASKET
+    ------------------------------------------------- */
+
+    mpCompany: 'Company',
+    mpWeight: 'Weight',
+
+    mpUndo: 'Undo',
+    mpReset: 'Reset portfolio',
+
+    mpAdd: 'Add company',
+    mpSearch: 'Company name or ticker',
+    mpNoResults: 'No matching companies',
+
+    mpRemove: 'Remove company',
+    mpReplace: 'Replace company',
+
+    mpEqualWeight: 'Equal weighted',
+
+    mpInstructions: 'Tap to replace. Swipe to remove.',
+
+    mpMinHoldings: 'Keep at least one company.',
+    mpMaxHoldings: 'Maximum seven companies.',
+
+
+    /* -------------------------------------------------
+       12 · MY PORTFOLIO · NAV HISTORY
+    ------------------------------------------------- */
+
+    mpJourney: 'A · Your portfolio journey',
+
+    mpBase: 'Base 100 · EUR',
+
+    mpAccumulated: 'Accumulated return',
+
+    mpMethodNote: 'Hypothetical portfolio performance based on equal weights and daily rebalancing.',
+
+
+    /* -------------------------------------------------
+       13 · MY PORTFOLIO · PERSONAL TARGET
+    ------------------------------------------------- */
+
+    mpTargetKicker: 'B · Your personal target',
+
+    mpTargetQuestion: 'At what NAV would your portfolio interest you?',
+
+    mpTargetLabel: 'Desired NAV',
+
+    mpFromCurrent: 'From current NAV',
+
+
+    /* -------------------------------------------------
+       14 · MY PORTFOLIO · DELIVERY
+    ------------------------------------------------- */
+
+    mpReportTitle: 'Your personal portfolio report',
+
+    mpReportSub: 'Receive your report and a notification when your desired NAV is reached.',
+
+    mpEmail: 'Your email address',
+
+    mpIncludeWealth: 'Also include a long-term wealth plan',
+
+    mpActivate: 'Activate my NAV alert',
+
+    mpFree: 'Free. No account. No obligation.'
+
+  },
+
+
+  /* ===================================================
+     DANISH
+  =================================================== */
+
+  da: {
+
+    /* -------------------------------------------------
+       01 · GENERAL & SPLASH
+    ------------------------------------------------- */
+
+    tagline: 'Ét marked. Fire stemninger.',
+    loading: 'Henter markedsdata…',
+    retry: 'Prøv igen',
+    language: 'Skift sprog',
+    languageLabel: 'Sprog',
+    noData: 'Data ikke tilgængelige',
+
+
+    /* -------------------------------------------------
+       02 · BOTTOM NAVIGATION
+    ------------------------------------------------- */
+
+    welcome: 'Velkommen',
+    inspiration: 'Inspiration',
+    pulse: 'Markedspuls',
+    myPortfolio: 'Min portefølje',
+
+
+    /* -------------------------------------------------
+       03 · WELCOME PAGE
+    ------------------------------------------------- */
+
+    welcomeTitle: 'Hvordan ser du morgendagen?',
+    welcomeSub: 'To perspektiver. Fjorten markedshistorier.',
+
+    welcomeAction: 'Find din fortælling. Sæt dit kursmål.',
+    welcomePromise: 'Vi giver dig besked.',
+
+    upTitle: 'Optimisme',
+    upSub: 'En verden af muligheder.',
+
+    downTitle: 'Usikkerhed',
+    downSub: 'En verden i modvind.',
+
+    seven: '7 kortsigtede modelporteføljer',
+
+    stAggressive: 'ST Aggressive',
+    stDefensive: 'ST Defensive',
+
+    viewRows: 'Listevisning',
+    viewCards: 'Kortvisning',
+
+    attention: 'Stærkest denne uge',
+
+
+    /* -------------------------------------------------
+       04 · ROLLING NAV TICKER
+    ------------------------------------------------- */
+
+    tickerStatus: 'NEPTOON ST · MARKEDSDATA',
+    tickerIndicative: 'Indikativ NAV',
+    tickerHistorical: 'Seneste værdiansættelse',
+    tickerUpdated: 'Opdateret',
+
+
+    /* -------------------------------------------------
+       05 · INSPIRATION
+    ------------------------------------------------- */
+
+    moodQuestion: 'Hvordan har du det med markedet i dag?',
+
+    hyper: 'Jeg vil ikke gå glip af noget.',
+    confident: 'Jeg tror på markedet.',
+    cautious: 'Jeg er ikke helt overbevist.',
+    afraid: 'Jeg er bekymret for markedet.',
+
+    previous: 'Forrige idé',
+    next: 'Næste idé',
+    keep: 'Behold idé',
+
+    undo: 'Fortryd',
+    remove: 'Fjern virksomhed',
+
+
+    /* -------------------------------------------------
+       06 · MARKET PULSE
+    ------------------------------------------------- */
+
+    pulseTitle: 'Markedet i dag.',
+
+    temperature: '01 · Markedets temperatur',
+    moodWinning: 'Hvilken stemning fører?',
+
+    today: 'I dag',
+    week: '1 uge',
+    month: '1 måned',
+
+    moodNote: 'Afkast på repræsentative porteføljer, ikke en stemningsmåling.',
+
+    moving: '02 · Historier i bevægelse',
+    companiesFocus: '03 · Virksomheder i fokus',
+
+    strongest: 'Stærkeste historie',
+    weakest: 'Svageste historie',
+
+    global: 'Globale aktier',
+    fx: 'EUR / USD',
+
+    search: 'Find en virksomhed',
+    showAll: 'Vis alle virksomheder',
+    showLess: 'Vis færre virksomheder',
+
+    related: 'Find virksomheden i disse historier',
+    listed: 'Børsnoteret aktie',
+
+
+    /* -------------------------------------------------
+       07 · PORTFOLIO HISTORY & HOLDINGS
+    ------------------------------------------------- */
+
+    journey: 'A · Rejsen',
+
+    base: 'Basis 100 · EUR',
+    accumulated: 'Akkumuleret afkast',
+
+    indicative: 'Indikativ',
+    historical: 'Seneste værdiansættelse',
+
+    companies: 'B · Virksomhederne',
+    weight: 'Vægt',
+
+
+    /* -------------------------------------------------
+       08 · PERSONAL NAV TARGET
+    ------------------------------------------------- */
+
+    target: 'C · Dit personlige mål',
+
+    targetQuestion: 'Ved hvilken NAV bliver historien interessant for dig?',
+
+    fromCurrent: 'Fra aktuel NAV',
+
+    targetLabel: 'Ønsket NAV',
+
+
+    /* -------------------------------------------------
+       09 · EMAIL, REPORT & NAV NOTIFICATION
+    ------------------------------------------------- */
+
+    report: 'Din personlige porteføljerapport',
+
+    email: 'Din e-mailadresse',
+
+    notify: 'Giv mig besked, når mit NAV-mål nås.',
+
+    send: 'Send min gratis rapport',
+
+    activate: 'Aktivér mit kursmål',
+
+    includeWealth: 'Tilføj også en langsigtet formueplan',
+
+    wealthNote: 'Et andet perspektiv på din langsigtede formue.',
+
+    pending: 'Rapport og e-mail tilkobles senere.',
+
+    privacy: 'Ingen konto. Intet abonnement.',
+
+    free: 'Gratis. Ingen konto. Ingen forpligtelser.',
+
+
+    /* -------------------------------------------------
+       10 · MY PORTFOLIO · INTRODUCTION
+    ------------------------------------------------- */
+
+    mpKicker: 'DIN PERSONLIGE MARKEDSIDÉ',
+
+    mpTitle: 'Dine virksomheder. Dine idéer.',
+
+    mpSub: 'Sammensæt din egen portefølje med op til syv virksomheder.',
+
+    mpBasketTitle: 'Min portefølje',
+
+
+    /* -------------------------------------------------
+       11 · MY PORTFOLIO · STOCK BASKET
+    ------------------------------------------------- */
+
+    mpCompany: 'Virksomhed',
+    mpWeight: 'Vægt',
+
+    mpUndo: 'Fortryd',
+    mpReset: 'Nulstil portefølje',
+
+    mpAdd: 'Tilføj virksomhed',
+    mpSearch: 'Virksomhedsnavn eller ticker',
+    mpNoResults: 'Ingen virksomheder fundet',
+
+    mpRemove: 'Fjern virksomhed',
+    mpReplace: 'Udskift virksomhed',
+
+    mpEqualWeight: 'Ligevægtet',
+
+    mpInstructions: 'Tryk for at udskifte. Stryg for at fjerne.',
+
+    mpMinHoldings: 'Behold mindst én virksomhed.',
+    mpMaxHoldings: 'Maksimalt syv virksomheder.',
+
+
+    /* -------------------------------------------------
+       12 · MY PORTFOLIO · NAV HISTORY
+    ------------------------------------------------- */
+
+    mpJourney: 'A · Din porteføljes rejse',
+
+    mpBase: 'Basis 100 · EUR',
+
+    mpAccumulated: 'Akkumuleret afkast',
+
+    mpMethodNote: 'Hypotetisk porteføljeudvikling baseret på lige vægte og daglig rebalancering.',
+
+
+    /* -------------------------------------------------
+       13 · MY PORTFOLIO · PERSONAL TARGET
+    ------------------------------------------------- */
+
+    mpTargetKicker: 'B · Dit personlige mål',
+
+    mpTargetQuestion: 'Ved hvilken NAV bliver din portefølje interessant for dig?',
+
+    mpTargetLabel: 'Ønsket NAV',
+
+    mpFromCurrent: 'Fra aktuel NAV',
+
+
+    /* -------------------------------------------------
+       14 · MY PORTFOLIO · DELIVERY
+    ------------------------------------------------- */
+
+    mpReportTitle: 'Din personlige porteføljerapport',
+
+    mpReportSub: 'Modtag din rapport og få besked, når din ønskede NAV nås.',
+
+    mpEmail: 'Din e-mailadresse',
+
+    mpIncludeWealth: 'Tilføj også en langsigtet formueplan',
+
+    mpActivate: 'Aktivér mit kursmål',
+
+    mpFree: 'Gratis. Ingen konto. Ingen forpligtelser.'
+
+  }
+
+};
+
 let LANG=(navigator.language||'en').toLowerCase().startsWith('da')?'da':'en';
 const $=id=>document.getElementById(id), t=k=>TXT[LANG][k]||k, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), tr=k=>`<span data-lang="${k}">${esc(t(k))}</span>`;
 const ICONS={home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',activity:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',hyper:'<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',confident:'<path d="m3 17 7-7 4 4 7-9m-6 0h6v6"/>',cautious:'<path d="m12 2 9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6z"/>',afraid:'<path d="M2 13a10 10 0 0 1 20 0H2zm10 0v7a2 2 0 0 0 4 0"/>'};
+
 const icon=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
 const MOODS=[['hyper','#B77B45',14],['confident','#4E79BD',17],['cautious','#8296B1',20],['afraid','#47855C',23]];
 const UI={page:1,side:'up',open:null,mood:1,idea:0,removed:[],keep:false,period:'today',all:false,company:null,targets:{}};
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(LANG==='da'?'da-DK':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const pct=n=>Number.isFinite(n)?`${n>0?'+':''}${fmt(n*100)}%`:'—', cls=n=>n>0?'positive':n<0?'negative':'';
 const portfolio=id=>SM_STATE.portfolios.find(p=>Number(p.modelNo)===Number(id));
+
 const name=p=>LANG==='da'?(p.modelLabel_da||p.modelLabel):p.modelLabel;
 const description=p=>LANG==='da'?(p.descriptionLong_da||p.descriptionLong):p.descriptionLong;
 const history=id=>getNAVHistory('model',id), current=id=>getCurrentNAV('model',id);
+
+
 function applyLang(){document.documentElement.lang=LANG;$('language').textContent=LANG==='da'?'EN':'DA';document.querySelectorAll('[data-lang]').forEach(e=>e.textContent=t(e.dataset.lang));document.querySelectorAll('[data-lang-placeholder]').forEach(e=>e.placeholder=t(e.dataset.langPlaceholder));document.querySelectorAll('[data-lang-aria-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.langAriaLabel)));$('language').setAttribute('aria-label',t('language'));}
 function periodReturn(h,period){if(!h.length)return null;const last=h.at(-1);if(period==='today')return last.retDailyAdjClose_EUR;const cutoff=new Date(last.date+'T00:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-(period==='week'?7:30));const key=cutoff.toISOString().slice(0,10);const first=h.findLast(r=>r.date<=key);return first?last.navEUR/first.navEUR-1:null;}
 function holdingHTML(h,extra=''){const meta=[h.country,h.sector_eng||h.sector].filter(Boolean).join(' · ')||h.tickerExchange;return `<div class="row holding"><div class="grow">${esc(h.instrumentName||h.tickerExchange)}<span class="sub">${esc(meta)}</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,h.weight*100))}%"></i></div><span class="weight">${fmt(h.weight*100,1)}%</span>${extra}</div>`;}
+
 function chartHTML(id){return `<div class="row between chart-readout" id="read-${id}"></div><canvas id="chart-${id}" aria-label="NAV history"></canvas><div class="row between"><small>${tr('base')}</small><small>${tr('accumulated')}</small></div>`;}
+
 function drawChart(id,h,target=null,benchmark=[]){const canvas=$('chart-'+id);if(!canvas||!h.length)return;const w=canvas.clientWidth,H=canvas.clientHeight;if(!w||!H)return;const dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const pad={l:42,r:12,t:12,b:24};const vals=[...h,...benchmark].map(r=>r.navEUR).filter(Number.isFinite);if(Number.isFinite(target))vals.push(target);let lo=Math.min(100,...vals),hi=Math.max(100,...vals);const spread=Math.max(10,hi-lo);lo=Math.max(0,lo-spread*.08);hi+=spread*.08;const start=Date.parse(h[0].date),end=Date.parse(h.at(-1).date);const x=r=>pad.l+(Date.parse(r.date)-start)/Math.max(1,end-start)*(w-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);function paint(i=h.length-1){ctx.clearRect(0,0,w,H);ctx.font='10px system-ui';ctx.textAlign='right';for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4;ctx.strokeStyle='#CCD3DB';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(pad.l,y(v));ctx.lineTo(w-pad.r,y(v));ctx.stroke();ctx.fillStyle='#7B8795';ctx.fillText(fmt(v,0),pad.l-5,y(v)+3);}function line(rows,color){ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();rows.forEach((r,j)=>{if(j)ctx.lineTo(x(r),y(r.navEUR));else ctx.moveTo(x(r),y(r.navEUR));});ctx.stroke();}if(benchmark.length)line(benchmark,'#9CA8B5');line(h,'#4E79BD');if(Number.isFinite(target)){ctx.strokeStyle='#47855C';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(pad.l,y(target));ctx.lineTo(w-pad.r,y(target));ctx.stroke();ctx.setLineDash([]);}const r=h[i];ctx.strokeStyle='#7B8795';ctx.beginPath();ctx.moveTo(x(r),pad.t);ctx.lineTo(x(r),H-pad.b);ctx.stroke();ctx.fillStyle='#4E79BD';ctx.beginPath();ctx.arc(x(r),y(r.navEUR),3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7B8795';ctx.textAlign='left';ctx.fillText(h[0].date.slice(0,4),pad.l,H-5);ctx.textAlign='right';ctx.fillText(h.at(-1).date.slice(0,4),w-pad.r,H-5);$('read-'+id).innerHTML=`<span>${esc(r.date)} · <b>${fmt(r.navEUR)}</b>${r.indicative?' · '+esc(t('indicative')):''}</span><b class="${cls(r.navEUR/100-1)}">${pct(r.navEUR/100-1)}</b>`;}canvas.onpointermove=e=>{const xx=e.clientX-canvas.getBoundingClientRect().left;const time=start+(xx-pad.l)/(w-pad.l-pad.r)*(end-start);let a=0,b=h.length-1;while(a<b){const m=(a+b)>>1;if(Date.parse(h[m].date)<time)a=m+1;else b=m;}if(a>0&&Math.abs(Date.parse(h[a-1].date)-time)<Math.abs(Date.parse(h[a].date)-time))a--;paint(a);};canvas.onpointerleave=canvas.onpointerup=canvas.onpointercancel=()=>paint();paint();}
-function targetHTML(id,h){const n=h.at(-1)?.navEUR;if(!Number.isFinite(n)||n<=0)return '';const min=Math.max(.01,n*.5),max=n*1.5,step=Math.max(.01,n/200);const v=Math.min(max,Math.max(min,UI.targets[id]??n));UI.targets[id]=v;return `<div class="section"><div class="kicker">${tr('target')}</div><h3>${tr('targetQuestion')}</h3><div class="row between"><div class="metric" id="target-value-${id}">${fmt(v)}</div><div class="right"><b id="target-pct-${id}">${pct(v/n-1)}</b><small class="sub">${tr('fromCurrent')}</small></div></div><input class="target" id="target-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-lang-aria-label="target"/><div class="row between"><small>${fmt(min,0)}</small><small>${fmt(max,0)}</small></div><div class="section"><h3>${tr('report')}</h3><input class="email" type="email" autocomplete="email" disabled data-lang-placeholder="email" placeholder="${esc(t('email'))}"/><label class="row"><input type="checkbox" disabled/> <small>${tr('notify')}</small></label><button class="primary" disabled>${tr('send')}</button><p class="notice">${tr('pending')} · ${tr('privacy')}</p></div></div>`;}
+
+
+function targetHTML(id,h){const n=h.at(-1)?.navEUR;if(!Number.isFinite(n)||n<=0)return '';const min=Math.max(.01,n*.5),max=n*1.5,step=Math.max(.01,n/200);const v=Math.min(max,Math.max(min,UI.targets[id]??n));UI.targets[id]=v;return `<div class="section"><div class="kicker">${tr('target')}</div><h3>${tr('targetQuestion')}</h3><div class="row between"><div class="metric" id="target-value-${id}">${fmt(v)}</div><div class="right"><b id="target-pct-${id}">${pct(v/n-1)}</b><small class="sub">${tr('fromCurrent')}</small></div></div><input class="target" id="target-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-lang-aria-label="target"/><div class="row between"><small>${fmt(min,0)}</small><small>${fmt(max,0)}</small></div><div class="section"><h3>${tr('report')}</h3><input class="email" type="email" autocomplete="email" disabled data-lang-placeholder="email" placeholder="${esc(t('email'))}"/><label class="row"><input type="checkbox" disabled/> <small>${tr('notify')}</small></label><label class="row"><input type="checkbox" disabled/> <small>${tr('includeWealth')}</small></label><button class="primary" disabled>${tr('send')}</button><p class="notice">${tr('pending')} · ${tr('privacy')}</p></div></div>`;}
+
+/* =====================================================
+   MY PORTFOLIO · EQUAL WEIGHT CONSTRUCTION
+===================================================== */
+
+function getMPHoldingRows(){
+
+  const stocks = MP_STATE.holdings.filter(Boolean);
+  const n = stocks.length;
+
+  if(!n) return [];
+
+  return stocks.map(stock => ({
+
+    tickerExchange: stock.tickerExchange,
+
+    instrumentName: stock.instrumentName,
+
+    weight: 1 / n
+
+  }));
+
+}
+
+
+/* =====================================================
+   ST PORTFOLIO · PRODUCT IDENTITY
+===================================================== */
+
+function getSTModelName(modelNo){
+
+  const n = Number(modelNo);
+
+  if(!Number.isInteger(n)) return null;
+
+  if(n >= 0 && n <= 6){
+
+    return `Neptoon ST Aggressive ${n + 1}`;
+
+  }
+
+  if(n >= 7 && n <= 13){
+
+    return `Neptoon ST Defensive ${n - 6}`;
+
+  }
+
+  return null;
+
+}
+
 function bindTarget(id,h,b=[]){const el=$('target-'+id);if(!el)return;el.oninput=()=>{const v=Number(el.value);UI.targets[id]=v;$('target-value-'+id).textContent=fmt(v);$('target-pct-'+id).textContent=pct(v/h.at(-1).navEUR-1);drawChart(id,h,v,b);};drawChart(id,h,UI.targets[id],b);}
-function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=UI.side.toUpperCase();document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3>${esc(name(p))}</h3><small class="sub ${rank[0]?.[0]===id?'attention':''}">${rank[0]?.[0]===id?esc(t('attention')):'EUR NAV'}</small></div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');if(UI.open!==null)bindTarget('m'+UI.open,history(UI.open));}
-function customHistory(holdings){const total=holdings.reduce((s,h)=>s+h.weight,0);if(!total)return [];const series=holdings.map(h=>({w:h.weight/total,rows:getNAVHistory('instrument',h.tickerExchange)}));if(series.some(s=>!s.rows.length))return [];const maps=series.map(s=>new Map(s.rows.map(r=>[r.date,r])));const dates=series[0].rows.map(r=>r.date).filter(d=>maps.every(m=>m.has(d)));let nav=100;return dates.map((date,i)=>{const r=i===0?0:series.reduce((s,v,j)=>s+v.w*maps[j].get(date).retDailyAdjClose_EUR,0);nav*=1+r;return {date,navEUR:nav,retDailyAdjClose_EUR:r,indicative:maps.some(m=>m.get(date).indicative)};});}
+
+
+function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');if(UI.open!==null)bindTarget('m'+UI.open,history(UI.open));}
+function customHistory(holdings){
+  const total = holdings.reduce((sum,h)=>sum+h.weight,0);
+  if(!total) return [];
+  const series = holdings.map(h=>({
+    ticker: h.tickerExchange,
+    weight: h.weight/total,
+    rows: getNAVHistory('instrument',h.tickerExchange,false)
+  }));
+  if(series.some(s=>!s.rows.length)) return [];
+  const maps = series.map(s=>new Map(s.rows.map(r=>[r.date,r])));
+  const dates = series[0].rows.map(r=>r.date).filter(d=>maps.every(m=>m.has(d)));
+  let nav=100;
+  const result=dates.map((date,i)=>{
+    const r=i===0?0:series.reduce((sum,s,j)=>sum+s.weight*maps[j].get(date).retDailyAdjClose_EUR,0);
+    nav*=1+r;
+    return {date,navEUR:nav,retDailyAdjClose_EUR:r,indicative:false};
+  });
+  const live=series.map(s=>SM_STATE.objTodayInstruments[s.ticker]);
+  const last=result.at(-1);
+  if(last && live.every(r=>r?.usable && r.baseDate===last.date && Number.isFinite(r.retDailyAdjClose_EUR)) && live.some(r=>r.updated)){
+    const date=live.map(r=>r.date).sort().at(-1);
+    const r=series.reduce((sum,s,i)=>sum+s.weight*live[i].retDailyAdjClose_EUR,0);
+    if(date>last.date) result.push({date,navEUR:nav*(1+r),retDailyAdjClose_EUR:r,indicative:true});
+  }
+  return result;
+}
+
+
+
 function renderInspiration(){const [key,color,start]=MOODS[UI.mood];$('mood-selectors').innerHTML=MOODS.map(([k,c],i)=>`<button class="mood ${i===UI.mood?'active':''}" style="--mood:${c}" data-mood="${i}" aria-pressed="${i===UI.mood}">${icon(k,c)}${k.toUpperCase()}</button>`).join('');$('mood-quote').innerHTML=`<h2 style="color:${color}">“${esc(t(key))}”</h2>`;const p=portfolio(start+UI.idea);if(!p)return;const active=p.arrayHoldings.map((h,i)=>({...h,i})).filter(h=>!UI.removed.includes(h.i));const sum=active.reduce((s,h)=>s+h.weight,0);const h=UI.removed.length?customHistory(active):history(p.modelNo);const b=getNAVHistory('benchmark');$('inspiration').innerHTML=`<div class="panel"><div class="row between"><span class="kicker" style="color:${color}">${key.toUpperCase()} · 0${UI.idea+1} / 03</span><div><button data-idea="-1" data-lang-aria-label="previous">‹</button><button data-idea="1" data-lang-aria-label="next">›</button></div></div><h2>${esc(name(p))}</h2><p class="muted">${esc(description(p))}</p><div class="section" id="custom-holdings">${active.map(v=>holdingHTML({...v,weight:v.weight/sum},`<button data-remove="${v.i}" ${active.length===1?'disabled':''} data-lang-aria-label="remove">−</button>`)).join('')}</div><div class="row between"><small>${active.length} · 100%</small><button data-undo ${UI.removed.length?'':'disabled'}>${tr('undo')}</button></div><div class="section">${chartHTML('custom')}<small>MSCI World ETF · EUNL</small></div><div class="row between section"><button data-idea="1">× ${tr('next')}</button><button data-keep>♡ ${tr('keep')}</button></div>${UI.keep?targetHTML('custom',h):''}</div>`;if(UI.keep)bindTarget('custom',h,b);else drawChart('custom',h,null,b);let startTouch=null;$('custom-holdings').querySelectorAll('.holding').forEach((el,j)=>{el.addEventListener('touchstart',e=>{startTouch=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});el.addEventListener('touchend',e=>{if(!startTouch)return;const dx=e.changedTouches[0].clientX-startTouch[0],dy=e.changedTouches[0].clientY-startTouch[1];startTouch=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.5&&active.length>1){UI.removed.push(active[j].i);UI.keep=false;delete UI.targets.custom;render();}},{passive:true});});}
+
+
 function metricHTML(label,q){return `<div class="panel"><small>${tr(label)}</small><div class="metric ${cls(q?.return)}">${pct(q?.return)}</div><small>${fmt(q?.realtimePrice,label==='fx'?4:2)}</small><span class="sub">${q?.timestamp?esc(new Date(q.timestamp*1000).toLocaleString(LANG==='da'?'da-DK':'en-GB')):''}</span></div>`;}
+
+
 function renderPulse(){const q=SM_STATE.marketPulse.quotes;$('pulse-date').textContent=new Date().toLocaleDateString(LANG==='da'?'da-DK':'en-GB',{weekday:'long',day:'numeric',month:'long'});$('pulse-metrics').innerHTML=metricHTML('global',q['EUNL.XETRA'])+metricHTML('fx',q['EURUSD.FOREX']);const values=MOODS.map(([k,c,start])=>{const a=[0,1,2].map(i=>periodReturn(history(start+i),UI.period));return a.every(Number.isFinite)?a.reduce((s,v)=>s+v,0)/3:null;});const scale=Math.max(.0001,...values.filter(Number.isFinite).map(Math.abs));$('temperature').innerHTML=MOODS.map(([k,c],i)=>{const v=values[i],width=Number.isFinite(v)?Math.abs(v)/scale*50:0;return `<div class="row pulse-row"><span style="color:${c};width:92px;font-size:11px">${k.toUpperCase()}</span><div class="meter"><i style="left:${v<0?50-width:50}%;width:${width}%;background:${v<0?'var(--red)':'var(--green)'}"></i></div><span class="right ${cls(v)}" style="width:65px">${pct(v)}</span></div>`;}).join('');document.querySelectorAll('[data-period]').forEach(e=>{e.style.color=e.dataset.period===UI.period?'var(--blue)':'var(--muted)';e.setAttribute('aria-pressed',String(e.dataset.period===UI.period));});const ranked=SM_STATE.portfolios.filter(p=>p.modelNo<14).map(p=>({p,r:current(p.modelNo)})).filter(x=>Number.isFinite(x.r?.retDailyAdjClose_EUR)).sort((a,b)=>b.r.retDailyAdjClose_EUR-a.r.retDailyAdjClose_EUR);$('movers').innerHTML=ranked.length?[['strongest',ranked[0]],['weakest',ranked.at(-1)]].map(([k,{p,r}])=>`<button class="row between pulse-row" style="width:100%;text-align:left" data-jump="${p.modelNo}"><span><small class="sub">${tr(k)}</small>${esc(name(p))}</span><span class="${cls(r.retDailyAdjClose_EUR)}">${pct(r.retDailyAdjClose_EUR)} ›</span></button>`).join(''):esc(t('noData'));renderCompanies();}
 function renderCompanies(){const map=new Map();SM_STATE.portfolios.forEach(p=>p.arrayHoldings.forEach(h=>map.set(h.tickerExchange,h)));const term=$('company-search').value.toLowerCase();const rows=[...map.values()].filter(h=>(h.instrumentName+' '+h.tickerExchange).toLowerCase().includes(term)).sort((a,b)=>Math.abs(SM_STATE.objTodayInstruments[b.tickerExchange]?.retDailyAdjClose_Local||0)-Math.abs(SM_STATE.objTodayInstruments[a.tickerExchange]?.retDailyAdjClose_Local||0));const list=UI.all||term?rows:rows.slice(0,5);$('companies').innerHTML=list.map((h,i)=>{const k=h.tickerExchange,r=SM_STATE.objTodayInstruments[k],open=UI.company===k,chartId='stock'+i;return `<div class="pulse-row"><button class="row between" style="width:100%;text-align:left" data-company="${esc(k)}" aria-expanded="${open}"><span class="grow">${esc(h.instrumentName)}<small class="sub">${esc(k)}</small></span><span class="right">${fmt(r?.priceLocal)}<small class="sub ${cls(r?.retDailyAdjClose_Local)}">${pct(r?.retDailyAdjClose_Local)}</small></span><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="section">${chartHTML(chartId)}<small>MSCI World ETF · EUNL</small><div class="section"><div class="kicker">${tr('related')}</div>${SM_STATE.portfolios.filter(p=>p.arrayHoldings.some(v=>v.tickerExchange===k)).map(p=>`<button class="row between holding" style="width:100%;text-align:left" data-jump="${p.modelNo}">${esc(name(p))}<span>›</span></button>`).join('')}</div></div>`:''}</div>`;}).join('');const i=list.findIndex(h=>h.tickerExchange===UI.company);if(i>=0)drawChart('stock'+i,getNAVHistory('instrument',UI.company),null,getNAVHistory('benchmark'));$('all-companies').textContent=t(UI.all?'showLess':'showAll');$('all-companies').dataset.lang=UI.all?'showLess':'showAll';}
-function render(){for(let i=1;i<=3;i++)$('page'+i).hidden=UI.page!==i;document.querySelectorAll('[data-page]').forEach(e=>{e.classList.toggle('active',Number(e.dataset.page)===UI.page);if(Number(e.dataset.page)===UI.page)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');});if(UI.page===1)renderWelcome();if(UI.page===2)renderInspiration();if(UI.page===3)renderPulse();applyLang();}
+
+
+function render(){for(let i=1;i<=4;i++)$('page'+i).hidden=UI.page!==i;document.querySelectorAll('[data-page]').forEach(e=>{e.classList.toggle('active',Number(e.dataset.page)===UI.page);if(Number(e.dataset.page)===UI.page)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');});if(UI.page===1)renderWelcome();if(UI.page===2)renderInspiration();if(UI.page===3)renderPulse();if(UI.page===4)renderMyPortfolio();renderSTTicker();applyLang();}
+
+
 function go(page){UI.page=page;render();window.scrollTo(0,0);}
+
+
 function resetIdea(){UI.removed=[];UI.keep=false;delete UI.targets.custom;}
+
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.page){go(Number(d.page));return;}if(d.side){UI.side=d.side;UI.open=null;}else if(d.story!==undefined){const id=Number(d.story);UI.open=UI.open===id?null:id;}else if(d.mood!==undefined){UI.mood=Number(d.mood);UI.idea=0;resetIdea();}else if(d.idea){UI.idea=(UI.idea+Number(d.idea)+3)%3;resetIdea();}else if(d.remove!==undefined){if(UI.removed.length<4)UI.removed.push(Number(d.remove));UI.keep=false;delete UI.targets.custom;}else if('undo'in d){UI.removed.pop();UI.keep=false;delete UI.targets.custom;}else if('keep'in d){UI.keep=!UI.keep;}else if(d.period){UI.period=d.period;}else if(d.company){UI.company=UI.company===d.company?null:d.company;}else if(d.jump!==undefined){const id=Number(d.jump);if(id<14){UI.side=id<7?'up':'down';UI.open=id;go(1);requestAnimationFrame(()=>document.querySelector(`[data-story="${id}"]`)?.scrollIntoView({block:'start'}));}else{UI.mood=Math.floor((id-14)/3);UI.idea=(id-14)%3;resetIdea();go(2);}return;}else return;render();});
+
 $('language').onclick=()=>{LANG=LANG==='da'?'en':'da';render();};$('brand').onclick=()=>go(1);$('company-search').oninput=()=>{UI.company=null;renderCompanies();};$('all-companies').onclick=()=>{UI.all=!UI.all;renderCompanies();};let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(SM_STATE.loaded)render();},150);});
-async function init(){applyLang();$('retry').hidden=true;$('loading').textContent=t('loading');try{const [ok]=await Promise.all([loadSentiMentorData(),new Promise(r=>setTimeout(r,1100))]);if(!ok)throw new Error(SM_STATE.error||'Engine unavailable');$('app').hidden=false;$('splash').hidden=true;$('market-status').textContent='NAV · '+SM_STATE.lastValuationDate;render();}catch(e){$('app').hidden=true;$('splash').hidden=false;$('loading').textContent=e.message;$('retry').hidden=false;}}$('retry').onclick=init;document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));$('splash-icons').innerHTML=MOODS.map(([k,c])=>icon(k,c)).join('');init();
-</script></body></html>
+
+
+/* =====================================================
+   MY PORTFOLIO · STATE AND ELIGIBLE STOCK UNIVERSE
+===================================================== */
+const MP_STATE = {
+  initialized:false,
+  universe:[],
+  initialHoldings:[],
+  holdings:Array(7).fill(null),
+  undoStack:[],
+  activeSlot:null,
+  history:[],
+  targetNAV:null
+};
+
+async function initMyPortfolio(){
+  if(MP_STATE.initialized) return;
+  const map=new Map();
+  for(const p of SM_STATE.portfolios){
+    for(const h of [...p.arrayHoldings,...(p.arrayFallbacks||[])]){
+      if(h.tickerExchange && h.tickerExchange!==SM_STATE.models.benchmark && SM_STATE.instruments.objInstruments[h.tickerExchange]?.length){
+        map.set(h.tickerExchange,{...h});
+      }
+    }
+  }
+  let ranked=false;
+  try{
+    const res=await fetch('./instruments.json',{cache:'no-store'});
+    if(!res.ok) throw new Error('Instrument metadata HTTP '+res.status);
+    const data=await res.json();
+    for(const m of data.instruments){
+      if(map.has(m.tickerExchange)) map.set(m.tickerExchange,{...map.get(m.tickerExchange),...m,instrumentName:m.name||map.get(m.tickerExchange).instrumentName});
+    }
+    ranked=[...map.values()].filter(h=>Number.isFinite(h.marketValueDKK)&&h.marketValueDKK>0).length>=4;
+  }catch(e){console.warn('MY PORTFOLIO · metadata unavailable',e);}
+  MP_STATE.universe=[...map.values()].sort((a,b)=>(b.marketValueDKK||0)-(a.marketValueDKK||0));
+  const defaults=ranked?MP_STATE.universe.slice(0,4):['AAPL.US','NVDA.US','MSFT.US','AMZN.US'].map(k=>map.get(k)).filter(Boolean);
+  for(const h of MP_STATE.universe){if(defaults.length>=4)break;if(!defaults.includes(h))defaults.push(h);}
+  MP_STATE.holdings=Array.from({length:7},(_,i)=>defaults[i]||null);
+  MP_STATE.initialHoldings=MP_STATE.holdings.slice();
+  MP_STATE.initialized=true;
+  console.log('MY PORTFOLIO · READY',{ranked,universe:MP_STATE.universe.length,holdings:getMPHoldingRows()});
+}
+
+/* =====================================================
+   WELCOME · ROLLING NAV TICKER
+===================================================== */
+function renderSTTicker(){
+  const track=$('st-ticker-track');
+  if(!track || !SM_STATE.loaded) return;
+  const rows=Array.from({length:14},(_,id)=>({id,p:portfolio(id),r:current(id)})).filter(x=>x.p&&x.r);
+  const group=duplicate=>`<div class="st-ticker-group" ${duplicate?'aria-hidden="true"':''}>${rows.map(({id,p,r})=>`<button class="st-ticker-item" data-jump="${id}" ${duplicate?'tabindex="-1"':''}><div class="st-ticker-name">${esc(getSTModelName(id).replace('Neptoon ',''))}</div><div class="st-ticker-value"><span class="st-ticker-nav">${fmt(r.navEUR)}</span><span class="st-ticker-return ${cls(r.retDailyAdjClose_EUR)}">${pct(r.retDailyAdjClose_EUR)}</span></div><div class="st-ticker-meta">${esc(name(p))} · ${esc(r.date)}${r.indicative?' · '+esc(t('indicative')):''}</div></button>`).join('')}</div>`;
+  const html=group(false)+group(true);
+  if(track.innerHTML!==html) track.innerHTML=html;
+  track.classList.toggle('running',rows.length>0);
+  $('st-ticker-time').textContent=SM_STATE.marketPulse.updatedAt?new Date(SM_STATE.marketPulse.updatedAt).toLocaleTimeString(LANG==='da'?'da-DK':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'}):'—';
+}
+
+/* =====================================================
+   MY PORTFOLIO · SLOT EDITING
+===================================================== */
+function changeMPSlot(index,stock){
+  if(!stock && MP_STATE.holdings.filter(Boolean).length<=1) return;
+  if(stock && MP_STATE.holdings.some((h,i)=>i!==index&&h?.tickerExchange===stock.tickerExchange)) return;
+  MP_STATE.undoStack.push(MP_STATE.holdings.slice());
+  MP_STATE.holdings[index]=stock;
+  MP_STATE.activeSlot=null;
+  MP_STATE.targetNAV=null;
+  render();
+}
+
+function renderMPSearch(index){
+  MP_STATE.activeSlot=index;
+  const panel=$('mp-search-panel');
+  if(!panel)return;
+  panel.hidden=false;
+  const input=$('mp-search-input');
+  input.value='';
+  function results(){
+    const term=input.value.trim().toLowerCase();
+    const selected=new Set(MP_STATE.holdings.filter((h,i)=>h&&i!==index).map(h=>h.tickerExchange));
+    const list=MP_STATE.universe.filter(h=>!selected.has(h.tickerExchange)&&`${h.instrumentName||h.tickerExchange} ${h.tickerExchange}`.toLowerCase().includes(term)).slice(0,10);
+    $('mp-search-results').innerHTML=list.length?list.map(h=>`<button class="mp-search-result" data-mp-pick="${esc(h.tickerExchange)}"><span>${esc(h.instrumentName||h.tickerExchange)}<small class="sub">${esc(h.tickerExchange)}</small></span><span>+</span></button>`).join(''):esc(t('mpNoResults'));
+  }
+  input.oninput=results;
+  results();input.focus();
+}
+
+function renderMyPortfolio(){
+  const rows=getMPHoldingRows();
+  const n=rows.length;
+  $('mp-count').textContent=`${n} / 7`;
+  $('mp-total-weight').textContent=n?'100%':'0%';
+  $('mp-undo').disabled=!MP_STATE.undoStack.length;
+  $('mp-reset').disabled=MP_STATE.holdings.every((h,i)=>h===MP_STATE.initialHoldings[i]);
+  $('mp-slots').innerHTML=MP_STATE.holdings.map((h,i)=>`<div class="mp-slot ${h?'':'empty'}" data-mp-slot="${i}"><div class="mp-slot-inner"><span class="mp-slot-no">0${i+1}</span><button class="grow" style="text-align:left;padding:0" data-mp-edit="${i}">${h?`<div class="mp-stock-name">${esc(h.instrumentName||h.tickerExchange)}</div><div class="mp-stock-meta">${esc(h.tickerExchange)}${h.sector_eng?' · '+esc(h.sector_eng):''}</div>`:`<span class="mp-add-icon">+</span> <span class="mp-add-label">${esc(t('mpAdd'))}</span>`}</button><span class="mp-stock-weight">${h?fmt(100/n,1)+'%':'—'}</span>${h?`<button class="mp-delete" data-mp-remove="${i}" aria-label="${esc(t('mpRemove'))}" ${n<=1?'disabled':''}>−</button>`:''}</div>${MP_STATE.activeSlot===i?`<div class="mp-search-panel" id="mp-search-panel"><input id="mp-search-input" class="mp-search-input" placeholder="${esc(t('mpSearch'))}" aria-label="${esc(t('mpSearch'))}"/><div id="mp-search-results"></div></div>`:''}</div>`).join('');
+  if(MP_STATE.activeSlot!==null)renderMPSearch(MP_STATE.activeSlot);
+  $('mp-slots').querySelectorAll('[data-mp-slot]').forEach(el=>{
+    let start=null;
+    el.addEventListener('touchstart',e=>{start=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
+    el.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;const i=Number(el.dataset.mpSlot);if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.5&&MP_STATE.holdings[i]&&n>1)changeMPSlot(i,null);},{passive:true});
+  });
+  MP_STATE.history=customHistory(rows);
+  renderMPTarget();
+}
+
+/* =====================================================
+   MY PORTFOLIO · CHART AND TARGET
+===================================================== */
+function renderMPTarget(){
+  const h=MP_STATE.history;
+  const n=h.at(-1)?.navEUR;
+  const slider=$('mp-target-slider');
+  // Match the existing shared chart renderer's ID convention.
+  const canvas=$('mp-chart')||$('chart-mp');
+  const readout=$('mp-chart-readout')||$('read-mp');
+  canvas.id='chart-mp';readout.id='read-mp';
+  if(!Number.isFinite(n)||n<=0){slider.disabled=true;readout.textContent=t('noData');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);$('mp-target-value').textContent='—';$('mp-target-return').textContent='—';return;}
+  const min=n*.5,max=n*1.5;
+  slider.min=min;slider.max=max;slider.step='any';slider.disabled=false;
+  slider.value=Math.max(min,Math.min(max,MP_STATE.targetNAV??n));
+  $('mp-target-min').textContent=fmt(min,0);$('mp-target-max').textContent=fmt(max,0);
+  const update=()=>{const v=Number(slider.value);MP_STATE.targetNAV=v;$('mp-target-value').textContent=fmt(v);$('mp-target-return').textContent=pct(v/n-1);drawChart('mp',h,v);};
+  slider.oninput=update;update();
+}
+
+/* =====================================================
+   MY PORTFOLIO · EVENT BINDINGS
+===================================================== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.mpEdit!==undefined){const i=Number(d.mpEdit);MP_STATE.activeSlot=MP_STATE.activeSlot===i?null:i;render();}
+  else if(d.mpPick!==undefined){const h=MP_STATE.universe.find(h=>h.tickerExchange===d.mpPick);if(h&&MP_STATE.activeSlot!==null)changeMPSlot(MP_STATE.activeSlot,h);}
+  else if(d.mpRemove!==undefined){changeMPSlot(Number(d.mpRemove),null);}
+  else if(b.id==='mp-undo'){const prev=MP_STATE.undoStack.pop();if(prev){MP_STATE.holdings=prev;MP_STATE.activeSlot=null;MP_STATE.targetNAV=null;render();}}
+  else if(b.id==='mp-reset'){MP_STATE.undoStack.push(MP_STATE.holdings.slice());MP_STATE.holdings=MP_STATE.initialHoldings.slice();MP_STATE.activeSlot=null;MP_STATE.targetNAV=null;render();}
+});
+$('st-ticker').addEventListener('touchstart',()=> $('st-ticker').classList.add('paused'),{passive:true});
+for(const event of ['touchend','touchcancel']) $('st-ticker').addEventListener(event,()=> $('st-ticker').classList.remove('paused'),{passive:true});
+
+async function init(){applyLang();$('retry').hidden=true;$('loading').textContent=t('loading');try{const [ok]=await Promise.all([loadSentiMentorData(),new Promise(r=>setTimeout(r,1100))]);if(!ok)throw new Error(SM_STATE.error||'Engine unavailable');await initMyPortfolio();$('app').hidden=false;$('splash').hidden=true;$('market-status').textContent='NAV · '+SM_STATE.lastValuationDate;render();}catch(e)
+
+{$('app').hidden=true;$('splash').hidden=false;$('loading').textContent=e.message;$('retry').hidden=false;}}$('retry').onclick=init;document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));$('splash-icons').innerHTML=MOODS.map(([k,c])=>icon(k,c)).join('');init();
+
+</script>
+</body>
+</html>
