@@ -1309,7 +1309,374 @@
 }
 
 
+/* =====================================================
+   SENTIMENTOR · PERSONAL ACCOUNT
+===================================================== */
 
+.auth-panel{
+  background:#FAFBFC;
+  padding:22px 18px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+}
+
+
+/* =====================================================
+   ACCOUNT HEADER
+===================================================== */
+
+.auth-panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+
+#auth-close{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:28px;
+  height:28px;
+
+  padding:0;
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+#auth-close svg{
+  width:18px;
+  height:18px;
+}
+
+.auth-panel h2{
+  margin:0 0 8px;
+  font-size:24px;
+  font-weight:400;
+}
+
+.auth-panel p.muted{
+  margin:0 0 20px;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+
+/* =====================================================
+   ACCOUNT FORMS
+===================================================== */
+
+#auth-email-form,
+#auth-otp-form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+}
+
+.auth-label{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.auth-input{
+  display:block;
+
+  width:100%;
+  height:44px;
+
+  box-sizing:border-box;
+
+  padding:0 12px;
+
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:0;
+
+  color:var(--ink);
+
+  font-family:inherit;
+  font-size:16px;
+  font-weight:400;
+
+  outline:none;
+}
+
+.auth-input:focus{
+  border-color:#4E79BD;
+}
+
+.auth-input::placeholder{
+  color:var(--muted);
+  opacity:.75;
+}
+
+
+/* =====================================================
+   PRIMARY ACTIONS
+===================================================== */
+
+.auth-primary{
+  display:block;
+
+  width:100%;
+  min-height:42px;
+
+  padding:12px;
+
+  background:#4E79BD;
+  border:0;
+  border-radius:0;
+
+  color:#FFFFFF;
+
+  font-family:inherit;
+  font-size:13px;
+  font-weight:400;
+
+  cursor:pointer;
+}
+
+.auth-primary:hover{
+  background:#426DAF;
+}
+
+.auth-primary:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+
+/* =====================================================
+   ACCOUNT FOOTNOTES
+===================================================== */
+
+.auth-footnote{
+  margin:14px 0 0;
+
+  color:var(--muted);
+
+  font-size:10px;
+  font-weight:400;
+  line-height:1.6;
+
+  text-align:center;
+}
+
+
+/* =====================================================
+   OTP VERIFICATION
+===================================================== */
+
+.auth-email-display{
+  margin:0 0 14px;
+
+  color:#4E79BD;
+
+  font-size:13px;
+
+  overflow-wrap:anywhere;
+}
+
+.auth-otp-input{
+  height:64px;
+
+  padding:0 0 0 10px;
+
+  background:#E5E9EE;
+
+  font-size:28px;
+  font-weight:400;
+
+  letter-spacing:10px;
+  text-align:center;
+
+  font-variant-numeric:tabular-nums;
+}
+
+.auth-otp-input::placeholder{
+  opacity:.35;
+}
+
+.auth-otp-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  margin-top:12px;
+}
+
+.auth-otp-actions button{
+  padding:4px 0;
+
+  background:transparent;
+  border:0;
+
+  color:#4E79BD;
+
+  font-family:inherit;
+  font-size:11px;
+  font-weight:400;
+
+  cursor:pointer;
+}
+
+.auth-otp-actions button:disabled{
+  opacity:.4;
+  cursor:default;
+}
+
+
+/* =====================================================
+   AUTHENTICATED MEMBER
+===================================================== */
+
+.auth-member-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  margin-bottom:8px;
+}
+
+.auth-member-title svg{
+  width:28px;
+  height:28px;
+
+  flex-shrink:0;
+
+  color:#4E79BD;
+}
+
+.auth-member-title h2{
+  margin:0;
+}
+
+.auth-member-details{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+
+  margin:20px 0;
+
+  padding:16px 0;
+
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.auth-detail{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+
+  font-size:13px;
+}
+
+.auth-detail .kicker{
+  font-size:9px;
+}
+
+#auth-member-email{
+  overflow-wrap:anywhere;
+}
+
+.auth-active{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   SECONDARY ACTIONS
+===================================================== */
+
+.auth-secondary{
+  display:block;
+
+  width:100%;
+  min-height:36px;
+
+  margin-top:8px;
+  padding:8px;
+
+  background:transparent;
+  border:0;
+  border-radius:0;
+
+  color:var(--muted);
+
+  font-family:inherit;
+  font-size:12px;
+  font-weight:400;
+
+  cursor:pointer;
+}
+
+.auth-secondary:hover{
+  color:var(--ink);
+}
+
+.auth-secondary:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+
+/* =====================================================
+   STATUS MESSAGES
+===================================================== */
+
+.auth-message{
+  margin-top:14px;
+  padding:10px 12px;
+
+  background:#E5E9EE;
+
+  color:var(--muted);
+
+  font-size:12px;
+  line-height:1.5;
+}
+
+.auth-message.is-error{
+  color:#A84B43;
+}
+
+.auth-message.is-success{
+  color:#47855C;
+}
+
+
+/* =====================================================
+   MOBILE ADJUSTMENTS
+===================================================== */
+
+@media(max-width:600px){
+
+  .auth-panel{
+    padding:18px 12px;
+  }
+
+  .auth-panel h2{
+    font-size:22px;
+  }
+
+  .auth-panel p.muted{
+    font-size:12px;
+  }
+
+  .auth-otp-input{
+    height:58px;
+    font-size:26px;
+    letter-spacing:8px;
+    padding-left:8px;
+  }
+
+}
 
 
 
@@ -1443,6 +1810,312 @@
     </div>
 
   </header>
+
+<!-- =================================================
+     SENTIMENTOR · PERSONAL ACCOUNT
+================================================== -->
+
+<section
+  id="auth-panel"
+  class="auth-panel"
+  hidden
+>
+
+
+  <!-- ACCOUNT HEADER -->
+
+  <div class="auth-panel-head">
+
+    <span
+      class="kicker"
+      data-lang="authAccountKicker"
+    >
+      YOUR PERSONAL ACCOUNT
+    </span>
+
+    <button
+      type="button"
+      id="auth-close"
+      aria-label="Close"
+      data-lang-aria-label="authClose"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+
+    </button>
+
+  </div>
+
+
+  <!-- =============================================
+       STATE 1 · EMAIL ENTRY
+  ============================================== -->
+
+  <div id="auth-email-state">
+
+    <h2 data-lang="authJoinTitle">
+      Become a member
+    </h2>
+
+    <p
+      class="muted"
+      data-lang="authJoinSub"
+    >
+      Keep your market ideas alive.
+      Follow your portfolios and receive a
+      notification when your targets are reached.
+    </p>
+
+
+    <form id="auth-email-form">
+
+      <label
+        class="auth-label"
+        for="auth-email"
+        data-lang="authEmailLabel"
+      >
+        Email address
+      </label>
+
+      <input
+        type="email"
+        id="auth-email"
+        class="auth-input"
+        autocomplete="email"
+        placeholder="Your email address"
+        data-lang-placeholder="authEmailPlaceholder"
+        required
+      />
+
+      <button
+        type="submit"
+        id="auth-send-code"
+        class="primary auth-primary"
+        data-lang="authSendCode"
+      >
+        Send verification code
+      </button>
+
+    </form>
+
+
+    <p
+      class="auth-footnote"
+      data-lang="authFree"
+    >
+      Free membership · No password · No payment
+    </p>
+
+  </div>
+
+
+  <!-- =============================================
+       STATE 2 · OTP VERIFICATION
+  ============================================== -->
+
+  <div id="auth-otp-state" hidden>
+
+    <h2 data-lang="authOTPTitle">
+      Check your inbox
+    </h2>
+
+    <p
+      class="muted"
+      data-lang="authOTPSub"
+    >
+      Enter the six-digit verification code
+      we have sent to your email address.
+    </p>
+
+    <div
+      class="auth-email-display"
+      id="auth-pending-email"
+    ></div>
+
+
+    <form id="auth-otp-form">
+
+      <input
+        type="text"
+        id="auth-otp"
+        class="auth-input auth-otp-input"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="6"
+        minlength="6"
+        pattern="[0-9]{6}"
+        placeholder="000000"
+        aria-label="Verification code"
+        data-lang-aria-label="authOTPLabel"
+        required
+      />
+
+      <button
+        type="submit"
+        id="auth-verify-code"
+        class="primary auth-primary"
+        data-lang="authVerify"
+      >
+        Verify and continue
+      </button>
+
+    </form>
+
+
+    <div class="auth-otp-actions">
+
+      <button
+        type="button"
+        id="auth-change-email"
+        data-lang="authChangeEmail"
+      >
+        Change email
+      </button>
+
+      <button
+        type="button"
+        id="auth-resend"
+        data-lang="authResend"
+      >
+        Resend code
+      </button>
+
+    </div>
+
+    <p
+      class="auth-footnote"
+      data-lang="authExpiry"
+    >
+      Your code is valid for 10 minutes.
+    </p>
+
+  </div>
+
+
+  <!-- =============================================
+       STATE 3 · AUTHENTICATED MEMBER
+  ============================================== -->
+
+  <div id="auth-member-state" hidden>
+
+
+    <div class="auth-member-title">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <circle cx="10" cy="7" r="3.5"/>
+        <path d="M3 21v-2a7 7 0 0 1 11-5.7"/>
+        <path d="m15 18 3 3 5-6"/>
+      </svg>
+
+      <h2 data-lang="authMemberTitle">
+        Welcome, member
+      </h2>
+
+    </div>
+
+
+    <p
+      class="muted"
+      data-lang="authMemberSub"
+    >
+      Your membership is active.
+    </p>
+
+
+    <!-- MEMBER INFORMATION -->
+
+    <div class="auth-member-details">
+
+      <div class="auth-detail">
+
+        <span
+          class="kicker"
+          data-lang="authEmailLabel"
+        >
+          EMAIL ADDRESS
+        </span>
+
+        <span id="auth-member-email"></span>
+
+      </div>
+
+
+      <div class="auth-detail">
+
+        <span
+          class="kicker"
+          data-lang="authMembership"
+        >
+          MEMBERSHIP
+        </span>
+
+        <span
+          class="auth-active"
+          data-lang="authActive"
+        >
+          Free · Active
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- MEMBER ACTIONS -->
+
+    <button
+      type="button"
+      id="auth-my-room"
+      class="primary auth-primary"
+      data-lang="authGoToRoom"
+    >
+      Go to My Room
+    </button>
+
+
+    <button
+      type="button"
+      id="auth-logout"
+      class="auth-secondary"
+      data-lang="authLogout"
+    >
+      Sign out
+    </button>
+
+  </div>
+
+
+  <!-- =============================================
+       SHARED STATUS MESSAGE
+  ============================================== -->
+
+  <div
+    id="auth-message"
+    class="auth-message"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+
+</section>
+
+
+<!-- =================================================
+     ROLLING ST PORTFOLIO TICKER
+================================================== -->
 
 
   <!-- =================================================
@@ -2839,6 +3512,96 @@ authVisitor: "Visitor",
 authMember: "Member",
 authAccount: "My account",
 
+/* =====================================================
+   AUTHENTICATION · EN
+===================================================== */
+
+authVisitor: "Visitor",
+
+authMember: "Member",
+
+authAccount: "My account",
+
+authAccountKicker: "YOUR PERSONAL ACCOUNT",
+
+authClose: "Close",
+
+
+/* EMAIL ENTRY */
+
+authJoinTitle: "Become a member",
+
+authJoinSub: "Keep your market ideas alive. Follow your portfolios and receive a notification when your targets are reached.",
+
+authEmailLabel: "Email address",
+
+authEmailPlaceholder: "Your email address",
+
+authSendCode: "Send verification code",
+
+authFree: "Free membership · No password · No payment",
+
+
+/* OTP VERIFICATION */
+
+authOTPTitle: "Check your inbox",
+
+authOTPSub: "Enter the six-digit verification code we have sent to your email address.",
+
+authOTPLabel: "Verification code",
+
+authVerify: "Verify and continue",
+
+authChangeEmail: "Change email",
+
+authResend: "Resend code",
+
+authExpiry: "Your code is valid for 10 minutes.",
+
+
+/* MEMBER ACCOUNT */
+
+authMemberTitle: "Welcome, member",
+
+authMemberSub: "Your membership is active.",
+
+authMembership: "Membership",
+
+authActive: "Free · Active",
+
+authGoToRoom: "Go to My Room",
+
+authLogout: "Sign out",
+
+
+/* STATUS MESSAGES */
+
+authSending: "Sending verification code…",
+
+authVerifying: "Verifying code…",
+
+authLoggingOut: "Signing out…",
+
+authCodeSent: "A new verification code has been sent.",
+
+authInvalidEmail: "Please enter a valid email address.",
+
+authInvalidCode: "Please enter a valid six-digit code.",
+
+authSendError: "Unable to send verification code. Please try again.",
+
+authVerifyError: "The code is incorrect or has expired.",
+
+authLogoutError: "Unable to sign out. Please try again.",
+
+authUnavailable: "Membership service is temporarily unavailable.",
+
+authWait: "Please wait before requesting another code.",
+
+authSignedOut: "You have been signed out.",
+
+authVerified: "Your email address has been verified.",
+
     mpFree: 'Free. No account. No obligation.'
 
   },
@@ -2882,6 +3645,96 @@ authAccount: "Min konto",
 
     welcomeTitle: 'Hvordan ser du morgendagen?',
     welcomeSub: 'To perspektiver. Fjorten markedshistorier.',
+
+/* =====================================================
+   AUTHENTICATION · DA
+===================================================== */
+
+authVisitor: "Gæst",
+
+authMember: "Medlem",
+
+authAccount: "Min konto",
+
+authAccountKicker: "DIN PERSONLIGE KONTO",
+
+authClose: "Luk",
+
+
+/* EMAIL ENTRY */
+
+authJoinTitle: "Bliv medlem",
+
+authJoinSub: "Hold liv i dine markedsidéer. Følg dine porteføljer og få besked, når dine kursmål nås.",
+
+authEmailLabel: "E-mailadresse",
+
+authEmailPlaceholder: "Din e-mailadresse",
+
+authSendCode: "Send bekræftelseskode",
+
+authFree: "Gratis medlemskab · Ingen adgangskode · Ingen betaling",
+
+
+/* OTP VERIFICATION */
+
+authOTPTitle: "Tjek din indbakke",
+
+authOTPSub: "Indtast den sekscifrede bekræftelseskode, vi har sendt til din e-mailadresse.",
+
+authOTPLabel: "Bekræftelseskode",
+
+authVerify: "Bekræft og fortsæt",
+
+authChangeEmail: "Skift e-mailadresse",
+
+authResend: "Send ny kode",
+
+authExpiry: "Din kode er gyldig i 10 minutter.",
+
+
+/* MEMBER ACCOUNT */
+
+authMemberTitle: "Velkommen som medlem",
+
+authMemberSub: "Dit medlemskab er aktivt.",
+
+authMembership: "Medlemskab",
+
+authActive: "Gratis · Aktivt",
+
+authGoToRoom: "Gå til MitRum",
+
+authLogout: "Log ud",
+
+
+/* STATUS MESSAGES */
+
+authSending: "Sender bekræftelseskode…",
+
+authVerifying: "Bekræfter kode…",
+
+authLoggingOut: "Logger ud…",
+
+authCodeSent: "En ny bekræftelseskode er sendt.",
+
+authInvalidEmail: "Indtast en gyldig e-mailadresse.",
+
+authInvalidCode: "Indtast en gyldig sekscifret kode.",
+
+authSendError: "Koden kunne ikke sendes. Prøv igen.",
+
+authVerifyError: "Koden er forkert eller udløbet.",
+
+authLogoutError: "Du kunne ikke logges ud. Prøv igen.",
+
+authUnavailable: "Medlemsservicen er midlertidigt utilgængelig.",
+
+authWait: "Vent venligst, før du anmoder om en ny kode.",
+
+authSignedOut: "Du er nu logget ud.",
+
+authVerified: "Din e-mailadresse er bekræftet.",
 
     welcomeAction: 'Find din fortælling. Sæt dit kursmål.',
     welcomePromise: 'Vi giver dig besked.',
