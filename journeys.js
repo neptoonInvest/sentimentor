@@ -294,7 +294,32 @@ async function activateJourney(payload){
 
   }
 
+/* CHECK AVAILABLE JOURNEY CAPACITY */
 
+if(
+
+  JOURNEY_STATE.loaded &&
+
+  JOURNEY_STATE.userId === getMemberId() &&
+
+  getJourneyStats().available === 0
+
+){
+
+  JOURNEY_ACTIVATION.error =
+    "MAX_JOURNEYS_REACHED";
+
+  return {
+
+    success: false,
+
+    error: "MAX_JOURNEYS_REACHED"
+
+  };
+
+}
+
+   
   const userId = getMemberId();
 
   JOURNEY_ACTIVATION.loading = true;
