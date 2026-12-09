@@ -5841,7 +5841,50 @@ function customHistory(holdings){
 
 
 
-function renderInspiration(){const [key,color,start]=MOODS[UI.mood];$('mood-selectors').innerHTML=MOODS.map(([k,c],i)=>`<button class="mood ${i===UI.mood?'active':''}" style="--mood:${c}" data-mood="${i}" aria-pressed="${i===UI.mood}">${icon(k,c)}${k.toUpperCase()}</button>`).join('');$('mood-quote').innerHTML=`<h2 style="color:${color}">“${esc(t(key))}”</h2>`;const p=portfolio(start+UI.idea);if(!p)return;const active=p.arrayHoldings.map((h,i)=>({...h,i})).filter(h=>!UI.removed.includes(h.i));const sum=active.reduce((s,h)=>s+h.weight,0);const h=UI.removed.length?customHistory(active):history(p.modelNo);const b=getNAVHistory('benchmark');$('inspiration').innerHTML=`<div class="panel"><div class="row between"><span class="kicker" style="color:${color}">${key.toUpperCase()} · 0${UI.idea+1} / 03</span><div><button data-idea="-1" data-lang-aria-label="previous">‹</button><button data-idea="1" data-lang-aria-label="next">›</button></div></div><h2>${esc(name(p))}</h2><p class="muted">${esc(description(p))}</p><div class="section" id="custom-holdings">${active.map(v=>holdingHTML({...v,weight:v.weight/sum},`<button data-remove="${v.i}" ${active.length===1?'disabled':''} data-lang-aria-label="remove">−</button>`)).join('')}</div><div class="row between"><small>${active.length} · 100%</small><button data-undo ${UI.removed.length?'':'disabled'}>${tr('undo')}</button></div><div class="section">${chartHTML('custom')}<small>MSCI World ETF · EUNL</small></div><div class="row between section"><button data-idea="1">× ${tr('next')}</button><button data-keep>♡ ${tr('keep')}</button></div>${UI.keep?targetHTML('custom',h):''}</div>`;if(UI.keep)bindTarget('custom',h,b);else drawChart('custom',h,null,b);let startTouch=null;$('custom-holdings').querySelectorAll('.holding').forEach((el,j)=>{el.addEventListener('touchstart',e=>{startTouch=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});el.addEventListener('touchend',e=>{if(!startTouch)return;const dx=e.changedTouches[0].clientX-startTouch[0],dy=e.changedTouches[0].clientY-startTouch[1];startTouch=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.5&&active.length>1){UI.removed.push(active[j].i);UI.keep=false;delete UI.targets.custom;render();}},{passive:true});});}
+function renderInspiration(){const [key,color,start]=MOODS[UI.mood];$('mood-selectors').innerHTML=MOODS.map(([k,c],i)=>`<button class="mood ${i===UI.mood?'active':''}" style="--mood:${c}" data-mood="${i}" aria-pressed="${i===UI.mood}">${icon(k,c)}${k.toUpperCase()}</button>`).join('');$('mood-quote').innerHTML=`<h2 style="color:${color}">“${esc(t(key))}”</h2>`;const p=portfolio(start+UI.idea);if(!p)return;const active=p.arrayHoldings.map((h,i)=>({...h,i})).filter(h=>!UI.removed.includes(h.i));const sum=active.reduce((s,h)=>s+h.weight,0);const h=UI.removed.length?customHistory(active):history(p.modelNo);const b=getNAVHistory('benchmark');$('inspiration').innerHTML=`<div class="panel"><div class="row between"><span class="kicker" style="color:${color}">${key.toUpperCase()} · 0${UI.idea+1} / 03</span><div><button data-idea="-1" data-lang-aria-label="previous">‹</button><button data-idea="1" data-lang-aria-label="next">›</button></div></div><h2>${esc(name(p))}</h2><p class="muted">${esc(description(p))}</p><div class="section" id="custom-holdings">${active.map(v=>holdingHTML({...v,weight:v.weight/sum},`<button data-remove="${v.i}" ${active.length===1?'disabled':''} data-lang-aria-label="remove">−</button>`)).join('')}</div><div class="row between"><small>${active.length} · 100%</small><button data-undo ${UI.removed.length?'':'disabled'}>${tr('undo')}</button></div><div class="section">${chartHTML('custom')}<small>MSCI World ETF · EUNL</small></div><div class="row between section"><button data-idea="1">× ${tr('next')}</button><button data-keep>♡ ${tr('keep')}</button></div>${UI.keep?targetHTML('custom',h):''}</div>`;
+
+/* =====================================================
+   INSPIRATION · JOURNEY ACTIVATION
+===================================================== */
+
+if(UI.keep){
+
+  bindTarget(
+
+    "custom",
+
+    h,
+
+    b,
+
+    {
+
+      portfolioName: name(p),
+
+      source: "inspiration",
+
+      modelNo: p.modelNo,
+
+      holdings: active.map(v => ({
+
+        tickerExchange: v.tickerExchange,
+
+        weight: v.weight / sum
+
+      }))
+
+    }
+
+  );
+
+}else{
+
+  drawChart("custom", h, null, b);
+
+}
+
+
+let startTouch=null;$('custom-holdings').querySelectorAll('.holding').forEach((el,j)=>{el.addEventListener('touchstart',e=>{startTouch=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});el.addEventListener('touchend',e=>{if(!startTouch)return;const dx=e.changedTouches[0].clientX-startTouch[0],dy=e.changedTouches[0].clientY-startTouch[1];startTouch=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.5&&active.length>1){UI.removed.push(active[j].i);UI.keep=false;delete UI.targets.custom;render();}},{passive:true});});}
 
 
 function metricHTML(label,q){return `<div class="panel"><small>${tr(label)}</small><div class="metric ${cls(q?.return)}">${pct(q?.return)}</div><small>${fmt(q?.realtimePrice,label==='fx'?4:2)}</small><span class="sub">${q?.timestamp?esc(new Date(q.timestamp*1000).toLocaleString(LANG==='da'?'da-DK':'en-GB')):''}</span></div>`;}
