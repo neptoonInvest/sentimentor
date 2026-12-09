@@ -5721,6 +5721,476 @@ function renderMarketStatus(){
 }
 
 /* =====================================================
+   ACCOUNT PANEL · UI STATE
+===================================================== */
+
+const ACCOUNT_UI = {
+
+  pendingEmail:null,
+
+  step:"email",
+
+  busy:false
+
+};
+
+
+/* =====================================================
+   ACCOUNT PANEL · MESSAGE
+===================================================== */
+
+function setAuthMessage(key = null){
+
+  const el = $("auth-message");
+
+  if(!el) return;
+
+  el.hidden = !key;
+
+  el.textContent = key ? t(key) : "";
+
+}
+
+
+/* =====================================================
+   ACCOUNT PANEL · RENDER
+===================================================== */
+
+function renderAuthPanel(){
+
+  const member = isMember();
+
+  const step = member
+    ? "member"
+    : ACCOUNT_UI.step;
+
+
+  $("auth-email-state").hidden =
+    step !== "email";
+
+  $("auth-otp-state").hidden =
+    step !== "otp";
+
+  $("auth-member-state").hidden =
+    step !== "member";
+
+
+  $("auth-member-email").textContent =
+    getMemberEmail() || "";
+
+  $("auth-pending-email").textContent =
+    ACCOUNT_UI.pendingEmail || "";
+
+}
+
+
+/* =====================================================
+   ACCOUNT PANEL · OPEN / CLOSE
+===================================================== */
+
+function openAuthPanel(){
+
+  setAuthMessage();
+
+  renderAuthPanel();
+
+  $("auth-panel").hidden = false;
+
+}
+
+
+function closeAuthPanel(){
+
+  $("auth-panel").hidden = true;
+
+}
+
+
+function toggleAuthPanel(){
+
+  if($("auth-panel").hidden){
+
+    openAuthPanel();
+
+  }else{
+
+    closeAuthPanel();
+
+  }
+
+}
+
+/* =====================================================
+   ACCOUNT PANEL · EVENT BINDINGS
+===================================================== */
+
+function bindAuthPanel(){
+
+  if($("auth-panel").dataset.bound === "true"){
+    return;
+  }
+
+  $("auth-panel").dataset.bound = "true";
+
+
+  /* -------------------------------------------------
+     BUSY STATE
+  ------------------------------------------------- */
+
+  function setBusy(busy){
+
+    ACCOUNT_UI.busy = busy;
+
+    [
+      "auth-send-code",
+      "auth-verify-code",
+      "auth-resend",
+      "auth-change-email",
+      "auth-logout"
+
+    ].forEach(id => {
+
+      $(id).disabled = busy;
+
+    });
+
+  }
+
+
+  /* -------------------------------------------------
+     OPEN / CLOSE ACCOUNT
+  ------------------------------------------------- */
+
+  $("member-button").addEventListener(
+    "click",
+    toggleAuthPanel
+  );
+
+  $("auth-close").addEventListener(
+    "click",
+    closeAuthPanel
+  );
+
+
+  /* -------------------------------------------------
+     REQUEST VERIFICATION CODE
+  ------------------------------------------------- */
+
+  $("auth-email-form").addEventListener(
+
+    "submit",
+
+    async event => {
+
+      event.preventDefault();
+
+      if(ACCOUNT_UI.busy) return;
+
+      const email =
+        $("auth-email").value.trim();
+
+      setBusy(true);
+
+      setAuthMessage("authSending");
+
+      try{
+
+        const result =
+          await requestAuthOTP(email);
+
+        if(!result.success){
+
+          console.warn(
+            "SENTIMENTOR · OTP ERROR",
+            result.error
+          );
+
+          setAuthMessage("authSendError");
+
+          return;
+
+        }
+
+        ACCOUNT_UI.pendingEmail =
+          result.email;
+
+        ACCOUNT_UI.step = "otp";
+
+        $("auth-otp").value = "";
+
+        renderAuthPanel();
+
+        setAuthMessage("authCodeSent");
+
+        $("auth-otp").focus();
+
+      }finally{
+
+        setBusy(false);
+
+      }
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     VERIFY CODE
+  ------------------------------------------------- */
+
+  $("auth-otp-form").addEventListener(
+
+    "submit",
+
+    async event => {
+
+      event.preventDefault();
+
+      if(ACCOUNT_UI.busy) return;
+
+      const token =
+        $("auth-otp").value.trim();
+
+      setBusy(true);
+
+      setAuthMessage("authVerifying");
+
+      try{
+
+        const result = await verifyAuthOTP(
+
+          ACCOUNT_UI.pendingEmail,
+
+          token
+
+        );
+
+        if(!result.success){
+
+          console.warn(
+            "SENTIMENTOR · VERIFY ERROR",
+            result.error
+          );
+
+          setAuthMessage("authVerifyError");
+
+          return;
+
+        }
+
+        ACCOUNT_UI.pendingEmail = null;
+
+        ACCOUNT_UI.step = "email";
+
+        $("auth-otp").value = "";
+
+        renderAuthPanel();
+
+        renderMemberHeader();
+
+        setAuthMessage("authVerified");
+
+      }finally{
+
+        setBusy(false);
+
+      }
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     CHANGE EMAIL ADDRESS
+  ------------------------------------------------- */
+
+  $("auth-change-email").addEventListener(
+
+    "click",
+
+    () => {
+
+      if(ACCOUNT_UI.busy) return;
+
+      ACCOUNT_UI.pendingEmail = null;
+
+      ACCOUNT_UI.step = "email";
+
+      $("auth-otp").value = "";
+
+      setAuthMessage();
+
+      renderAuthPanel();
+
+      $("auth-email").focus();
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     RESEND VERIFICATION CODE
+  ------------------------------------------------- */
+
+  $("auth-resend").addEventListener(
+
+    "click",
+
+    async () => {
+
+      if(
+        ACCOUNT_UI.busy ||
+        !ACCOUNT_UI.pendingEmail
+      ) return;
+
+      setBusy(true);
+
+      setAuthMessage("authSending");
+
+      try{
+
+        const result = await requestAuthOTP(
+
+          ACCOUNT_UI.pendingEmail
+
+        );
+
+        if(!result.success){
+
+          console.warn(
+            "SENTIMENTOR · RESEND ERROR",
+            result.error
+          );
+
+          setAuthMessage("authSendError");
+
+          return;
+
+        }
+
+        $("auth-otp").value = "";
+
+        setAuthMessage("authCodeSent");
+
+        $("auth-otp").focus();
+
+      }finally{
+
+        setBusy(false);
+
+      }
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     GO TO MY ROOM
+  ------------------------------------------------- */
+
+  $("auth-my-room").addEventListener(
+
+    "click",
+
+    () => {
+
+      if(!isMember()) return;
+
+      closeAuthPanel();
+
+      go(5);
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     LOGOUT
+  ------------------------------------------------- */
+
+  $("auth-logout").addEventListener(
+
+    "click",
+
+    async () => {
+
+      if(ACCOUNT_UI.busy) return;
+
+      setBusy(true);
+
+      setAuthMessage("authLoggingOut");
+
+      try{
+
+        const result =
+          await logoutAuth();
+
+        if(!result.success){
+
+          setAuthMessage("authLogoutError");
+
+          return;
+
+        }
+
+        ACCOUNT_UI.pendingEmail = null;
+
+        ACCOUNT_UI.step = "email";
+
+        $("auth-email").value = "";
+
+        $("auth-otp").value = "";
+
+        renderAuthPanel();
+
+        renderMemberHeader();
+
+        go(1);
+
+        setAuthMessage("authSignedOut");
+
+      }finally{
+
+        setBusy(false);
+
+      }
+
+    }
+
+  );
+
+
+  /* -------------------------------------------------
+     REACT TO AUTHENTICATION CHANGES
+  ------------------------------------------------- */
+
+  window.addEventListener(
+
+    "sentimentor:authchange",
+
+    () => {
+
+      renderAuthPanel();
+
+    }
+
+  );
+
+
+  console.log(
+
+    "SENTIMENTOR · ACCOUNT PANEL BOUND"
+
+  );
+
+}
+
+/* =====================================================
    MY PORTFOLIO · CHART AND TARGET
 ===================================================== */
 function renderMPTarget(){
@@ -5820,6 +6290,7 @@ async function init(){
     /* INITIALIZE MY PORTFOLIO */
 
     await initMyPortfolio();
+bindAuthPanel();
 
 
     /* SHOW APPLICATION */
