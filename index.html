@@ -6876,6 +6876,33 @@ if(UI.open !== null){
 
 
 
+/* =====================================================
+   ST PORTFOLIO · PRODUCT IDENTITY
+===================================================== */
+
+function getSTModelName(modelNo){
+
+  const n = Number(modelNo);
+
+  if(!Number.isInteger(n)) return null;
+
+  if(n >= 0 && n <= 6){
+
+    return `Neptoon ST Aggressive ${n + 1}`;
+
+  }
+
+  if(n >= 7 && n <= 13){
+
+    return `Neptoon ST Defensive ${n - 6}`;
+
+  }
+
+  return null;
+
+}
+
+
 
 
 
@@ -7105,6 +7132,24 @@ function renderMPSearch(index){
   results();input.focus();
 }
 
+function getMPHoldingRows(){
+
+  const stocks = MP_STATE.holdings.filter(Boolean);
+  const n = stocks.length;
+
+  if(!n) return [];
+
+  return stocks.map(stock => ({
+
+    tickerExchange: stock.tickerExchange,
+
+    instrumentName: stock.instrumentName,
+
+    weight: 1 / n
+
+  }));
+
+}
 function renderMyPortfolio(){
   const rows=getMPHoldingRows();
   const n=rows.length;
@@ -8288,7 +8333,7 @@ window.addEventListener(
 
 init();
 
-init();
+
 
 </script>
 </body>
