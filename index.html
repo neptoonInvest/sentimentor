@@ -4594,48 +4594,54 @@ function targetHTML(id, h){
       </div>
 
 
-      <!-- PERSONAL REPORT -->
+       <!-- JOURNEY ACTIVATION -->
 
       <div class="section">
 
-        <h3>${tr('report')}</h3>
+        <h3>
+          ${LANG === "da"
+            ? "Start din rejse"
+            : "Start your journey"}
+        </h3>
 
-        <input
-          class="email"
-          type="email"
-          autocomplete="email"
-          disabled
-          data-lang-placeholder="email"
-          placeholder="${esc(t('email'))}"
-        />
+        <p class="muted">
 
-        <label class="row">
+          ${LANG === "da"
+            ? "Gem din portefølje og dit personlige kursmål i MitRum."
+            : "Save your portfolio and personal NAV target in My Room."}
 
-          <input type="checkbox" disabled/>
-
-          <small>${tr('notify')}</small>
-
-        </label>
+        </p>
 
         <label class="row">
 
-          <input type="checkbox" disabled/>
+          <input
+            type="checkbox"
+            id="target-wealth-${id}"
+          />
 
           <small>${tr('includeWealth')}</small>
 
         </label>
 
-        <button class="primary" disabled>
+        <button
+          type="button"
+          class="primary"
+          id="target-activate-${id}"
+          disabled
+        >
 
-          ${tr('send')}
+          ${LANG === "da"
+            ? "START MIN REJSE"
+            : "START MY JOURNEY"}
 
         </button>
 
-        <p class="notice">
-
-          ${tr('pending')} · ${tr('privacy')}
-
-        </p>
+        <p
+          class="notice"
+          id="target-status-${id}"
+          aria-live="polite"
+          hidden
+        ></p>
 
       </div>
 
@@ -4644,7 +4650,6 @@ function targetHTML(id, h){
   `;
 
 }
-
 
 /* =====================================================
    MY PORTFOLIO · EQUAL WEIGHT CONSTRUCTION
@@ -5500,13 +5505,61 @@ function getSTModelName(modelNo){
    NAV TARGET · BIND RELATIVE SLIDER
 ===================================================== */
 
-function bindTarget(id, h, b = []){
+function bindTarget(id, h, b = [], context = null){
 
-  const el = $('target-' + id);
+  const el = $("target-" + id);
 
   const n = h.at(-1)?.navEUR;
 
   if(!el || !Number.isFinite(n) || n <= 0) return;
+
+
+  const activateButton =
+    $("target-activate-" + id);
+
+  const wealthCheckbox =
+    $("target-wealth-" + id);
+
+  const status =
+    $("target-status-" + id);
+
+  let submitting = false;
+
+
+  /* ---------------------------------------------------
+     ACTIVATION BUTTON STATE
+  --------------------------------------------------- */
+
+  function updateActivationButton(){
+
+    if(!activateButton) return;
+
+    activateButton.disabled =
+
+      !context ||
+
+      submitting ||
+
+      JOURNEY_ACTIVATION.loading ||
+
+      Math.abs(Number(el.value)) < 0.000001;
+
+  }
+
+
+  /* ---------------------------------------------------
+     ACTIVATION STATUS
+  --------------------------------------------------- */
+
+  function showStatus(message){
+
+    if(!status) return;
+
+    status.textContent = message;
+
+    status.hidden = !message;
+
+  }
 
 
   /* ---------------------------------------------------
@@ -5522,21 +5575,20 @@ function bindTarget(id, h, b = []){
       n * (1 + relative);
 
 
-    /* STORE ABSOLUTE NAV */
-
     UI.targets[id] = v;
 
 
-    /* UPDATE READOUT */
-
-    $('target-value-' + id).textContent =
+    $("target-value-" + id).textContent =
       fmt(v);
 
-    $('target-pct-' + id).textContent =
+    $("target-pct-" + id).textContent =
       pct(relative);
 
 
-    /* UPDATE CHART */
+    showStatus("");
+
+    updateActivationButton();
+
 
     drawChart(
       id,
@@ -5549,20 +5601,217 @@ function bindTarget(id, h, b = []){
 
 
   /* ---------------------------------------------------
+     ACTIVATE JOURNEY
+  --------------------------------------------------- */
+
+  if(activateButton && context){
+
+    activateButton.onclick = async () => {
+
+      if(submitting || JOURNEY_ACTIVATION.loading) return;
+
+
+      if(!isMember()){
+
+        openAuthPanel();
+
+        return;
+
+      }
+
+
+      const targetNAV =
+        Number(UI.targets[id]);
+
+
+      if(
+
+        !Number.isFinite(targetNAV) ||
+
+        targetNAV <= 0 ||
+
+        Math.abs(targetNAV / n - 1) < 0.000001
+
+      ){
+
+        return;
+
+      }
+
+
+      const payload = {
+
+        portfolioName: context.portfolioName,
+
+        source: context.source,
+
+        modelNo: context.modelNo,
+
+        holdings: context.holdings,
+
+        startNAV: n,
+
+        targetNAV,
+
+        language: LANG,
+
+        includeWealthPlan:
+          Boolean(wealthCheckbox?.checked)
+
+      };
+
+
+      submitting = true;
+
+      el.disabled = true;
+
+      if(wealthCheckbox){
+        wealthCheckbox.disabled = true;
+      }
+
+      updateActivationButton();
+
+
+      showStatus(
+
+        LANG === "da"
+
+          ? "Opretter din rejse..."
+
+          : "Creating your journey..."
+
+      );
+
+
+      try{
+
+        const result =
+          await activateJourney(payload);
+
+
+        if(!result.success){
+
+          showStatus(
+
+            (LANG === "da"
+              ? "Rejsen kunne ikke oprettes: "
+              : "Journey could not be created: ")
+
+            + result.error
+
+          );
+
+          return;
+
+        }
+
+
+        console.log(
+
+          "SENTIMENTOR · ACTIVATION SUCCESS",
+
+          result.journey
+
+        );
+
+
+        go(5);
+
+
+      }finally{
+
+        submitting = false;
+
+        el.disabled = false;
+
+        if(wealthCheckbox){
+          wealthCheckbox.disabled = false;
+        }
+
+        updateActivationButton();
+
+      }
+
+    };
+
+  }
+
+
+  /* ---------------------------------------------------
      INITIAL CHART
   --------------------------------------------------- */
 
   drawChart(
+
     id,
+
     h,
+
     UI.targets[id],
+
     b
+
   );
+
+
+  updateActivationButton();
 
 }
 
 
-function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');if(UI.open!==null)bindTarget('m'+UI.open,history(UI.open));}
+
+function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');
+
+if(UI.open !== null){
+
+  const modelNo = UI.open;
+
+  const p = portfolio(modelNo);
+
+  if(p){
+
+    bindTarget(
+
+      "m" + modelNo,
+
+      history(modelNo),
+
+      [],
+
+      {
+
+        portfolioName: getSTModelName(modelNo),
+
+        source: "welcome",
+
+        modelNo,
+
+        holdings: p.arrayHoldings.map(h => ({
+
+          tickerExchange: h.tickerExchange,
+
+          weight: h.weight
+
+        }))
+
+      }
+
+    );
+
+  }
+
+}
+
+
+}
+
+
+
+
+
+
+
+
 function customHistory(holdings){
   const total = holdings.reduce((sum,h)=>sum+h.weight,0);
   if(!total) return [];
