@@ -254,3 +254,175 @@ window.addEventListener(
   }
 
 );
+
+
+/* =====================================================
+   06 · JOURNEY ACTIVATION STATE
+===================================================== */
+
+const JOURNEY_ACTIVATION = {
+
+  loading: false,
+
+  error: null
+
+};
+
+
+/* =====================================================
+   07 · ACTIVATE JOURNEY
+===================================================== */
+
+async function activateJourney(payload){
+
+  if(JOURNEY_ACTIVATION.loading){
+
+    return {
+      success: false,
+      error: "ACTIVATION_IN_PROGRESS"
+    };
+
+  }
+
+
+  if(!isMember() || !SM_SUPABASE){
+
+    return {
+      success: false,
+      error: "MEMBERSHIP_REQUIRED"
+    };
+
+  }
+
+
+  const userId = getMemberId();
+
+  JOURNEY_ACTIVATION.loading = true;
+
+  JOURNEY_ACTIVATION.error = null;
+
+
+  try{
+
+    const { data, error } =
+      await SM_SUPABASE.functions.invoke(
+
+        "activate-journey",
+
+        { body: payload }
+
+      );
+
+
+    if(error){
+
+      let message =
+        error.message || "ACTIVATION_FAILED";
+
+      if(error.context instanceof Response){
+
+        try{
+
+          const response =
+            await error.context.json();
+
+          message =
+            response.error || message;
+
+        }catch{}
+
+      }
+
+      throw new Error(message);
+
+    }
+
+
+    if(!data?.success || !data?.journey){
+
+      throw new Error(
+        data?.error || "ACTIVATION_FAILED"
+      );
+
+    }
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    const refreshed = await loadJourneys();
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    console.log(
+
+      "SENTIMENTOR · JOURNEY ACTIVATED",
+
+      data.journey.id
+
+    );
+
+
+    return {
+
+      success: true,
+
+      journey: data.journey,
+
+      refreshed
+
+    };
+
+
+  }catch(error){
+
+    JOURNEY_ACTIVATION.error =
+      error.message;
+
+
+    console.error(
+
+      "SENTIMENTOR · ACTIVATION ERROR",
+
+      error.message
+
+    );
+
+
+    return {
+
+      success: false,
+
+      error: error.message
+
+    };
+
+
+  }finally{
+
+    JOURNEY_ACTIVATION.loading = false;
+
+  }
+
+}
+
+
+/* =====================================================
+   END · JOURNEY ENGINE
+===================================================== */
