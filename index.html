@@ -2905,29 +2905,18 @@
         </div>
 
 
-        <!-- EMAIL AND PDF -->
+        <!-- JOURNEY ACTIVATION -->
 
         <div class="section">
 
           <h3 data-lang="mpReportTitle">
-            Your personal portfolio report
+            Start your journey
           </h3>
 
-          <p class="notice" data-lang="mpReportSub">
-            Receive your report and a notification
-            when your desired NAV is reached.
+          <p class="muted" data-lang="mpReportSub">
+            Save your portfolio and personal NAV
+            target in My Room.
           </p>
-
-          <input
-            id="mp-email"
-            class="email"
-            type="email"
-            autocomplete="email"
-            placeholder="Your email address"
-            data-lang-placeholder="mpEmail"
-            data-lang-aria-label="mpEmail"
-            aria-label="Your email address"
-          />
 
 
           <!-- OPTIONAL LONG-TERM WEALTH PLAN -->
@@ -2939,32 +2928,41 @@
               type="checkbox"
             />
 
-            <span
-              data-lang="mpIncludeWealth"
-              style="font-size:13px"
-            >
+            <small data-lang="mpIncludeWealth">
               Also include a long-term wealth plan
-            </span>
+            </small>
 
           </label>
 
 
-          <!-- DELIVERY NOT CONNECTED YET -->
+          <!-- ACTIVATE JOURNEY -->
 
           <button
+            type="button"
             id="mp-send"
             class="primary"
             data-lang="mpActivate"
             disabled
           >
-            Activate my NAV alert
+            START MY JOURNEY
           </button>
+
+
+          <!-- ACTIVATION STATUS -->
+
+          <p
+            class="notice"
+            id="mp-activation-status"
+            aria-live="polite"
+            hidden
+          ></p>
+
 
           <p
             class="notice center"
             data-lang="mpFree"
           >
-            Free. No account. No obligation.
+            Free. No investment obligation.
           </p>
 
         </div>
@@ -3747,6 +3745,13 @@ authMembership: "Membership",
 authActive: "Free · Active",
 
 authGoToRoom: "Go to My Room",
+mpReportTitle: "Start your journey",
+
+mpReportSub: "Save your portfolio and personal NAV target in My Room.",
+
+mpActivate: "START MY JOURNEY",
+
+mpFree: "Free. No investment obligation.",
 
 authLogout: "Sign out",
 
@@ -3845,6 +3850,13 @@ authJoinTitle: "Bliv medlem",
 authJoinSub: "Hold liv i dine markedsidéer. Følg dine porteføljer og få besked, når dine kursmål nås.",
 
 authEmailLabel: "E-mailadresse",
+mpReportTitle: "Start din rejse",
+
+mpReportSub: "Gem din portefølje og dit personlige kursmål i MitRum.",
+
+mpActivate: "START MIN REJSE",
+
+mpFree: "Gratis. Ingen investeringsforpligtelse.",
 
 authEmailPlaceholder: "Din e-mailadresse",
 
@@ -6661,21 +6673,280 @@ window.addEventListener(
    MY PORTFOLIO · CHART AND TARGET
 ===================================================== */
 function renderMPTarget(){
-  const h=MP_STATE.history;
-  const n=h.at(-1)?.navEUR;
-  const slider=$('mp-target-slider');
-  // Match the existing shared chart renderer's ID convention.
-  const canvas=$('mp-chart')||$('chart-mp');
-  const readout=$('mp-chart-readout')||$('read-mp');
-  canvas.id='chart-mp';readout.id='read-mp';
-  if(!Number.isFinite(n)||n<=0){slider.disabled=true;readout.textContent=t('noData');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);$('mp-target-value').textContent='—';$('mp-target-return').textContent='—';return;}
-  const min=n*.5,max=n*1.5;
-  slider.min=min;slider.max=max;slider.step='any';slider.disabled=false;
-  slider.value=Math.max(min,Math.min(max,MP_STATE.targetNAV??n));
-  $('mp-target-min').textContent=fmt(min,0);$('mp-target-max').textContent=fmt(max,0);
-  const update=()=>{const v=Number(slider.value);MP_STATE.targetNAV=v;$('mp-target-value').textContent=fmt(v);$('mp-target-return').textContent=pct(v/n-1);drawChart('mp',h,v);};
-  slider.oninput=update;update();
+
+  const h = MP_STATE.history;
+
+  const n = h.at(-1)?.navEUR;
+
+  const slider = $("mp-target-slider");
+
+  const activateButton = $("mp-send");
+
+  const wealthCheckbox = $("mp-include-wealth-plan");
+
+  const canvas = $("mp-chart") || $("chart-mp");
+
+  const readout = $("mp-chart-readout") || $("read-mp");
+
+  if(!slider || !canvas || !readout) return;
+
+  canvas.id = "chart-mp";
+
+  readout.id = "read-mp";
+
+
+  /* ---------------------------------------------------
+     VALIDATE HISTORY
+  --------------------------------------------------- */
+
+  if(!Number.isFinite(n) || n <= 0){
+
+    slider.disabled = true;
+
+    if(activateButton){
+      activateButton.disabled = true;
+    }
+
+    readout.textContent = t("noData");
+
+    canvas.getContext("2d").clearRect(
+      0,0,canvas.width,canvas.height
+    );
+
+    $("mp-target-value").textContent = "—";
+
+    $("mp-target-return").textContent = "—";
+
+    return;
+
+  }
+
+
+  /* ---------------------------------------------------
+     RELATIVE TARGET SCALE
+  --------------------------------------------------- */
+
+  const min = -50;
+
+  const max = 50;
+
+  const step = 0.05;
+
+  const storedNAV = MP_STATE.targetNAV ?? n;
+
+  const relative = Math.min(
+    max,
+    Math.max(
+      min,
+      (storedNAV / n - 1) * 100
+    )
+  );
+
+  slider.min = min;
+
+  slider.max = max;
+
+  slider.step = step;
+
+  slider.value =
+    Math.round(relative / step) * step;
+
+  slider.disabled = JOURNEY_ACTIVATION.loading;
+
+
+  $("mp-target-min").textContent = fmt(n * 0.5,0);
+
+  $("mp-target-max").textContent = fmt(n * 1.5,0);
+
+
+  /* ---------------------------------------------------
+     ACTIVATION BUTTON STATE
+  --------------------------------------------------- */
+
+  function updateActivationButton(){
+
+    if(!activateButton) return;
+
+    activateButton.disabled =
+
+      JOURNEY_ACTIVATION.loading ||
+
+      Math.abs(Number(slider.value)) < 0.000001 ||
+
+      !getMPHoldingRows().length;
+
+  }
+
+
+  /* ---------------------------------------------------
+     TARGET INTERACTION
+  --------------------------------------------------- */
+
+  function update(){
+
+    const relative = Number(slider.value) / 100;
+
+    const v = n * (1 + relative);
+
+    MP_STATE.targetNAV = v;
+
+    $("mp-target-value").textContent = fmt(v);
+
+    $("mp-target-return").textContent = pct(relative);
+
+    drawChart("mp",h,v);
+
+    updateActivationButton();
+
+  }
+
+  slider.oninput = update;
+
+
+  /* ---------------------------------------------------
+     ACTIVATE CUSTOM JOURNEY
+  --------------------------------------------------- */
+
+  if(activateButton){
+
+    activateButton.onclick = async event => {
+
+      event.preventDefault();
+
+      if(JOURNEY_ACTIVATION.loading) return;
+
+      if(!isMember()){
+
+        openAuthPanel();
+
+        return;
+
+      }
+
+      const rows = getMPHoldingRows();
+
+      const targetNAV = Number(MP_STATE.targetNAV);
+
+      if(
+
+        !rows.length ||
+
+        !Number.isFinite(targetNAV) ||
+
+        targetNAV <= 0 ||
+
+        Math.abs(targetNAV / n - 1) < 0.000001
+
+      ){
+
+        return;
+
+      }
+
+
+      const payload = {
+
+        portfolioName: LANG === "da"
+          ? "Min portefølje"
+          : "My Portfolio",
+
+        source: "custom",
+
+        modelNo: null,
+
+        holdings: rows.map(h => ({
+
+          tickerExchange: h.tickerExchange,
+
+          weight: h.weight
+
+        })),
+
+        startNAV: n,
+
+        targetNAV,
+
+        language: LANG,
+
+        includeWealthPlan:
+          Boolean(wealthCheckbox?.checked)
+
+      };
+
+
+      const originalLabel =
+        activateButton.textContent;
+
+      activateButton.disabled = true;
+
+      slider.disabled = true;
+
+      if(wealthCheckbox){
+        wealthCheckbox.disabled = true;
+      }
+
+      activateButton.textContent = LANG === "da"
+        ? "OPRETTER DIN REJSE..."
+        : "CREATING YOUR JOURNEY...";
+
+
+      try{
+
+        const result = await activateJourney(payload);
+
+        if(!result.success){
+
+          alert(
+
+            (LANG === "da"
+              ? "Rejsen kunne ikke oprettes: "
+              : "Journey could not be created: ")
+
+            + result.error
+
+          );
+
+          return;
+
+        }
+
+        console.log(
+
+          "SENTIMENTOR · CUSTOM JOURNEY ACTIVATED",
+
+          result.journey
+
+        );
+
+        go(5);
+
+      }finally{
+
+        slider.disabled = false;
+
+        if(wealthCheckbox){
+          wealthCheckbox.disabled = false;
+        }
+
+        activateButton.textContent = originalLabel;
+
+        updateActivationButton();
+
+      }
+
+    };
+
+  }
+
+
+  /* ---------------------------------------------------
+     INITIAL RENDER
+  --------------------------------------------------- */
+
+  update();
+
 }
+
 
 /* =====================================================
    MY PORTFOLIO · EVENT BINDINGS
