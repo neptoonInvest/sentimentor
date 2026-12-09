@@ -4658,110 +4658,18 @@ function initMyRoom(){
 
   if(MR_STATE.initialized) return;
 
-  MR_STATE.journeys = [
-
-    {
-      id:"001",
-
-      source:"model",
-      modelNo:2,
-
-      portfolioName:"Neptoon ST Aggressive 3",
-
-      initialNAV:484.29,
-      currentNAV:523.82,
-      targetNAV:550.00,
-
-      isTargetAbove:true,
-      isTargetReached:false,
-
-      reachedNAV:null,
-      reachedAt:null,
-
-      createdAt:"2026-11-25",
-
-      holdings:[]
-    },
-
-    {
-      id:"002",
-
-      source:"custom",
-      modelNo:null,
-
-      portfolioName:"My Technology Portfolio",
-
-      initialNAV:312.45,
-      currentNAV:341.72,
-      targetNAV:340.00,
-
-      isTargetAbove:true,
-      isTargetReached:true,
-
-      reachedNAV:341.72,
-      reachedAt:"2026-12-08",
-
-      createdAt:"2026-11-26",
-
-      holdings:[]
-    },
-
-    {
-      id:"003",
-
-      source:"model",
-      modelNo:8,
-
-      portfolioName:"Neptoon ST Defensive 2",
-
-      initialNAV:242.80,
-      currentNAV:231.65,
-      targetNAV:210.00,
-
-      isTargetAbove:false,
-      isTargetReached:false,
-
-      reachedNAV:null,
-      reachedAt:null,
-
-      createdAt:"2026-11-27",
-
-      holdings:[]
-    },
-
-    {
-      id:"004",
-
-      source:"inspiration",
-      modelNo:null,
-
-      portfolioName:"European Opportunities",
-
-      initialNAV:186.42,
-      currentNAV:181.32,
-      targetNAV:220.00,
-
-      isTargetAbove:true,
-      isTargetReached:false,
-
-      reachedNAV:null,
-      reachedAt:null,
-
-      createdAt:"2026-12-01",
-
-      holdings:[]
-    }
-
-  ];
+  MR_STATE.journeys = [];
 
   MR_STATE.initialized = true;
 
+  bindMyRoom();
+
   console.log(
-    "SENTIMENTOR · MY ROOM INITIALIZED",
-    MR_STATE.journeys
+    "SENTIMENTOR · MY ROOM INITIALIZED"
   );
 
 }
+
 
 /* =====================================================
    MY ROOM · JOURNEY CALCULATIONS
@@ -5728,6 +5636,7 @@ function render(){
   if(UI.page === 3) renderPulse();
 
   if(UI.page === 4) renderMyPortfolio();
+if(UI.page === 5) renderMyRoom();
 
 
   renderSTTicker();
@@ -5736,9 +5645,21 @@ function render(){
 
 }
 
+function go(page){
 
-function go(page){UI.page=page;render();window.scrollTo(0,0);}
+  UI.page = page;
 
+  render();
+
+  window.scrollTo(0,0);
+
+  if(page === 5){
+
+    refreshMyRoom();
+
+  }
+
+}
 
 function resetIdea(){UI.removed=[];UI.keep=false;delete UI.targets.custom;}
 
@@ -6243,6 +6164,46 @@ function bindAuthPanel(){
 
   );
 
+/* =====================================================
+   MY ROOM · AUTHENTICATION LIFECYCLE
+===================================================== */
+
+let MR_MEMBER_ID = null;
+
+window.addEventListener(
+  "sentimentor:authchange",
+  () => {
+
+    const memberId = getMemberId();
+
+    if(MR_MEMBER_ID === memberId) return;
+
+    MR_MEMBER_ID = memberId;
+
+    MR_STATE.journeys = [];
+
+    MR_STATE.openJourney = null;
+
+    MR_STATE.modifyJourney = null;
+
+    MR_STATE.filter = "all";
+
+    MR_STATE.loading = false;
+
+    if(UI.page === 5){
+
+      renderMyRoom();
+
+      if(memberId){
+
+        refreshMyRoom();
+
+      }
+
+    }
+
+  }
+);
 
   /* -------------------------------------------------
      RESEND VERIFICATION CODE
