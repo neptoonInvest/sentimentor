@@ -1928,7 +1928,35 @@
 
 }
 
+/* =====================================================
+   MY PORTFOLIO · PERSONAL NAME
+===================================================== */
 
+.mp-name-field{
+
+  margin-top:14px;
+  margin-bottom:14px;
+
+}
+
+.mp-name-field label{
+
+  display:block;
+
+  font-size:12px;
+  color:#7B8795;
+
+  margin-bottom:6px;
+
+}
+
+.mp-name-field input{
+
+  width:100%;
+  box-sizing:border-box;
+  border-radius:0;
+
+}
 
 </style>
 
@@ -3002,6 +3030,29 @@
             target in My Room.
           </p>
 
+<!-- PERSONAL PORTFOLIO NAME -->
+
+<div class="mp-name-field">
+
+  <label
+    for="mp-portfolio-name"
+    data-lang="mpPortfolioName"
+  >
+    Portfolio name
+  </label>
+
+  <input
+    id="mp-portfolio-name"
+    class="email"
+    type="text"
+    maxlength="40"
+    autocomplete="off"
+    data-lang-placeholder="mpPortfolioNamePlaceholder"
+    placeholder="Give your portfolio a name"
+  />
+
+</div>
+
 
           <!-- OPTIONAL LONG-TERM WEALTH PLAN -->
 
@@ -3570,6 +3621,10 @@ const TXT = {
     temperature: '01 · Market temperature',
     moodWinning: 'Which mood is winning?',
 
+mpPortfolioName: "Portfolio name",
+
+mpPortfolioNamePlaceholder: "Give your portfolio a name",
+
     today: 'Today',
     week: '1 week',
     month: '1 month',
@@ -3964,6 +4019,10 @@ authOTPLabel: "Bekræftelseskode",
 authVerify: "Bekræft og fortsæt",
 
 authChangeEmail: "Skift e-mailadresse",
+
+mpPortfolioName: "Porteføljens navn",
+
+mpPortfolioNamePlaceholder: "Giv din portefølje et navn",
 
 authResend: "Send ny kode",
 
@@ -5437,6 +5496,58 @@ ${
 /* =====================================================
    MY ROOM · MAIN RENDER
 ===================================================== */
+
+/* =====================================================
+   MY PORTFOLIO · DEFAULT NAME
+===================================================== */
+
+function getMPDefaultName(){
+
+  const prefix = LANG === "da"
+
+    ? "Min portefølje"
+
+    : "My Portfolio";
+
+
+  const existing = new Set(
+
+    getJourneys().map(j =>
+
+      String(j.portfolio_name || "")
+        .trim()
+        .toLowerCase()
+
+    )
+
+  );
+
+
+  let index = 1;
+
+  let candidate;
+
+
+  do{
+
+    candidate =
+
+      prefix + " " +
+
+      String(index).padStart(2,"0");
+
+    index++;
+
+  }while(
+
+    existing.has(candidate.toLowerCase())
+
+  );
+
+
+  return candidate;
+
+}
 
 function renderMyRoom(){
 
@@ -7069,6 +7180,14 @@ function renderMPTarget(){
 
   const wealthCheckbox = $("mp-include-wealth-plan");
 
+const nameInput = $("mp-portfolio-name");
+
+if(nameInput && !nameInput.value.trim()){
+
+  nameInput.placeholder = getMPDefaultName();
+
+}
+
   const canvas = $("mp-chart") || $("chart-mp");
 
   const readout = $("mp-chart-readout") || $("read-mp");
@@ -7228,13 +7347,42 @@ function renderMPTarget(){
 
       }
 
+if(
+
+  !JOURNEY_STATE.loaded ||
+
+  JOURNEY_STATE.userId !== getMemberId()
+
+){
+
+  if(!await loadJourneys()){
+
+    showJourneyActivationError(
+
+      $("mp-activation-status"),
+
+      "JOURNEY_LOAD_FAILED"
+
+    );
+
+    return;
+
+  }
+
+}
+
+const portfolioName =
+
+  nameInput?.value.trim() ||
+
+  getMPDefaultName();
+
+
+
 
       const payload = {
 
-        portfolioName: LANG === "da"
-          ? "Min portefølje"
-          : "My Portfolio",
-
+portfolioName: portfolioName,
         source: "custom",
 
         modelNo: null,
