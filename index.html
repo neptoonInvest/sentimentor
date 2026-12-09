@@ -3509,22 +3509,32 @@ const MR_STATE = {
   loading:false,
 
   journeys:[],
-closeJourneyId: null,
 
-closeLoading: false,
+  closeJourneyId:null,
 
-closeError: null,
+  closeLoading:false,
+
+  closeError:null,
 
   filter:"all",
 
   openJourney:null,
 
+  /* MODIFY TARGET */
+
   modifyJourney:null,
+
+  modifyTargetPercentage:null,
+
+  modifyExpectedRevision:null,
+
+  modifyLoading:false,
+
+  modifyError:null,
 
   minimumTargetDistance:0.02
 
 };
-
 
 const TXT = {
 
@@ -5362,16 +5372,18 @@ function mrJourneyDetailHTML(journey){
 
       <div class="mr-actions">
 
-        <button
-          type="button"
-          class="mr-modify"
-          data-mr-modify="${id}"
-          disabled
-        >
+<button
+  type="button"
+  class="mr-modify"
+  data-mr-modify="${id}"
+  ${MR_STATE.modifyLoading || MR_STATE.closeLoading
+    ? "disabled"
+    : ""}
+>
 
-          ${esc(t("mrModify"))}
+  ${esc(t("mrModify"))}
 
-        </button>
+</button>
 
 
 <button
@@ -5384,6 +5396,19 @@ function mrJourneyDetailHTML(journey){
 </button>
 
       </div>
+
+      <!-- MODIFY TARGET EDITOR -->
+
+      ${
+        MR_STATE.modifyJourney === id
+
+          ? mrModifyTargetHTML(journey)
+
+          : ""
+      }
+
+
+
 
 ${
 
@@ -5496,7 +5521,226 @@ ${
 /* =====================================================
    MY ROOM · MAIN RENDER
 ===================================================== */
+/* =====================================================
+   MY ROOM · MODIFY TARGET EDITOR
+===================================================== */
 
+function mrModifyTargetHTML(journey){
+
+  const id = journey.id;
+
+  const startNAV =
+    journey.initialNAV;
+
+  const percentage =
+    MR_STATE.modifyTargetPercentage ??
+    ((journey.targetNAV / startNAV - 1) * 100);
+
+  const targetNAV =
+    startNAV * (1 + percentage / 100);
+
+  const loading =
+    MR_STATE.modifyLoading;
+
+  const validTarget =
+
+    Number.isFinite(percentage) &&
+
+    percentage >= -50 &&
+
+    percentage <= 50 &&
+
+    Math.round(targetNAV * 100) !==
+      Math.round(startNAV * 100);
+
+
+  return `
+
+    <div class="mr-detail-section mr-modify-editor">
+
+      <div class="kicker">
+        ${esc(t("mrModify"))}
+      </div>
+
+
+      <!-- TARGET READOUT -->
+
+      <div class="row between">
+
+        <div
+          class="metric"
+          id="mr-modify-nav-${id}"
+        >
+          ${fmt(targetNAV)}
+        </div>
+
+        <div class="right">
+
+          <b id="mr-modify-pct-${id}">
+            ${pct(percentage / 100)}
+          </b>
+
+          <small class="sub">
+
+            ${LANG === "da"
+
+              ? "Fra oprindelig start-NAV"
+
+              : "From original start NAV"}
+
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- RELATIVE TARGET SLIDER -->
+
+      <div class="target-slider-wrap">
+
+        <div class="target-zero-divider"></div>
+
+        <input
+
+          type="range"
+
+          class="target target-relative"
+
+          id="mr-modify-slider-${id}"
+
+          data-mr-target-slider="${id}"
+
+          min="-50"
+
+          max="50"
+
+          step="0.05"
+
+          value="${percentage}"
+
+          aria-label="${esc(t("mrModify"))}"
+
+          ${loading ? "disabled" : ""}
+
+        />
+
+      </div>
+
+
+      <!-- PERCENTAGE SCALE -->
+
+      <div class="target-percent-scale">
+
+        <span>−50%</span>
+
+        <span>0%</span>
+
+        <span>+50%</span>
+
+      </div>
+
+
+      <!-- ABSOLUTE NAV SCALE -->
+
+      <div class="target-percent-scale">
+
+        <span>${fmt(startNAV * 0.5, 0)}</span>
+
+        <span>${fmt(startNAV, 0)}</span>
+
+        <span>${fmt(startNAV * 1.5, 0)}</span>
+
+      </div>
+
+
+      <!-- MODIFY ACTIONS -->
+
+      <div class="mr-actions">
+
+        <button
+
+          type="button"
+
+          class="mr-close"
+
+          data-mr-modify-cancel
+
+          ${loading ? "disabled" : ""}
+
+        >
+
+          ${LANG === "da"
+
+            ? "Annuller"
+
+            : "Cancel"}
+
+        </button>
+
+
+        <button
+
+          type="button"
+
+          class="primary"
+
+          id="mr-modify-save-${id}"
+
+          data-mr-modify-save="${id}"
+
+          ${loading || !validTarget ? "disabled" : ""}
+
+        >
+
+          ${loading
+
+            ? (LANG === "da"
+
+                ? "Gemmer..."
+
+                : "Saving...")
+
+            : (LANG === "da"
+
+                ? "Gem nyt mål"
+
+                : "Save new target")
+
+          }
+
+        </button>
+
+      </div>
+
+
+      <!-- ERROR MESSAGE -->
+
+      ${MR_STATE.modifyError
+
+        ? `
+
+          <p class="mr-close-error">
+
+            ${LANG === "da"
+
+              ? "Målet kunne ikke ændres. Prøv igen."
+
+              : "The target could not be modified. Please try again."}
+
+          </p>
+
+        `
+
+        : ""
+
+      }
+
+    </div>
+
+  `;
+
+}
 /* =====================================================
    MY PORTFOLIO · DEFAULT NAME
 ===================================================== */
@@ -5689,15 +5933,149 @@ function bindMyRoom(){
   page.dataset.mrBound = "true";
 
 
+  /* ===================================================
+     RESET MODIFY TARGET STATE
+  =================================================== */
+
+  function resetModify(){
+
+    MR_STATE.modifyJourney = null;
+
+    MR_STATE.modifyTargetPercentage = null;
+
+    MR_STATE.modifyExpectedRevision = null;
+
+    MR_STATE.modifyError = null;
+
+  }
+
+
+  /* ===================================================
+     MODIFY TARGET · SLIDER INPUT
+  =================================================== */
+
+  page.addEventListener("input", event => {
+
+    const slider =
+      event.target.closest("[data-mr-target-slider]");
+
+    if(!slider) return;
+
+    if(MR_STATE.modifyLoading) return;
+
+
+    const id =
+      slider.dataset.mrTargetSlider;
+
+    if(MR_STATE.modifyJourney !== id) return;
+
+
+    const journey =
+      MR_STATE.journeys.find(j => j.id === id);
+
+    if(!journey) return;
+
+
+    const percentage =
+      Number(slider.value);
+
+    const startNAV =
+      journey.initialNAV;
+
+    const targetNAV =
+      startNAV * (1 + percentage / 100);
+
+
+    MR_STATE.modifyTargetPercentage =
+      percentage;
+
+    MR_STATE.modifyError = null;
+
+
+    /* UPDATE READOUTS WITHOUT RE-RENDERING */
+
+    const navOutput =
+      document.getElementById(
+        "mr-modify-nav-" + id
+      );
+
+    const pctOutput =
+      document.getElementById(
+        "mr-modify-pct-" + id
+      );
+
+    const saveButton =
+      document.getElementById(
+        "mr-modify-save-" + id
+      );
+
+
+    if(navOutput){
+
+      navOutput.textContent =
+        fmt(targetNAV);
+
+    }
+
+
+    if(pctOutput){
+
+      pctOutput.textContent =
+        pct(percentage / 100);
+
+    }
+
+
+    if(saveButton){
+
+      saveButton.disabled =
+
+        !Number.isFinite(percentage) ||
+
+        percentage < -50 ||
+
+        percentage > 50 ||
+
+        Math.round(targetNAV * 100) ===
+          Math.round(startNAV * 100);
+
+    }
+
+
+    const errorOutput =
+      slider.closest(".mr-modify-editor")
+        ?.querySelector(".mr-close-error");
+
+    if(errorOutput){
+
+      errorOutput.remove();
+
+    }
+
+  });
+
+
+  /* ===================================================
+     MY ROOM · CLICK EVENTS
+  =================================================== */
+
   page.addEventListener("click", async event => {
 
 
-    /* PREVENT INTERACTION WHILE CLOSING */
+    /* PREVENT INTERACTION WHILE SAVING OR CLOSING */
 
-    if(MR_STATE.closeLoading) return;
+    if(
+
+      MR_STATE.closeLoading ||
+
+      MR_STATE.modifyLoading
+
+    ) return;
 
 
-    /* FILTER */
+    /* =================================================
+       FILTER
+    ================================================= */
 
     const filterButton =
       event.target.closest("[data-mr-filter]");
@@ -5713,6 +6091,8 @@ function bindMyRoom(){
 
       MR_STATE.closeError = null;
 
+      resetModify();
+
       renderMyRoom();
 
       return;
@@ -5720,7 +6100,9 @@ function bindMyRoom(){
     }
 
 
-    /* EXPAND / COLLAPSE */
+    /* =================================================
+       EXPAND / COLLAPSE
+    ================================================= */
 
     const openButton =
       event.target.closest("[data-mr-open]");
@@ -5742,6 +6124,8 @@ function bindMyRoom(){
 
       MR_STATE.closeError = null;
 
+      resetModify();
+
       renderMyRoom();
 
       return;
@@ -5749,12 +6133,305 @@ function bindMyRoom(){
     }
 
 
-    /* CLOSE JOURNEY · OPEN CONFIRMATION */
+    /* =================================================
+       MODIFY TARGET · OPEN EDITOR
+    ================================================= */
+
+    const modifyButton =
+      event.target.closest("[data-mr-modify]");
+
+    if(modifyButton){
+
+      const id =
+        modifyButton.dataset.mrModify;
+
+
+      /* TOGGLE EXISTING EDITOR */
+
+      if(MR_STATE.modifyJourney === id){
+
+        resetModify();
+
+        renderMyRoom();
+
+        return;
+
+      }
+
+
+      const journey =
+        MR_STATE.journeys.find(j => j.id === id);
+
+      if(!journey) return;
+
+
+      const startNAV =
+        journey.initialNAV;
+
+      if(!Number.isFinite(startNAV) || startNAV <= 0){
+
+        return;
+
+      }
+
+
+      const percentage =
+
+        (journey.targetNAV / startNAV - 1) * 100;
+
+
+      /* ALIGN WITH SLIDER STEP */
+
+      const sliderPercentage =
+
+        Math.max(
+
+          -50,
+
+          Math.min(
+
+            50,
+
+            Math.round(percentage / 0.05) * 0.05
+
+          )
+
+        );
+
+
+      MR_STATE.modifyJourney = id;
+
+      MR_STATE.modifyTargetPercentage =
+        Number(sliderPercentage.toFixed(2));
+
+      MR_STATE.modifyExpectedRevision =
+        journey.targetRevision;
+
+      MR_STATE.modifyError = null;
+
+
+      /* CLOSE ANY DELETE CONFIRMATION */
+
+      MR_STATE.closeJourneyId = null;
+
+      MR_STATE.closeError = null;
+
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* =================================================
+       MODIFY TARGET · CANCEL
+    ================================================= */
+
+    const modifyCancelButton =
+      event.target.closest("[data-mr-modify-cancel]");
+
+    if(modifyCancelButton){
+
+      resetModify();
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* =================================================
+       MODIFY TARGET · SAVE
+    ================================================= */
+
+    const modifySaveButton =
+      event.target.closest("[data-mr-modify-save]");
+
+    if(modifySaveButton){
+
+      const id =
+        modifySaveButton.dataset.mrModifySave;
+
+      if(MR_STATE.modifyJourney !== id) return;
+
+
+      const journey =
+        getJourney(id);
+
+      if(!journey) return;
+
+
+      const percentage =
+        MR_STATE.modifyTargetPercentage;
+
+      const startNAV =
+        Number(journey.start_nav);
+
+      const targetNAV =
+        startNAV * (1 + percentage / 100);
+
+
+      /* VALIDATE TARGET */
+
+      if(
+
+        !Number.isFinite(percentage) ||
+
+        percentage < -50 ||
+
+        percentage > 50 ||
+
+        !Number.isFinite(startNAV) ||
+
+        startNAV <= 0 ||
+
+        Math.round(targetNAV * 100) ===
+          Math.round(startNAV * 100)
+
+      ){
+
+        return;
+
+      }
+
+
+      /* PROTECT AGAINST STALE EDITOR */
+
+      if(
+
+        Number(journey.target_revision) !==
+
+        Number(MR_STATE.modifyExpectedRevision)
+
+      ){
+
+        MR_STATE.modifyError =
+          "TARGET_REVISION_CHANGED";
+
+        renderMyRoom();
+
+        return;
+
+      }
+
+
+      const userId =
+        getMemberId();
+
+      MR_STATE.modifyLoading = true;
+
+      MR_STATE.modifyError = null;
+
+      renderMyRoom();
+
+
+      try{
+
+        const result =
+
+          await modifyJourneyTarget(
+
+            id,
+
+            percentage
+
+          );
+
+
+        if(getMemberId() !== userId){
+
+          resetModify();
+
+          MR_STATE.openJourney = null;
+
+          MR_STATE.journeys = [];
+
+          return;
+
+        }
+
+
+        if(!result.success){
+
+          MR_STATE.modifyError =
+
+            result.error ||
+
+            "TARGET_MODIFICATION_FAILED";
+
+          return;
+
+        }
+
+
+        /* SYNCHRONIZE UPDATED JOURNEY */
+
+        syncMyRoomJourneys();
+
+
+        /* KEEP JOURNEY EXPANDED */
+
+        MR_STATE.openJourney = id;
+
+
+        /* RESET EDITOR */
+
+        resetModify();
+
+
+        console.log(
+
+          "MY ROOM · TARGET UPDATED",
+
+          {
+
+            journeyId:id,
+
+            changed:result.changed,
+
+            targetNAV:result.journey.target_nav,
+
+            revision:result.journey.target_revision
+
+          }
+
+        );
+
+
+      }catch(error){
+
+        MR_STATE.modifyError =
+
+          error.message ||
+
+          "TARGET_MODIFICATION_FAILED";
+
+
+      }finally{
+
+        MR_STATE.modifyLoading = false;
+
+        renderMyRoom();
+
+      }
+
+      return;
+
+    }
+
+
+    /* =================================================
+       CLOSE JOURNEY · OPEN CONFIRMATION
+    ================================================= */
 
     const closeButton =
       event.target.closest("[data-mr-close]");
 
     if(closeButton){
+
+      resetModify();
 
       MR_STATE.closeJourneyId =
         closeButton.dataset.mrClose;
@@ -5768,7 +6445,9 @@ function bindMyRoom(){
     }
 
 
-    /* CLOSE JOURNEY · CANCEL */
+    /* =================================================
+       CLOSE JOURNEY · CANCEL
+    ================================================= */
 
     const cancelButton =
       event.target.closest("[data-mr-close-cancel]");
@@ -5786,7 +6465,9 @@ function bindMyRoom(){
     }
 
 
-    /* CLOSE JOURNEY · CONFIRM */
+    /* =================================================
+       CLOSE JOURNEY · CONFIRM
+    ================================================= */
 
     const confirmButton =
       event.target.closest("[data-mr-close-confirm]");
@@ -5855,6 +6536,8 @@ function bindMyRoom(){
 
         MR_STATE.closeError = null;
 
+        resetModify();
+
 
         console.log(
 
@@ -5888,52 +6571,6 @@ function bindMyRoom(){
   });
 
 }
-function getMPHoldingRows(){
-
-  const stocks = MP_STATE.holdings.filter(Boolean);
-  const n = stocks.length;
-
-  if(!n) return [];
-
-  return stocks.map(stock => ({
-
-    tickerExchange: stock.tickerExchange,
-
-    instrumentName: stock.instrumentName,
-
-    weight: 1 / n
-
-  }));
-
-}
-
-
-/* =====================================================
-   ST PORTFOLIO · PRODUCT IDENTITY
-===================================================== */
-
-function getSTModelName(modelNo){
-
-  const n = Number(modelNo);
-
-  if(!Number.isInteger(n)) return null;
-
-  if(n >= 0 && n <= 6){
-
-    return `Neptoon ST Aggressive ${n + 1}`;
-
-  }
-
-  if(n >= 7 && n <= 13){
-
-    return `Neptoon ST Defensive ${n - 6}`;
-
-  }
-
-  return null;
-
-}
-
 /* =====================================================
    NAV TARGET · BIND RELATIVE SLIDER
 ===================================================== */
