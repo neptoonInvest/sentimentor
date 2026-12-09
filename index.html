@@ -1866,7 +1866,67 @@
 
 }
 
+/* =====================================================
+   MY ROOM · CLOSE CONFIRMATION
+===================================================== */
 
+.mr-close-confirm{
+
+  margin-top:12px;
+  margin-bottom:12px;
+
+  padding:12px;
+
+  background:#E5E9EE;
+
+}
+
+.mr-close-confirm h3{
+
+  font-size:14px;
+  font-weight:500;
+  margin:0 0 6px;
+
+}
+
+.mr-close-confirm p{
+
+  font-size:12px;
+  line-height:1.5;
+
+}
+
+.mr-close-buttons{
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+
+}
+
+.mr-close-buttons button{
+
+  padding:10px;
+  border:1px solid #CCD3DB;
+  border-radius:0;
+  font-size:12px;
+
+}
+
+.mr-close-confirm-button{
+
+  background:#A84B43 !important;
+  color:#fff !important;
+  border-color:#A84B43 !important;
+
+}
+
+.mr-close-error{
+
+  color:#A84B43;
+
+}
 
 
 
@@ -3398,6 +3458,11 @@ const MR_STATE = {
   loading:false,
 
   journeys:[],
+closeJourneyId: null,
+
+closeLoading: false,
+
+closeError: null,
 
   filter:"all",
 
@@ -5250,18 +5315,91 @@ function mrJourneyDetailHTML(journey){
         </button>
 
 
-        <button
-          type="button"
-          class="mr-close"
-          data-mr-close="${id}"
-          disabled
-        >
-
-          ${esc(t("mrClose"))}
-
-        </button>
+<button
+  type="button"
+  class="mr-close"
+  data-mr-close="${id}"
+  ${MR_STATE.closeLoading ? "disabled" : ""}
+>
+  ${esc(t("mrClose"))}
+</button>
 
       </div>
+
+${
+
+  MR_STATE.closeJourneyId === id
+
+    ? `
+
+      <div class="mr-close-confirm">
+
+        <h3>
+          ${LANG === "da"
+            ? "Vil du afslutte denne rejse?"
+            : "Close this journey?"}
+        </h3>
+
+        <p class="muted">
+          ${LANG === "da"
+            ? "Rejsen slettes permanent, og du får plads til en ny rejse."
+            : "The journey will be permanently deleted, freeing a slot for a new journey."}
+        </p>
+
+        <div class="mr-close-buttons">
+
+          <button
+            type="button"
+            data-mr-close-cancel
+            ${MR_STATE.closeLoading ? "disabled" : ""}
+          >
+            ${LANG === "da"
+              ? "Annuller"
+              : "Cancel"}
+          </button>
+
+          <button
+            type="button"
+            class="mr-close-confirm-button"
+            data-mr-close-confirm="${id}"
+            ${MR_STATE.closeLoading ? "disabled" : ""}
+          >
+            ${MR_STATE.closeLoading
+
+              ? (LANG === "da"
+                  ? "Afslutter..."
+                  : "Closing...")
+
+              : (LANG === "da"
+                  ? "Afslut rejse"
+                  : "Close journey")
+
+            }
+          </button>
+
+        </div>
+
+        ${MR_STATE.closeError
+
+          ? `<p class="mr-close-error">
+
+              ${LANG === "da"
+                ? "Rejsen kunne ikke afsluttes. Prøv igen."
+                : "The journey could not be closed. Please try again."}
+
+            </p>`
+
+          : ""
+
+        }
+
+      </div>
+
+    `
+
+    : ""
+
+}
 
 
       <!-- PORTFOLIO REPORT -->
@@ -5440,7 +5578,12 @@ function bindMyRoom(){
   page.dataset.mrBound = "true";
 
 
-  page.addEventListener("click",event => {
+  page.addEventListener("click", async event => {
+
+
+    /* PREVENT INTERACTION WHILE CLOSING */
+
+    if(MR_STATE.closeLoading) return;
 
 
     /* FILTER */
@@ -5454,6 +5597,10 @@ function bindMyRoom(){
         filterButton.dataset.mrFilter;
 
       MR_STATE.openJourney = null;
+
+      MR_STATE.closeJourneyId = null;
+
+      MR_STATE.closeError = null;
 
       renderMyRoom();
 
@@ -5480,7 +5627,148 @@ function bindMyRoom(){
 
           : id;
 
+      MR_STATE.closeJourneyId = null;
+
+      MR_STATE.closeError = null;
+
       renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* CLOSE JOURNEY · OPEN CONFIRMATION */
+
+    const closeButton =
+      event.target.closest("[data-mr-close]");
+
+    if(closeButton){
+
+      MR_STATE.closeJourneyId =
+        closeButton.dataset.mrClose;
+
+      MR_STATE.closeError = null;
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* CLOSE JOURNEY · CANCEL */
+
+    const cancelButton =
+      event.target.closest("[data-mr-close-cancel]");
+
+    if(cancelButton){
+
+      MR_STATE.closeJourneyId = null;
+
+      MR_STATE.closeError = null;
+
+      renderMyRoom();
+
+      return;
+
+    }
+
+
+    /* CLOSE JOURNEY · CONFIRM */
+
+    const confirmButton =
+      event.target.closest("[data-mr-close-confirm]");
+
+    if(confirmButton){
+
+      const id =
+        confirmButton.dataset.mrCloseConfirm;
+
+      if(MR_STATE.closeJourneyId !== id) return;
+
+      if(!getJourney(id)) return;
+
+
+      const userId = getMemberId();
+
+      MR_STATE.closeLoading = true;
+
+      MR_STATE.closeError = null;
+
+      renderMyRoom();
+
+
+      try{
+
+        const result =
+          await closeJourney(id);
+
+
+        if(getMemberId() !== userId){
+
+          MR_STATE.closeJourneyId = null;
+
+          MR_STATE.openJourney = null;
+
+          MR_STATE.journeys = [];
+
+          return;
+
+        }
+
+
+        if(!result.success){
+
+          MR_STATE.closeError =
+            result.error || "CLOSE_FAILED";
+
+          return;
+
+        }
+
+
+        /* REMOVE CLOSED JOURNEY FROM ROOM */
+
+        MR_STATE.journeys =
+          MR_STATE.journeys.filter(
+            journey => journey.id !== id
+          );
+
+
+        /* RESET UI STATE */
+
+        MR_STATE.closeJourneyId = null;
+
+        MR_STATE.openJourney = null;
+
+        MR_STATE.closeError = null;
+
+
+        console.log(
+
+          "MY ROOM · JOURNEY CLOSED",
+
+          id
+
+        );
+
+        console.table(getJourneyStats());
+
+
+      }catch(error){
+
+        MR_STATE.closeError =
+          error.message || "CLOSE_FAILED";
+
+
+      }finally{
+
+        MR_STATE.closeLoading = false;
+
+        renderMyRoom();
+
+      }
 
       return;
 
@@ -5489,7 +5777,6 @@ function bindMyRoom(){
   });
 
 }
-
 function getMPHoldingRows(){
 
   const stocks = MP_STATE.holdings.filter(Boolean);
