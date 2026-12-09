@@ -446,7 +446,197 @@ if(
   }
 
 }
+/* =====================================================
+   08 · JOURNEY CLOSE STATE
+===================================================== */
 
+const JOURNEY_CLOSE = {
+
+  loading: false,
+
+  error: null,
+
+  journeyId: null
+
+};
+
+
+/* =====================================================
+   09 · CLOSE JOURNEY
+===================================================== */
+
+async function closeJourney(journeyId){
+
+  if(JOURNEY_CLOSE.loading){
+
+    return {
+      success: false,
+      error: "CLOSE_IN_PROGRESS"
+    };
+
+  }
+
+
+  if(!isMember() || !SM_SUPABASE){
+
+    return {
+      success: false,
+      error: "MEMBERSHIP_REQUIRED"
+    };
+
+  }
+
+
+  const userId = getMemberId();
+
+  JOURNEY_CLOSE.loading = true;
+
+  JOURNEY_CLOSE.error = null;
+
+  JOURNEY_CLOSE.journeyId = journeyId;
+
+
+  try{
+
+    const { data, error } =
+
+      await SM_SUPABASE.functions.invoke(
+
+        "close-journey",
+
+        {
+
+          body: { journeyId }
+
+        }
+
+      );
+
+
+    if(error){
+
+      let message =
+        error.message || "CLOSE_JOURNEY_FAILED";
+
+      if(error.context instanceof Response){
+
+        try{
+
+          const response =
+            await error.context.json();
+
+          message =
+            response.error || message;
+
+        }catch{}
+
+      }
+
+      throw new Error(message);
+
+    }
+
+
+    if(!data?.success){
+
+      throw new Error(
+
+        data?.error || "CLOSE_JOURNEY_FAILED"
+
+      );
+
+    }
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    /* REMOVE FROM LOCAL STATE */
+
+    JOURNEY_STATE.journeys =
+
+      JOURNEY_STATE.journeys.filter(
+
+        j => j.id !== journeyId
+
+      );
+
+
+    /* REFRESH DATABASE STATE */
+
+    const refreshed = await loadJourneys();
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    console.log(
+
+      "SENTIMENTOR · JOURNEY CLOSED",
+
+      journeyId
+
+    );
+
+
+    return {
+
+      success: true,
+
+      journeyId,
+
+      refreshed
+
+    };
+
+
+  }catch(error){
+
+    JOURNEY_CLOSE.error =
+      error.message;
+
+
+    console.error(
+
+      "SENTIMENTOR · CLOSE ERROR",
+
+      error.message
+
+    );
+
+
+    return {
+
+      success: false,
+
+      error: error.message
+
+    };
+
+
+  }finally{
+
+    JOURNEY_CLOSE.loading = false;
+
+    JOURNEY_CLOSE.journeyId = null;
+
+  }
+
+}
 
 /* =====================================================
    END · JOURNEY ENGINE
