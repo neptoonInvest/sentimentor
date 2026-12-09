@@ -1840,7 +1840,31 @@
 
 }
 
+.journey-room-link{
 
+  display:block;
+
+  width:100%;
+
+  margin-top:10px;
+
+  padding:10px 12px;
+
+  border:1px solid #4E79BD;
+
+  background:transparent;
+
+  color:#4E79BD;
+
+  border-radius:0;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
 
 
 
@@ -2950,13 +2974,12 @@
 
           <!-- ACTIVATION STATUS -->
 
-          <p
-            class="notice"
-            id="mp-activation-status"
-            aria-live="polite"
-            hidden
-          ></p>
-
+<div
+  class="notice"
+  id="mp-activation-status"
+  aria-live="polite"
+  hidden
+></div>
 
           <p
             class="notice center"
@@ -4648,12 +4671,12 @@ function targetHTML(id, h){
 
         </button>
 
-        <p
-          class="notice"
-          id="target-status-${id}"
-          aria-live="polite"
-          hidden
-        ></p>
+<div
+  class="notice"
+  id="target-status-${id}"
+  aria-live="polite"
+  hidden
+></div>
 
       </div>
 
@@ -5701,21 +5724,19 @@ function bindTarget(id, h, b = [], context = null){
           await activateJourney(payload);
 
 
-        if(!result.success){
+if(!result.success){
 
-          showStatus(
+  showJourneyActivationError(
 
-            (LANG === "da"
-              ? "Rejsen kunne ikke oprettes: "
-              : "Journey could not be created: ")
+    status,
 
-            + result.error
+    result.error
 
-          );
+  );
 
-          return;
+  return;
 
-        }
+}
 
 
         console.log(
@@ -6669,6 +6690,83 @@ window.addEventListener(
 
 }
 
+
+/* =====================================================
+   JOURNEY ACTIVATION · INLINE STATUS
+===================================================== */
+
+function showJourneyActivationError(status, error){
+
+  if(!status) return;
+
+  const da = LANG === "da";
+
+  status.replaceChildren();
+
+  status.hidden = false;
+
+
+  /* MAXIMUM JOURNEYS REACHED */
+
+  if(error === "MAX_JOURNEYS_REACHED"){
+
+    const message = document.createElement("p");
+
+    message.textContent = da
+
+      ? "Du har allerede fem rejser. Afslut en eksisterende rejse i MitRum for at starte en ny."
+
+      : "You already have five journeys. Close an existing journey in My Room to start a new one.";
+
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "journey-room-link";
+
+    button.textContent = da
+
+      ? "GÅ TIL MITRUM"
+
+      : "GO TO MY ROOM";
+
+    button.onclick = () => go(5);
+
+
+    status.append(message, button);
+
+    return;
+
+  }
+
+
+  /* STALE MARKET DATA */
+
+  if(error === "MARKET_DATA_STALE"){
+
+    status.textContent = da
+
+      ? "Markedsdata er midlertidigt ikke opdateret. Prøv igen senere."
+
+      : "Market data is temporarily outdated. Please try again later.";
+
+    return;
+
+  }
+
+
+  /* GENERAL ERROR */
+
+  status.textContent = da
+
+    ? "Rejsen kunne ikke oprettes. Prøv igen senere."
+
+    : "Your journey could not be created. Please try again later.";
+
+}
+
+
 /* =====================================================
    MY PORTFOLIO · CHART AND TARGET
 ===================================================== */
@@ -6873,6 +6971,17 @@ function renderMPTarget(){
 
       };
 
+const status = $("mp-activation-status");
+
+if(status){
+
+  status.replaceChildren();
+
+  status.hidden = true;
+
+}
+
+
 
       const originalLabel =
         activateButton.textContent;
@@ -6894,21 +7003,19 @@ function renderMPTarget(){
 
         const result = await activateJourney(payload);
 
-        if(!result.success){
+if(!result.success){
 
-          alert(
+  showJourneyActivationError(
 
-            (LANG === "da"
-              ? "Rejsen kunne ikke oprettes: "
-              : "Journey could not be created: ")
+    $("mp-activation-status"),
 
-            + result.error
+    result.error
 
-          );
+  );
 
-          return;
+  return;
 
-        }
+}
 
         console.log(
 
