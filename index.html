@@ -5089,6 +5089,118 @@ ${esc(t("mrJourney"))} · ${displayNo}
 }
 
 /* =====================================================
+   MY ROOM · DATABASE ADAPTER
+===================================================== */
+
+function syncMyRoomJourneys(){
+
+  MR_STATE.journeys = getJourneys().map(j => ({
+
+    id: j.id,
+
+    portfolioName: j.portfolio_name,
+
+    source: j.source,
+
+    modelNo: j.model_no,
+
+    holdings: j.holdings,
+
+    initialNAV: Number(j.start_nav),
+
+    currentNAV: Number(j.current_nav),
+
+    targetNAV: Number(j.target_nav),
+
+    targetStartNAV: Number(j.target_start_nav),
+
+    isTargetAbove: j.is_target_above,
+
+    isTargetReached: j.is_target_hit,
+
+    isMonitoringActive: j.is_monitoring_active,
+
+    reachedNAV: j.hit_nav === null
+      ? null
+      : Number(j.hit_nav),
+
+    createdAt: j.created_at,
+
+    reachedAt: j.hit_at,
+
+    targetRevision: j.target_revision
+
+  }));
+
+  console.log(
+
+    "MY ROOM · JOURNEYS SYNCHRONIZED",
+
+    MR_STATE.journeys.length
+
+  );
+
+}
+
+/* =====================================================
+   MY ROOM · REFRESH FROM DATABASE
+===================================================== */
+
+async function refreshMyRoom(){
+
+  if(!isMember()){
+
+    MR_STATE.journeys = [];
+
+    MR_STATE.openJourney = null;
+
+    renderMyRoom();
+
+    return false;
+
+  }
+
+  const userId = getMemberId();
+
+  MR_STATE.loading = true;
+
+  try{
+
+    const loaded = await loadJourneys();
+
+    if(getMemberId() !== userId){
+
+      return false;
+
+    }
+
+    if(!loaded){
+
+      console.error("MY ROOM · LOAD FAILED");
+
+      return false;
+
+    }
+
+    syncMyRoomJourneys();
+
+    if(UI.page === 5){
+
+      renderMyRoom();
+
+    }
+
+    return true;
+
+  }finally{
+
+    MR_STATE.loading = false;
+
+  }
+
+}
+
+/* =====================================================
    MY ROOM · JOURNEY DETAILS
 ===================================================== */
 
@@ -5340,6 +5452,26 @@ function renderMyRoom(){
 
   document.getElementById("mr-empty").hidden =
     total > 0;
+
+
+  /* DRAW EXPANDED JOURNEY CHART */
+
+  const openJourney = filtered.find(
+
+    j => j.id === MR_STATE.openJourney
+
+  );
+
+  if(openJourney){
+
+    drawMRJourneyChart(openJourney);
+
+  }
+
+
+
+
+
 
 }
 
@@ -5867,6 +5999,37 @@ function toggleAuthPanel(){
     closeAuthPanel();
 
   }
+
+}
+
+function drawMRJourneyChart(journey){
+
+  if(!journey?.holdings?.length) return;
+
+  const id = "mr-" + journey.id;
+
+  const h = customHistory(
+    journey.holdings
+  );
+
+  const b = getNAVHistory(
+    "benchmark",
+    "EUNL.XETRA"
+  );
+
+  if(!h.length) return;
+
+  drawChart(
+
+    id,
+
+    h,
+
+    journey.targetNAV,
+
+    b
+
+  );
 
 }
 
