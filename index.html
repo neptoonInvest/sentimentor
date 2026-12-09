@@ -4880,6 +4880,12 @@ function mrJourneyHTML(journey){
 
   const id = journey.id;
 
+const displayNo = String(
+
+  MR_STATE.journeys.findIndex(j => j.id === id) + 1
+
+).padStart(2,"0");
+
   const reached =
     journey.isTargetReached;
 
@@ -4921,7 +4927,7 @@ function mrJourneyHTML(journey){
         <div class="grow">
 
           <div class="mr-journey-no">
-            ${esc(t("mrJourney"))} · ${id}
+${esc(t("mrJourney"))} · ${displayNo}
           </div>
 
           <h3 class="mr-journey-name">
