@@ -639,5 +639,30 @@ async function closeJourney(journeyId){
 }
 
 /* =====================================================
+   10 · JOURNEY MODIFICATION STATE
+===================================================== */
+
+const JOURNEY_MODIFY = {
+
+  loading: false,
+
+  error: null,
+
+  journeyId: null
+
+};
+
+
+/* =====================================================
+   11 · MODIFY JOURNEY TARGET
+===================================================== */
+
+async function modifyJourneyTarget(journeyId, targetNAV){
+
+  // Implementation
+
+}
+
+/* =====================================================
    END · JOURNEY ENGINE
 ===================================================== */
