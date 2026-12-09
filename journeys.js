@@ -642,6 +642,10 @@ async function closeJourney(journeyId){
    10 · JOURNEY MODIFICATION STATE
 ===================================================== */
 
+/* =====================================================
+   10 · JOURNEY MODIFICATION STATE
+===================================================== */
+
 const JOURNEY_MODIFY = {
 
   loading: false,
@@ -657,9 +661,243 @@ const JOURNEY_MODIFY = {
    11 · MODIFY JOURNEY TARGET
 ===================================================== */
 
-async function modifyJourneyTarget(journeyId, targetNAV){
+async function modifyJourneyTarget(
 
-  // Implementation
+  journeyId,
+
+  targetPercentage
+
+){
+
+  if(JOURNEY_MODIFY.loading){
+
+    return {
+      success: false,
+      error: "MODIFICATION_IN_PROGRESS"
+    };
+
+  }
+
+
+  if(!isMember() || !SM_SUPABASE){
+
+    return {
+      success: false,
+      error: "MEMBERSHIP_REQUIRED"
+    };
+
+  }
+
+
+  const journey = getJourney(journeyId);
+
+
+  if(!journey){
+
+    return {
+      success: false,
+      error: "JOURNEY_NOT_FOUND"
+    };
+
+  }
+
+
+  if(
+
+    typeof targetPercentage !== "number" ||
+
+    !Number.isFinite(targetPercentage) ||
+
+    targetPercentage < -50 ||
+
+    targetPercentage > 50 ||
+
+    targetPercentage === 0
+
+  ){
+
+    return {
+      success: false,
+      error: "INVALID_TARGET_PERCENTAGE"
+    };
+
+  }
+
+
+  const userId = getMemberId();
+
+  JOURNEY_MODIFY.loading = true;
+
+  JOURNEY_MODIFY.error = null;
+
+  JOURNEY_MODIFY.journeyId = journeyId;
+
+
+  try{
+
+    const { data, error } =
+
+      await SM_SUPABASE.functions.invoke(
+
+        "modify-journey-target",
+
+        {
+
+          body: {
+
+            journeyId,
+
+            targetPercentage,
+
+            expectedRevision:
+              journey.target_revision
+
+          }
+
+        }
+
+      );
+
+
+    if(error){
+
+      let message =
+        error.message || "TARGET_MODIFICATION_FAILED";
+
+
+      if(error.context instanceof Response){
+
+        try{
+
+          const response =
+            await error.context.json();
+
+          message =
+            response.error || message;
+
+        }catch{}
+
+      }
+
+      throw new Error(message);
+
+    }
+
+
+    if(!data?.success || !data?.journey){
+
+      throw new Error(
+
+        data?.error || "TARGET_MODIFICATION_FAILED"
+
+      );
+
+    }
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    /* UPDATE LOCAL JOURNEY STATE */
+
+    JOURNEY_STATE.journeys =
+
+      JOURNEY_STATE.journeys.map(j =>
+
+        j.id === journeyId
+
+          ? data.journey
+
+          : j
+
+      );
+
+
+    /* REFRESH DATABASE STATE */
+
+    const refreshed = await loadJourneys();
+
+
+    if(getMemberId() !== userId){
+
+      return {
+        success: false,
+        error: "MEMBER_CHANGED"
+      };
+
+    }
+
+
+    console.log(
+
+      "SENTIMENTOR · TARGET MODIFIED",
+
+      {
+
+        journeyId,
+
+        changed: data.changed,
+
+        targetNAV: data.journey.target_nav,
+
+        revision: data.journey.target_revision
+
+      }
+
+    );
+
+
+    return {
+
+      success: true,
+
+      changed: data.changed,
+
+      journey: data.journey,
+
+      refreshed
+
+    };
+
+
+  }catch(error){
+
+    JOURNEY_MODIFY.error =
+      error.message;
+
+
+    console.error(
+
+      "SENTIMENTOR · TARGET MODIFICATION ERROR",
+
+      error.message
+
+    );
+
+
+    return {
+
+      success: false,
+
+      error: error.message
+
+    };
+
+
+  }finally{
+
+    JOURNEY_MODIFY.loading = false;
+
+    JOURNEY_MODIFY.journeyId = null;
+
+  }
 
 }
 
