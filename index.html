@@ -5555,7 +5555,48 @@ function renderPulse(){const q=SM_STATE.marketPulse.quotes;$('pulse-date').textC
 function renderCompanies(){const map=new Map();SM_STATE.portfolios.forEach(p=>p.arrayHoldings.forEach(h=>map.set(h.tickerExchange,h)));const term=$('company-search').value.toLowerCase();const rows=[...map.values()].filter(h=>(h.instrumentName+' '+h.tickerExchange).toLowerCase().includes(term)).sort((a,b)=>Math.abs(SM_STATE.objTodayInstruments[b.tickerExchange]?.retDailyAdjClose_Local||0)-Math.abs(SM_STATE.objTodayInstruments[a.tickerExchange]?.retDailyAdjClose_Local||0));const list=UI.all||term?rows:rows.slice(0,5);$('companies').innerHTML=list.map((h,i)=>{const k=h.tickerExchange,r=SM_STATE.objTodayInstruments[k],open=UI.company===k,chartId='stock'+i;return `<div class="pulse-row"><button class="row between" style="width:100%;text-align:left" data-company="${esc(k)}" aria-expanded="${open}"><span class="grow">${esc(h.instrumentName)}<small class="sub">${esc(k)}</small></span><span class="right">${fmt(r?.priceLocal)}<small class="sub ${cls(r?.retDailyAdjClose_Local)}">${pct(r?.retDailyAdjClose_Local)}</small></span><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="section">${chartHTML(chartId)}<small>MSCI World ETF · EUNL</small><div class="section"><div class="kicker">${tr('related')}</div>${SM_STATE.portfolios.filter(p=>p.arrayHoldings.some(v=>v.tickerExchange===k)).map(p=>`<button class="row between holding" style="width:100%;text-align:left" data-jump="${p.modelNo}">${esc(name(p))}<span>›</span></button>`).join('')}</div></div>`:''}</div>`;}).join('');const i=list.findIndex(h=>h.tickerExchange===UI.company);if(i>=0)drawChart('stock'+i,getNAVHistory('instrument',UI.company),null,getNAVHistory('benchmark'));$('all-companies').textContent=t(UI.all?'showLess':'showAll');$('all-companies').dataset.lang=UI.all?'showLess':'showAll';}
 
 
-function render(){for(let i=1;i<=4;i++)$('page'+i).hidden=UI.page!==i;document.querySelectorAll('[data-page]').forEach(e=>{e.classList.toggle('active',Number(e.dataset.page)===UI.page);if(Number(e.dataset.page)===UI.page)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');});if(UI.page===1)renderWelcome();if(UI.page===2)renderInspiration();if(UI.page===3)renderPulse();if(UI.page===4)renderMyPortfolio();renderSTTicker();applyLang();}
+function render(){
+
+  for(let i = 1; i <= 5; i++){
+
+    $("page" + i).hidden = UI.page !== i;
+
+  }
+
+
+  document.querySelectorAll("[data-page]").forEach(e => {
+
+    const active = Number(e.dataset.page) === UI.page;
+
+    e.classList.toggle("active", active);
+
+    if(active){
+
+      e.setAttribute("aria-current", "page");
+
+    }else{
+
+      e.removeAttribute("aria-current");
+
+    }
+
+  });
+
+
+  if(UI.page === 1) renderWelcome();
+
+  if(UI.page === 2) renderInspiration();
+
+  if(UI.page === 3) renderPulse();
+
+  if(UI.page === 4) renderMyPortfolio();
+
+
+  renderSTTicker();
+
+  applyLang();
+
+}
 
 
 function go(page){UI.page=page;render();window.scrollTo(0,0);}
