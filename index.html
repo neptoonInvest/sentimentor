@@ -1958,6 +1958,20 @@
 
 }
 
+.mr-journey.in-the-money
+.mr-nav-cell.current .mr-nav-value{
+  color:#47855C;
+}
+
+.mr-journey.in-the-money .mr-progress-fill,
+.mr-journey.in-the-money .mr-progress-marker{
+  background:#47855C;
+}
+
+.mr-journey.in-the-money .mr-distance{
+  color:#47855C;
+}
+
 </style>
 
 
@@ -4851,14 +4865,14 @@ function initMyRoom(){
 
 function getMRProgress(journey){
 
-  if(journey.isTargetReached){
-    return 100;
-  }
-
   const distance =
     journey.targetNAV - journey.initialNAV;
 
-  if(!Number.isFinite(distance) || distance === 0){
+  if(
+    !Number.isFinite(distance) ||
+    distance === 0 ||
+    !Number.isFinite(journey.currentNAV)
+  ){
     return 0;
   }
 
@@ -4879,13 +4893,11 @@ function getMRProgress(journey){
 
 function getMRTargetDistance(journey){
 
-  if(journey.isTargetReached){
-    return 0;
-  }
-
   if(
     !Number.isFinite(journey.currentNAV) ||
-    journey.currentNAV <= 0
+    journey.currentNAV <= 0 ||
+    !Number.isFinite(journey.targetNAV) ||
+    journey.targetNAV <= 0
   ){
     return null;
   }
@@ -4972,6 +4984,13 @@ const displayNo = String(
   const reached =
     journey.isTargetReached;
 
+const inTheMoney =
+  journey.isTargetAbove
+
+    ? journey.currentNAV >= journey.targetNAV
+
+    : journey.currentNAV <= journey.targetNAV;
+
   const open =
     MR_STATE.openJourney === id;
 
@@ -4984,16 +5003,18 @@ const displayNo = String(
   const source =
     getMRSourceLabel(journey);
 
-  const displayNAV =
-    reached
-      ? journey.reachedNAV
-      : journey.currentNAV;
-
+const displayNAV =
+  journey.currentNAV;
 
   return `
 
     <article
-      class="mr-journey ${reached ? "reached" : ""}"
+
+class="mr-journey
+  ${reached ? "reached" : ""}
+  ${inTheMoney ? "in-the-money" : ""}
+"
+
       id="mr-journey-${id}"
     >
 
@@ -5077,9 +5098,7 @@ ${esc(t("mrJourney"))} · ${displayNo}
 
           <span class="mr-nav-label">
 
-            ${esc(
-              t(reached ? "mrHitNAV" : "mrCurrentNAV")
-            )}
+${esc(t("mrCurrentNAV"))}
 
           </span>
 
@@ -5139,18 +5158,26 @@ ${esc(t("mrJourney"))} · ${displayNo}
           </span>
 
 
-          <span class="mr-distance">
+<span class="mr-distance">
 
-            ${
-              reached
+  ${
+    inTheMoney
 
-                ? esc(t("mrDestinationReached"))
+      ? esc(
+          LANG === "da"
+            ? "Inden for målet"
+            : "Target satisfied"
+        )
 
-                : pct(distance) + " " +
-                  esc(t("mrToTarget"))
-            }
+      : distance === null
 
-          </span>
+        ? "—"
+
+        : pct(distance) + " " +
+          esc(t("mrToTarget"))
+  }
+
+</span>
 
         </div>
 
@@ -5318,19 +5345,67 @@ function mrJourneyDetailHTML(journey){
 
       <!-- TARGET REACHED INFORMATION -->
 
-      ${
-        journey.isTargetReached
+<!-- TARGET REACHED INFORMATION -->
 
-          ? `
+${
+  journey.isTargetReached
 
-            <p class="mr-hit-note">
-              ${esc(t("mrHitNote"))}
-            </p>
+    ? `
 
-          `
+      <div class="mr-hit-note">
 
-          : ""
-      }
+        <div>
+
+          ${LANG === "da"
+            ? "Dit mål blev nået den"
+            : "Your target was reached on"}
+
+          ${esc(
+            new Date(journey.reachedAt)
+              .toLocaleDateString(
+                LANG === "da" ? "da-DK" : "en-GB"
+              )
+          )}.
+
+        </div>
+
+        <div style="margin-top:6px;">
+
+          ${LANG === "da"
+            ? "NAV ved målopnåelse"
+            : "NAV at target achievement"}
+
+          · ${fmt(journey.reachedNAV)}
+
+        </div>
+
+        ${
+          journey.isMonitoringActive
+
+            ? `
+
+              <div style="
+                margin-top:10px;
+                color:#4E79BD;
+              ">
+
+                ${LANG === "da"
+                  ? "Overvågningen fortsætter."
+                  : "Monitoring continues."}
+
+              </div>
+
+            `
+
+            : ""
+        }
+
+      </div>
+
+    `
+
+    : ""
+}
 
 
       <!-- PORTFOLIO HOLDINGS -->
@@ -5814,8 +5889,10 @@ function renderMyRoom(){
       j => j.isTargetReached
     ).length;
 
-  const active =
-    total - reached;
+const active =
+  journeys.filter(
+    j => j.isMonitoringActive
+  ).length;
 
 
   /* SUMMARY COUNTERS */
@@ -5834,10 +5911,9 @@ function renderMyRoom(){
 
   const filtered = journeys.filter(journey => {
 
-    if(MR_STATE.filter === "active"){
-      return !journey.isTargetReached;
-    }
-
+if(MR_STATE.filter === "active"){
+  return journey.isMonitoringActive;
+}
     if(MR_STATE.filter === "reached"){
       return journey.isTargetReached;
     }
