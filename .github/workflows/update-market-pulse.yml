@@ -56,3 +56,111 @@ jobs:
             git commit -m "Update SentiMentor Market Pulse"
             git push origin main
           fi
+
+      # ============================================
+      # VERIFY PUBLIC MARKET DATA
+      # ============================================
+
+      - name: Verify Market Pulse Publication
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          import requests
+
+          URL = "https://sentimentor.neptoonwealth.com/market_pulse.json"
+
+          with open("market_pulse.json", encoding="utf-8") as f:
+              expected = json.load(f)
+
+          expected_timestamp = expected["updatedAt"]
+
+          print("Expected market timestamp:", expected_timestamp)
+
+          for attempt in range(1, 25):
+
+              try:
+                  response = requests.get(
+                      URL,
+                      params={"v": time.time_ns()},
+                      headers={"Cache-Control": "no-cache"},
+                      timeout=10
+                  )
+
+                  response.raise_for_status()
+
+                  published = response.json()
+
+                  actual_timestamp = published.get("updatedAt")
+
+                  print(
+                      f"Attempt {attempt}/24:",
+                      actual_timestamp
+                  )
+
+                  if published == expected:
+                      print("Market Pulse publication verified")
+                      break
+
+              except Exception as error:
+                  print("Publication check:", error)
+
+              if attempt < 24:
+                  time.sleep(10)
+
+          else:
+              raise SystemExit(
+                  "Market Pulse publication could not be verified"
+              )
+          PY
+
+      # ============================================
+      # SENTIMENTOR JOURNEY MONITOR
+      # ============================================
+
+      - name: Monitor SentiMentor Journeys
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          JOURNEY_MONITOR_SECRET: ${{ secrets.JOURNEY_MONITOR_SECRET }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import requests
+
+          url = (
+              os.environ["SUPABASE_URL"].rstrip("/")
+              + "/functions/v1/monitor-journeys-v2"
+          )
+
+          headers = {
+              "Authorization": "Bearer " + os.environ["SUPABASE_ANON_KEY"],
+              "apikey": os.environ["SUPABASE_ANON_KEY"],
+              "x-monitor-secret": os.environ["JOURNEY_MONITOR_SECRET"],
+              "Content-Type": "application/json"
+          }
+
+          response = requests.post(
+              url,
+              headers=headers,
+              json={"dryRun": True},
+              timeout=90
+          )
+
+          response.raise_for_status()
+
+          result = response.json()
+
+          summary = {
+              k: v for k, v in result.items()
+              if k != "results"
+          }
+
+          print(json.dumps(summary, indent=2))
+
+          if result.get("success") is not True:
+              raise SystemExit("Journey monitoring failed")
+
+          print("SentiMentor journey monitoring completed")
+          PY
