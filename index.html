@@ -5735,7 +5735,25 @@ function targetHTML(id, h){
 /* =====================================================
    MY PORTFOLIO · EQUAL WEIGHT CONSTRUCTION
 ===================================================== */
+/* =====================================================
+   LONG TERM · CURATED MODEL SELECTION
+===================================================== */
 
+const LT_MODELS = {
+
+  up: [8,11,14,6,7
+
+    // Selected aggressive LT modelNo
+
+  ],
+
+  down: [16,19,22,0,1
+
+    // Selected defensive LT modelNo
+
+  ]
+
+};
 /* =====================================================
    MY ROOM · DUMMY DATA
 ===================================================== */
@@ -7973,7 +7991,13 @@ function renderLTPortfolios(){
      TEMPORARY MODEL SELECTION
   --------------------------------------------------- */
 
-  const portfolios = LT_STATE.portfolios.slice(0,5);
+ const modelNos = LT_MODELS[UI.side] || [];
+
+const portfolios = modelNos
+
+  .map(modelNo => LT_STATE.byModelNo.get(modelNo))
+
+  .filter(Boolean);
 
 
   /* ---------------------------------------------------
