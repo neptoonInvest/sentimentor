@@ -144,7 +144,7 @@ jobs:
           response = requests.post(
               url,
               headers=headers,
-              json={"dryRun": True},
+              json={"dryRun": False},
               timeout=90
           )
 
