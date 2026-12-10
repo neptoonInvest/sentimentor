@@ -1972,6 +1972,457 @@
   color:#47855C;
 }
 
+/* =====================================================
+   MY ROOM · COMPACT DASHBOARD
+===================================================== */
+
+#page5 .mr-compact-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0;
+  margin:0 0 12px;
+}
+
+#page5 .mr-compact-header h1{
+  font-size:26px;
+  font-weight:400;
+  line-height:1.15;
+
+  padding:0;
+  margin:0;
+}
+
+
+/* =====================================================
+   MY ROOM · FILTERS WITH INTEGRATED COUNTERS
+===================================================== */
+
+#page5 .mr-filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:0;
+  padding:0;
+  margin:0 0 10px;
+}
+
+#page5 .mr-filters button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:5px;
+
+  min-width:0;
+  min-height:36px;
+
+  padding:6px 4px;
+  margin:0;
+
+  font-size:11px;
+  font-weight:400;
+  line-height:1.2;
+
+  white-space:nowrap;
+
+  border:0;
+  border-radius:0;
+
+  background:transparent;
+  color:#4E79BD;
+}
+
+#page5 .mr-filters button.active{
+  background:#4E79BD;
+  color:#FFFFFF;
+}
+
+#page5 .mr-filter-count{
+  font-size:12px;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+
+#page5 .mr-filter-separator{
+  opacity:0.65;
+}
+
+#page5 .mr-filters
+button[data-mr-filter="reached"]:not(.active){
+  color:#47855C;
+}
+
+
+/* INTERNAL COUNTER */
+
+#page5 #mr-count{
+  display:none;
+}
+
+
+/* =====================================================
+   MY ROOM · JOURNEY LIST SPACING
+===================================================== */
+
+#page5 .mr-journeys{
+  margin-top:0;
+}
+
+/* =====================================================
+   MY PORTFOLIO · COMPACT DASHBOARD
+===================================================== */
+
+#page4 .mp-toolbar{
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:0;
+  margin:0 0 12px;
+}
+
+#page4 .mp-toolbar h1{
+  font-size:26px;
+  font-weight:400;
+  line-height:1.15;
+
+  padding:0;
+  margin:0;
+}
+
+#page4 .mp-count{
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+#page4 #mp-slots{
+  margin-top:0;
+}
+
+/* =====================================================
+   MARKET PULSE · COMPACT DASHBOARD
+===================================================== */
+
+#page3 .pulse-compact-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:8px;
+  margin:0 0 12px;
+}
+
+#page3 .pulse-compact-header h1{
+  font-size:26px;
+  font-weight:400;
+  line-height:1.15;
+  margin:0;
+}
+
+#page3 #pulse-date{
+  font-size:10px;
+  color:#7B8795;
+  white-space:nowrap;
+}
+
+
+/* TOP / BOTTOM TOGGLE */
+
+#page3 .pulse-filters{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-bottom:10px;
+}
+
+#page3 .pulse-filters button{
+  min-height:36px;
+  padding:6px;
+
+  font-size:12px;
+  font-weight:400;
+
+  border:0;
+  border-radius:0;
+
+  background:transparent;
+  color:#4E79BD;
+}
+
+#page3 .pulse-filters button.active{
+  background:#4E79BD;
+  color:#FFFFFF;
+}
+
+
+/* INSTRUMENT LIST */
+
+#page3 .pulse-companies{
+  background:#F7F9FB;
+}
+
+#page3 .pulse-company{
+  border-bottom:1px solid #DCE2E9;
+}
+
+#page3 .pulse-company:last-child{
+  border-bottom:0;
+}
+
+#page3 .pulse-company-head{
+  display:flex;
+  align-items:center;
+
+  width:100%;
+  gap:10px;
+  padding:12px 10px;
+
+  text-align:left;
+  background:transparent;
+  border:0;
+}
+
+#page3 .pulse-rank{
+  width:22px;
+  flex-shrink:0;
+
+  font-size:11px;
+  color:#7B8795;
+}
+
+#page3 .pulse-company-name{
+  font-size:13px;
+  font-weight:400;
+}
+
+#page3 .pulse-company-ticker{
+  display:block;
+  margin-top:3px;
+
+  font-size:10px;
+  color:#7B8795;
+}
+
+#page3 .pulse-company-return{
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+
+/* RELATED MODELS */
+
+#page3 .pulse-related{
+  padding:10px 12px 12px;
+  background:#EDF1F5;
+}
+
+#page3 .pulse-related .kicker{
+  margin-bottom:8px;
+}
+
+#page3 .pulse-model-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  width:100%;
+  padding:9px 0;
+
+  text-align:left;
+  font-size:12px;
+  font-weight:400;
+
+  color:#4E79BD;
+  background:transparent;
+  border:0;
+}
+
+/* =====================================================
+   INSPIRATION · COMPACT DASHBOARD
+===================================================== */
+
+#page2 .inspiration-compact-header{
+  padding:0;
+  margin:0 0 12px;
+}
+
+#page2 .inspiration-compact-header h1{
+  font-size:26px;
+  font-weight:400;
+  line-height:1.15;
+
+  padding:0;
+  margin:0;
+}
+
+
+/* MOOD SELECTORS */
+
+#page2 .moods{
+  margin:0 0 12px;
+  padding:0;
+  gap:6px;
+}
+
+#page2 .moods button{
+  min-height:0;
+  padding:10px 4px 8px;
+}
+
+#page2 .moods button svg{
+  width:24px;
+  height:24px;
+}
+
+
+/* HIDE EMOTIONAL QUOTE */
+
+#page2 #mood-quote{
+  display:none !important;
+}
+
+
+/* INSPIRATION MODEL */
+
+#page2 #inspiration{
+  margin-top:0;
+}
+
+
+/* =====================================================
+   WELCOME · COMPACT PORTFOLIO PRESENTATION
+===================================================== */
+
+
+/* PORTFOLIO TITLE */
+
+#page1 h2{
+  font-size:18px !important;
+  font-weight:400 !important;
+
+  color:#4E79BD !important;
+
+  margin-top:12px !important;
+  margin-bottom:3px !important;
+}
+
+
+/* VIEW SELECTOR · BUTTON SIZE AND POSITION */
+
+#page1 button:has(> svg):not([data-side]):not([data-story]){
+  width:24px !important;
+  height:24px !important;
+  min-height:24px !important;
+
+  padding:3px !important;
+
+  transform:translateY(15px) !important;
+}
+
+
+/* VIEW SELECTOR · SVG SIZE */
+
+#page1 button:has(> svg):not([data-side]):not([data-story]) > svg{
+  width:12px !important;
+  height:12px !important;
+}
+
+
+/* PORTFOLIO TABLE · COMPACT ROWS */
+
+#page1 button[data-story]{
+  padding-top:4px !important;
+  padding-bottom:4px !important;
+
+  min-height:0 !important;
+}
+
+/* =====================================================
+   WELCOME · INLINE MARKET ILLUSTRATIONS
+===================================================== */
+
+#page1 .welcome-hero{
+  padding:0;
+  margin:0 0 18px;
+}
+
+#page1 .welcome-hero h1{
+  font-size:26px;
+  font-weight:400;
+  line-height:1.2;
+  margin:0 0 10px;
+}
+
+#page1 .welcome-hero p{
+  margin:0;
+  line-height:1.6;
+}
+
+
+/* MARKET STATE CARDS */
+
+#page1 #covers{
+  gap:8px;
+}
+
+#page1 #covers .cover{
+  padding:0;
+  border-radius:0;
+  overflow:hidden;
+  background:#F7F9FB;
+}
+
+
+/* INLINE SVG */
+
+#page1 #covers svg.cover-art{
+  display:block;
+
+  width:100%;
+  height:auto;
+
+  aspect-ratio:160 / 140;
+
+  max-width:none;
+  max-height:none;
+
+  padding:0;
+  margin:0;
+
+  border:0;
+  border-radius:0;
+
+  background:transparent;
+  box-shadow:none;
+}
+
+
+/* CARD TEXT */
+
+#page1 .cover-copy{
+  padding:8px 10px 10px;
+}
+
+#page1 .cover-copy b{
+  font-size:19px;
+  font-weight:400;
+  line-height:1.2;
+}
+
+#page1 .cover-copy span{
+  font-size:11px;
+  line-height:1.4;
+}
+
+
+
+
+
 </style>
 
 
@@ -2461,94 +2912,214 @@
   <main>
 
 
-    <!-- ===============================================
-         PAGE 1 · WELCOME
-    ================================================ -->
+   <!-- ===============================================
+     PAGE 1 · WELCOME
+================================================ -->
 
-    <section id="page1">
+<section id="page1">
 
-      <div class="welcome-hero center">
+  <div class="welcome-hero center">
 
-        <h1 data-lang="welcomeTitle">
-          How do you see tomorrow?
-        </h1>
+    <h1 data-lang="welcomeTitle">
+      How do you see tomorrow?
+    </h1>
 
-        <p class="muted">
+    <p class="muted">
 
-          <span data-lang="welcomeAction">
-            Find your story. Set your target.
-          </span>
+      <span data-lang="welcomeAction">
+        Find your story. Set your target.
+      </span>
 
-          <br/>
+      <br/>
 
-          <span data-lang="welcomePromise">
-            We'll let you know.
-          </span>
+      <span data-lang="welcomePromise">
+        We'll let you know.
+      </span>
 
-        </p>
+    </p>
+
+  </div>
+
+
+  <!-- TWO MARKET STATES -->
+
+  <div class="grid2" id="covers">
+
+
+    <!-- OPTIMISM -->
+
+    <button
+      type="button"
+      class="cover active"
+      data-side="up"
+      aria-pressed="true"
+    >
+
+      <svg
+        class="cover-art"
+        viewBox="0 0 160 140"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+
+        <defs>
+
+          <pattern
+            id="optimism-grid"
+            x="10"
+            y="10"
+            width="20"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle
+              cx="10"
+              cy="10"
+              r="1.5"
+              fill="#C5CFDA"
+            />
+          </pattern>
+
+        </defs>
+
+        <!-- GRID -->
+
+        <rect
+          x="10"
+          y="10"
+          width="140"
+          height="120"
+          fill="url(#optimism-grid)"
+        />
+
+<!-- GRAPH -->
+
+<polyline
+  points="20,116 40,92 60,68 80,80 100,44 140,20"
+  fill="none"
+  stroke="#4E79BD"
+  stroke-width="1.3"
+  stroke-opacity="0.65"
+/>
+
+<!-- DATA POINTS -->
+
+<g fill="#4E79BD">
+
+  <circle cx="20" cy="116" r="5"/>
+  <circle cx="40" cy="92" r="5"/>
+  <circle cx="60" cy="68" r="5"/>
+  <circle cx="80" cy="80" r="5"/>
+  <circle cx="100" cy="44" r="5"/>
+  <circle cx="140" cy="20" r="5"/>
+
+</g>
+      </svg>
+
+
+      <div class="cover-copy">
+
+        <b data-lang="upTitle">
+          Optimism
+        </b>
+
+        <span data-lang="upSub">
+          A world of possibilities.
+        </span>
 
       </div>
 
-
-      <!-- TWO MARKET STATES -->
-
-      <div class="grid2" id="covers">
-
-        <button
-          class="cover active"
-          data-side="up"
-          aria-pressed="true"
-        >
-
-          <img
-            class="cover-art"
-            src="https://static.wixstatic.com/shapes/ebacf4_115e9657e74f43c49443d5bd9a7a369d.svg"
-            alt=""
-          />
-
-          <div class="cover-copy">
-
-            <b data-lang="upTitle">
-              Optimism
-            </b>
-
-            <span data-lang="upSub">
-              A world of possibilities.
-            </span>
-
-          </div>
-
-        </button>
+    </button>
 
 
-        <button
-          class="cover"
-          data-side="down"
-          aria-pressed="false"
-        >
 
-          <img
-            class="cover-art"
-            src="https://static.wixstatic.com/shapes/ebacf4_fd20843bf9234f89ac1d20e146e4d9e1.svg"
-            alt=""
-          />
+    <!-- UNCERTAINTY -->
 
-          <div class="cover-copy">
+    <button
+      type="button"
+      class="cover"
+      data-side="down"
+      aria-pressed="false"
+    >
 
-            <b data-lang="downTitle">
-              Uncertainty
-            </b>
+      <svg
+        class="cover-art"
+        viewBox="0 0 160 140"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
 
-            <span data-lang="downSub">
-              A world facing headwinds.
-            </span>
+        <defs>
 
-          </div>
+          <pattern
+            id="uncertainty-grid"
+            x="10"
+            y="10"
+            width="20"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle
+              cx="10"
+              cy="10"
+              r="1.5"
+              fill="#C5CFDA"
+            />
+          </pattern>
 
-        </button>
+        </defs>
+
+        <!-- GRID -->
+
+        <rect
+          x="10"
+          y="10"
+          width="140"
+          height="120"
+          fill="url(#uncertainty-grid)"
+        />
+
+        <!-- GRAPH -->
+
+        <polyline
+          points="20,68 40,92 60,68 80,92 120,68 140,44"
+          fill="none"
+          stroke="#D47E7E"
+          stroke-width="1.3"
+          stroke-opacity="0.65"
+        />
+
+        <!-- DATA POINTS -->
+
+        <g fill="#D47E7E">
+
+          <circle cx="20" cy="68" r="5"/>
+          <circle cx="40" cy="92" r="5"/>
+          <circle cx="60" cy="68" r="5"/>
+          <circle cx="80" cy="92" r="5"/>
+          <circle cx="120" cy="68" r="5"/>
+          <circle cx="140" cy="44" r="5"/>
+
+        </g>
+
+      </svg>
+
+
+      <div class="cover-copy">
+
+        <b data-lang="downTitle">
+          Uncertainty
+        </b>
+
+        <span data-lang="downSub">
+          A world facing headwinds.
+        </span>
 
       </div>
 
+    </button>
+
+  </div>
 
       <!-- PORTFOLIO FAMILY HEADER -->
 
@@ -2635,243 +3206,179 @@
          PAGE 2 · INSPIRATION
     ================================================ -->
 
-    <section id="page2" hidden>
+<!-- ===============================================
+     PAGE 2 · INSPIRATION
+================================================ -->
 
-      <div class="hero center">
+<section id="page2" hidden>
 
-        <h1 data-lang="tagline">
-          One market. Four moods.
-        </h1>
 
-        <p class="muted" data-lang="moodQuestion">
-          How do you feel about the market today?
-        </p>
+  <!-- COMPACT HEADER -->
 
-      </div>
+  <div class="inspiration-compact-header">
 
-      <div
-        id="mood-selectors"
-        class="moods"
-      ></div>
+    <h1>Inspiration</h1>
 
-      <div
-        class="mood-quote center"
-        id="mood-quote"
-      ></div>
+  </div>
 
-      <div id="inspiration"></div>
 
-    </section>
+  <!-- MOOD SELECTORS -->
 
+  <div
+    id="mood-selectors"
+    class="moods"
+  ></div>
 
 
-    <!-- ===============================================
-         PAGE 3 · MARKET PULSE
-    ================================================ -->
+  <!-- INTERNAL MOOD QUOTE -->
 
-    <section id="page3" hidden>
+  <div
+    id="mood-quote"
+    hidden
+  ></div>
 
-      <div class="hero">
 
-        <div id="pulse-date" class="kicker"></div>
+  <!-- INSPIRATION MODEL -->
 
-        <h1 data-lang="pulseTitle">
-          The market today.
-        </h1>
+  <div id="inspiration"></div>
 
-      </div>
 
+</section>
 
-      <div id="pulse-metrics" class="grid2"></div>
 
+<!-- ===============================================
+     PAGE 3 · MARKET PULSE
+================================================ -->  
 
-      <!-- MARKET TEMPERATURE -->
+<!-- ===============================================
+     PAGE 3 · MARKET PULSE
+================================================ -->
 
-      <div class="panel">
+<section id="page3" hidden>
 
-        <div
-          class="kicker"
-          data-lang="temperature"
-        >
-          01 · Market temperature
-        </div>
 
-        <h2 data-lang="moodWinning">
-          Which mood is winning?
-        </h2>
+  <!-- COMPACT HEADER -->
 
-        <div class="row" id="periods">
+  <div class="pulse-compact-header">
 
-          <button
-            data-period="today"
-            data-lang="today"
-          >
-            Today
-          </button>
+    <h1 data-lang="pulseTitle">
+      Market Pulse
+    </h1>
 
-          <button
-            data-period="week"
-            data-lang="week"
-          >
-            1 week
-          </button>
+    <span id="pulse-date"></span>
 
-          <button
-            data-period="month"
-            data-lang="month"
-          >
-            1 month
-          </button>
+  </div>
 
-        </div>
 
-        <div id="temperature"></div>
+  <!-- MARKET MOVERS TOGGLE -->
 
-        <p class="notice" data-lang="moodNote">
-          Performance of representative portfolios,
-          not a sentiment survey.
-        </p>
+  <div class="pulse-filters">
 
-      </div>
+    <button
+      type="button"
+      class="active"
+      data-pulse-side="up"
+      aria-pressed="true"
+    >
 
+      ↑ Top 10
 
-      <!-- PORTFOLIO MOVERS -->
+    </button>
 
-      <div class="panel">
 
-        <div class="kicker" data-lang="moving">
-          02 · Stories in motion
-        </div>
+    <button
+      type="button"
+      data-pulse-side="down"
+      aria-pressed="false"
+    >
 
-        <div id="movers"></div>
+      ↓ Bottom 10
 
-      </div>
+    </button>
 
+  </div>
 
-      <!-- COMPANIES -->
 
-      <div class="panel">
+  <!-- RANKED INSTRUMENTS -->
 
-        <div
-          class="kicker"
-          data-lang="companiesFocus"
-        >
-          03 · Companies in focus
-        </div>
+  <div id="companies" class="pulse-companies"></div>
 
-        <input
-          id="company-search"
-          class="email"
-          data-lang-placeholder="search"
-          placeholder="Find a company"
-        />
 
-        <div id="companies"></div>
+</section>
 
-        <button
-          id="all-companies"
-          data-lang="showAll"
-        >
-          View all companies
-        </button>
 
-      </div>
+<!-- ===============================================
+     PAGE 4 · MY PORTFOLIO
+================================================ -->
+<section id="page4" hidden>
 
-    </section>
 
+  <!-- COMPACT BASKET TOOLBAR -->
 
+  <div class="mp-toolbar">
 
-    <!-- ===============================================
-         PAGE 4 · MY PORTFOLIO
-    ================================================ -->
+    <div class="grow">
 
-    <section id="page4" hidden>
+      <h1 data-lang="mpBasketTitle">
+        My Portfolio
+      </h1>
 
+    </div>
 
-      <!-- INTRODUCTION -->
+    <span class="mp-count" id="mp-count">
+      4 / 7
+    </span>
 
-      <div class="mp-hero">
 
-        <div class="kicker" data-lang="mpKicker">
-          YOUR PERSONAL MARKET IDEA
-        </div>
+    <!-- UNDO -->
 
-        <h1 data-lang="mpTitle">
-          Your companies. Your ideas.
-        </h1>
+    <button
+      type="button"
+      id="mp-undo"
+      aria-label="Undo"
+      data-lang-aria-label="mpUndo"
+      disabled
+    >
 
-        <p class="muted" data-lang="mpSub">
-          Create your own portfolio with up to
-          seven companies.
-        </p>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M9 14 4 9l5-5"/>
+        <path d="M4 9h10a6 6 0 0 1 0 12h-2"/>
+      </svg>
 
-      </div>
+    </button>
 
 
-      <!-- BASKET TOOLBAR -->
+    <!-- RESET -->
 
-      <div class="mp-toolbar">
+    <button
+      type="button"
+      id="mp-reset"
+      aria-label="Reset portfolio"
+      data-lang-aria-label="mpReset"
+      disabled
+    >
 
-        <div class="grow">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M3 12a9 9 0 1 1 3 6.7"/>
+        <path d="M3 5v7h7"/>
+      </svg>
 
-          <h2 data-lang="mpBasketTitle">
-            My Portfolio
-          </h2>
+    </button>
 
-        </div>
+  </div>
 
-        <span class="mp-count" id="mp-count">
-          4 / 7
-        </span>
 
-
-        <!-- UNDO -->
-
-        <button
-          id="mp-undo"
-          aria-label="Undo"
-          data-lang-aria-label="mpUndo"
-          disabled
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-          >
-            <path d="M9 14 4 9l5-5"/>
-            <path d="M4 9h10a6 6 0 0 1 0 12h-2"/>
-          </svg>
-
-        </button>
-
-
-        <!-- RESET -->
-
-        <button
-          id="mp-reset"
-          aria-label="Reset portfolio"
-          data-lang-aria-label="mpReset"
-          disabled
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-          >
-            <path d="M3 12a9 9 0 1 1 3 6.7"/>
-            <path d="M3 5v7h7"/>
-          </svg>
-
-        </button>
-
-      </div>
-
-
-      <!-- SEVEN-SLOT BASKET -->
+  <!-- SEVEN-SLOT BASKET -->
 
       <div class="panel mp-basket">
 
@@ -3135,90 +3642,18 @@
 <section id="page5" hidden>
 
 
-  <!-- INTRODUCTION -->
+  <!-- COMPACT HEADER -->
 
-  <div class="mr-hero">
-
-    <div class="kicker" data-lang="mrKicker">
-      YOUR PERSONAL SPACE
-    </div>
+  <div class="mr-compact-header">
 
     <h1 data-lang="mrTitle">
       My Room
     </h1>
 
-    <p class="muted" data-lang="mrSub">
-      Your market ideas in motion.
-    </p>
-
   </div>
 
 
-  <!-- JOURNEY SUMMARY -->
-
-  <div class="mr-summary">
-
-    <div class="mr-summary-cell">
-
-      <span class="kicker" data-lang="mrJourneys">
-        Journeys
-      </span>
-
-      <div class="mr-summary-value" id="mr-total">
-        04
-      </div>
-
-    </div>
-
-
-    <div class="mr-summary-cell">
-
-      <span class="kicker" data-lang="mrMonitoring">
-        Monitoring
-      </span>
-
-      <div class="mr-summary-value" id="mr-active">
-        03
-      </div>
-
-    </div>
-
-
-    <div class="mr-summary-cell">
-
-      <span class="kicker" data-lang="mrReached">
-        Reached
-      </span>
-
-      <div class="mr-summary-value" id="mr-reached">
-        01
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- JOURNEY TOOLBAR -->
-
-  <div class="mr-toolbar">
-
-    <div class="grow">
-
-      <h2 data-lang="mrJourneyTitle">
-        My Journeys
-      </h2>
-
-    </div>
-
-    <span class="mr-count" id="mr-count">
-      4
-    </span>
-
-  </div>
-
-
-  <!-- JOURNEY FILTER -->
+  <!-- JOURNEY FILTER · INTEGRATED COUNTERS -->
 
   <div class="mr-filters" id="mr-filters">
 
@@ -3231,6 +3666,12 @@
 
       <span data-lang="mrAll">
         All
+      </span>
+
+      <span class="mr-filter-separator">·</span>
+
+      <span class="mr-filter-count" id="mr-total">
+        0
       </span>
 
     </button>
@@ -3246,6 +3687,12 @@
         Monitoring
       </span>
 
+      <span class="mr-filter-separator">·</span>
+
+      <span class="mr-filter-count" id="mr-active">
+        0
+      </span>
+
     </button>
 
 
@@ -3259,9 +3706,20 @@
         Reached
       </span>
 
+      <span class="mr-filter-separator">·</span>
+
+      <span class="mr-filter-count" id="mr-reached">
+        0
+      </span>
+
     </button>
 
   </div>
+
+
+  <!-- INTERNAL FILTER COUNTER -->
+
+  <span id="mr-count" hidden>0</span>
 
 
   <!-- JOURNEY LIST -->
@@ -5897,14 +6355,16 @@ const active =
 
   /* SUMMARY COUNTERS */
 
-  document.getElementById("mr-total").textContent =
-    String(total).padStart(2,"0");
+/* SUMMARY COUNTERS · INTEGRATED FILTERS */
 
-  document.getElementById("mr-active").textContent =
-    String(active).padStart(2,"0");
+document.getElementById("mr-total").textContent =
+  total;
 
-  document.getElementById("mr-reached").textContent =
-    String(reached).padStart(2,"0");
+document.getElementById("mr-active").textContent =
+  active;
+
+document.getElementById("mr-reached").textContent =
+  reached;
 
 
   /* FILTER JOURNEYS */
@@ -7061,8 +7521,376 @@ let startTouch=null;$('custom-holdings').querySelectorAll('.holding').forEach((e
 function metricHTML(label,q){return `<div class="panel"><small>${tr(label)}</small><div class="metric ${cls(q?.return)}">${pct(q?.return)}</div><small>${fmt(q?.realtimePrice,label==='fx'?4:2)}</small><span class="sub">${q?.timestamp?esc(new Date(q.timestamp*1000).toLocaleString(LANG==='da'?'da-DK':'en-GB')):''}</span></div>`;}
 
 
-function renderPulse(){const q=SM_STATE.marketPulse.quotes;$('pulse-date').textContent=new Date().toLocaleDateString(LANG==='da'?'da-DK':'en-GB',{weekday:'long',day:'numeric',month:'long'});$('pulse-metrics').innerHTML=metricHTML('global',q['EUNL.XETRA'])+metricHTML('fx',q['EURUSD.FOREX']);const values=MOODS.map(([k,c,start])=>{const a=[0,1,2].map(i=>periodReturn(history(start+i),UI.period));return a.every(Number.isFinite)?a.reduce((s,v)=>s+v,0)/3:null;});const scale=Math.max(.0001,...values.filter(Number.isFinite).map(Math.abs));$('temperature').innerHTML=MOODS.map(([k,c],i)=>{const v=values[i],width=Number.isFinite(v)?Math.abs(v)/scale*50:0;return `<div class="row pulse-row"><span style="color:${c};width:92px;font-size:11px">${k.toUpperCase()}</span><div class="meter"><i style="left:${v<0?50-width:50}%;width:${width}%;background:${v<0?'var(--red)':'var(--green)'}"></i></div><span class="right ${cls(v)}" style="width:65px">${pct(v)}</span></div>`;}).join('');document.querySelectorAll('[data-period]').forEach(e=>{e.style.color=e.dataset.period===UI.period?'var(--blue)':'var(--muted)';e.setAttribute('aria-pressed',String(e.dataset.period===UI.period));});const ranked=SM_STATE.portfolios.filter(p=>p.modelNo<14).map(p=>({p,r:current(p.modelNo)})).filter(x=>Number.isFinite(x.r?.retDailyAdjClose_EUR)).sort((a,b)=>b.r.retDailyAdjClose_EUR-a.r.retDailyAdjClose_EUR);$('movers').innerHTML=ranked.length?[['strongest',ranked[0]],['weakest',ranked.at(-1)]].map(([k,{p,r}])=>`<button class="row between pulse-row" style="width:100%;text-align:left" data-jump="${p.modelNo}"><span><small class="sub">${tr(k)}</small>${esc(name(p))}</span><span class="${cls(r.retDailyAdjClose_EUR)}">${pct(r.retDailyAdjClose_EUR)} ›</span></button>`).join(''):esc(t('noData'));renderCompanies();}
-function renderCompanies(){const map=new Map();SM_STATE.portfolios.forEach(p=>p.arrayHoldings.forEach(h=>map.set(h.tickerExchange,h)));const term=$('company-search').value.toLowerCase();const rows=[...map.values()].filter(h=>(h.instrumentName+' '+h.tickerExchange).toLowerCase().includes(term)).sort((a,b)=>Math.abs(SM_STATE.objTodayInstruments[b.tickerExchange]?.retDailyAdjClose_Local||0)-Math.abs(SM_STATE.objTodayInstruments[a.tickerExchange]?.retDailyAdjClose_Local||0));const list=UI.all||term?rows:rows.slice(0,5);$('companies').innerHTML=list.map((h,i)=>{const k=h.tickerExchange,r=SM_STATE.objTodayInstruments[k],open=UI.company===k,chartId='stock'+i;return `<div class="pulse-row"><button class="row between" style="width:100%;text-align:left" data-company="${esc(k)}" aria-expanded="${open}"><span class="grow">${esc(h.instrumentName)}<small class="sub">${esc(k)}</small></span><span class="right">${fmt(r?.priceLocal)}<small class="sub ${cls(r?.retDailyAdjClose_Local)}">${pct(r?.retDailyAdjClose_Local)}</small></span><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="section">${chartHTML(chartId)}<small>MSCI World ETF · EUNL</small><div class="section"><div class="kicker">${tr('related')}</div>${SM_STATE.portfolios.filter(p=>p.arrayHoldings.some(v=>v.tickerExchange===k)).map(p=>`<button class="row between holding" style="width:100%;text-align:left" data-jump="${p.modelNo}">${esc(name(p))}<span>›</span></button>`).join('')}</div></div>`:''}</div>`;}).join('');const i=list.findIndex(h=>h.tickerExchange===UI.company);if(i>=0)drawChart('stock'+i,getNAVHistory('instrument',UI.company),null,getNAVHistory('benchmark'));$('all-companies').textContent=t(UI.all?'showLess':'showAll');$('all-companies').dataset.lang=UI.all?'showLess':'showAll';}
+/* =====================================================
+   MARKET PULSE · TOP / BOTTOM MOVERS
+===================================================== */
+
+function renderPulse(){
+
+  const da = LANG === "da";
+
+  UI.pulseSide ??= "up";
+
+
+  /* MARKET DATA TIMESTAMP */
+
+  const updatedAt =
+    SM_STATE.marketPulse?.updatedAt;
+
+  const date =
+    updatedAt ? new Date(updatedAt) : null;
+
+  $("pulse-date").textContent =
+
+    date && Number.isFinite(date.getTime())
+
+      ? date.toLocaleString(
+          da ? "da-DK" : "en-GB",
+          {
+            day:"2-digit",
+            month:"2-digit",
+            hour:"2-digit",
+            minute:"2-digit",
+            hour12:false,
+            timeZone:"Europe/Copenhagen"
+          }
+        )
+
+      : "—";
+
+
+  /* PAGE TITLE */
+
+  const title =
+    document.querySelector(
+      "#page3 .pulse-compact-header h1"
+    );
+
+  if(title){
+
+    title.removeAttribute("data-lang");
+
+    title.textContent =
+      da ? "Markedspuls" : "Market Pulse";
+
+  }
+
+
+  /* TOP / BOTTOM TOGGLE */
+
+  document
+    .querySelectorAll("[data-pulse-side]")
+    .forEach(button => {
+
+      const side =
+        button.dataset.pulseSide;
+
+      const active =
+        side === UI.pulseSide;
+
+      button.classList.toggle(
+        "active",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+      button.textContent =
+
+        side === "up"
+
+          ? "↑ Top 10"
+
+          : da
+            ? "↓ Bund 10"
+            : "↓ Bottom 10";
+
+    });
+
+
+  renderCompanies();
+
+}
+
+
+/* =====================================================
+   MARKET PULSE · RANKED INSTRUMENTS
+===================================================== */
+
+function renderCompanies(){
+
+  const da = LANG === "da";
+
+  const container = $("companies");
+
+  if(!container) return;
+
+
+  /* -------------------------------------------------
+     STATIC MODEL UNIVERSE
+  ------------------------------------------------- */
+
+  const map = new Map();
+
+  SM_STATE.portfolios.forEach(p => {
+
+    p.arrayHoldings.forEach(h => {
+
+      if(h.tickerExchange){
+
+        map.set(h.tickerExchange,h);
+
+      }
+
+    });
+
+  });
+
+
+  /* -------------------------------------------------
+     VALID DAILY MARKET RETURNS
+  ------------------------------------------------- */
+
+  const rows = [...map.values()]
+
+    .map(h => ({
+
+      ...h,
+
+      market:
+        SM_STATE.objTodayInstruments[
+          h.tickerExchange
+        ]
+
+    }))
+
+    .filter(h =>
+
+      h.market?.usable === true &&
+
+      Number.isFinite(
+        h.market.retDailyAdjClose_Local
+      )
+
+    );
+
+
+  /* -------------------------------------------------
+     TOP / BOTTOM 10
+  ------------------------------------------------- */
+
+  const direction =
+    UI.pulseSide === "down" ? 1 : -1;
+
+  const list = rows
+
+    .sort((a,b) =>
+
+      direction * (
+
+        a.market.retDailyAdjClose_Local -
+
+        b.market.retDailyAdjClose_Local
+
+      )
+
+      ||
+
+      a.tickerExchange.localeCompare(
+        b.tickerExchange
+      )
+
+    )
+
+    .slice(0,10);
+
+
+  /* -------------------------------------------------
+     EMPTY STATE
+  ------------------------------------------------- */
+
+  if(!list.length){
+
+    container.innerHTML =
+      `<p class="muted">${esc(t("noData"))}</p>`;
+
+    return;
+
+  }
+
+
+  /* -------------------------------------------------
+     RENDER INSTRUMENTS
+  ------------------------------------------------- */
+
+  container.innerHTML = list.map((h,i) => {
+
+    const ticker =
+      h.tickerExchange;
+
+    const dailyReturn =
+      h.market.retDailyAdjClose_Local;
+
+    const open =
+      UI.company === ticker;
+
+    const rank =
+      String(i + 1).padStart(2,"0");
+
+
+    /* RELATED STATIC MODELS */
+
+    const related = SM_STATE.portfolios
+
+      .filter(p =>
+
+        p.arrayHoldings.some(v =>
+
+          v.tickerExchange === ticker
+
+        )
+
+      )
+
+      .sort((a,b) =>
+
+        Number(a.modelNo) -
+        Number(b.modelNo)
+
+      );
+
+
+    return `
+
+      <div class="pulse-company">
+
+
+        <!-- INSTRUMENT HEADER -->
+
+        <button
+
+          type="button"
+
+          class="pulse-company-head"
+
+          data-company="${esc(ticker)}"
+
+          aria-expanded="${open}"
+
+        >
+
+          <span class="pulse-rank">
+
+            ${rank}
+
+          </span>
+
+
+          <span class="grow">
+
+            <span class="pulse-company-name">
+
+              ${esc(h.instrumentName || ticker)}
+
+            </span>
+
+            <small class="pulse-company-ticker">
+
+              ${esc(ticker)}
+
+            </small>
+
+          </span>
+
+
+          <span class="pulse-company-return ${cls(dailyReturn)}">
+
+            ${pct(dailyReturn)}
+
+          </span>
+
+
+          <span>
+
+            ${open ? "⌃" : "⌄"}
+
+          </span>
+
+        </button>
+
+
+        <!-- RELATED MODELS -->
+
+        ${open
+
+          ? `
+
+            <div class="pulse-related">
+
+              <div class="kicker">
+
+                ${da
+
+                  ? "INDGÅR I FØLGENDE MODELLER"
+
+                  : "INCLUDED IN THE FOLLOWING MODELS"}
+
+              </div>
+
+
+              ${related.map(p => `
+
+                <button
+
+                  type="button"
+
+                  class="pulse-model-link"
+
+                  data-jump="${Number(p.modelNo)}"
+
+                >
+
+                  <span>
+
+                    ${esc(
+
+                      Number(p.modelNo) < 14
+
+                        ? (
+                            getSTModelName(p.modelNo)
+                            || name(p)
+                          )
+
+                        : name(p)
+
+                    )}
+
+                  </span>
+
+                  <span>›</span>
+
+                </button>
+
+              `).join("")}
+
+            </div>
+
+          `
+
+          : ""
+
+        }
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
 
 
 function render(){
@@ -7125,13 +7953,284 @@ function go(page){
 
 }
 
-function resetIdea(){UI.removed=[];UI.keep=false;delete UI.targets.custom;}
+
+/* =====================================================
+   INSPIRATION · RESET IDEA
+===================================================== */
+
+function resetIdea(){
+
+  UI.removed = [];
+
+  UI.keep = false;
+
+  delete UI.targets.custom;
+
+}
 
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.page){go(Number(d.page));return;}if(d.side){UI.side=d.side;UI.open=null;}else if(d.story!==undefined){const id=Number(d.story);UI.open=UI.open===id?null:id;}else if(d.mood!==undefined){UI.mood=Number(d.mood);UI.idea=0;resetIdea();}else if(d.idea){UI.idea=(UI.idea+Number(d.idea)+3)%3;resetIdea();}else if(d.remove!==undefined){if(UI.removed.length<4)UI.removed.push(Number(d.remove));UI.keep=false;delete UI.targets.custom;}else if('undo'in d){UI.removed.pop();UI.keep=false;delete UI.targets.custom;}else if('keep'in d){UI.keep=!UI.keep;}else if(d.period){UI.period=d.period;}else if(d.company){UI.company=UI.company===d.company?null:d.company;}else if(d.jump!==undefined){const id=Number(d.jump);if(id<14){UI.side=id<7?'up':'down';UI.open=id;go(1);requestAnimationFrame(()=>document.querySelector(`[data-story="${id}"]`)?.scrollIntoView({block:'start'}));}else{UI.mood=Math.floor((id-14)/3);UI.idea=(id-14)%3;resetIdea();go(2);}return;}else return;render();});
+/* =====================================================
+   GLOBAL · CLICK HANDLER
+===================================================== */
 
-$('language').onclick=()=>{LANG=LANG==='da'?'en':'da';render();};$('brand').onclick=()=>go(1);$('company-search').oninput=()=>{UI.company=null;renderCompanies();};$('all-companies').onclick=()=>{UI.all=!UI.all;renderCompanies();};let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(SM_STATE.loaded)render();},150);});
+document.addEventListener("click", e => {
 
+  const b = e.target.closest("button");
+
+  if(!b || b.disabled) return;
+
+  const d = b.dataset;
+
+
+  /* PAGE NAVIGATION */
+
+  if(d.page){
+
+    go(Number(d.page));
+
+    return;
+
+  }
+
+
+  /* WELCOME · AGGRESSIVE / DEFENSIVE */
+
+  if(d.side){
+
+    UI.side = d.side;
+
+    UI.open = null;
+
+  }
+
+
+  /* WELCOME · EXPAND MODEL */
+
+  else if(d.story !== undefined){
+
+    const id = Number(d.story);
+
+    UI.open = UI.open === id ? null : id;
+
+  }
+
+
+  /* INSPIRATION · SELECT MOOD */
+
+  else if(d.mood !== undefined){
+
+    UI.mood = Number(d.mood);
+
+    UI.idea = 0;
+
+    resetIdea();
+
+  }
+
+
+  /* INSPIRATION · NEXT / PREVIOUS IDEA */
+
+  else if(d.idea){
+
+    UI.idea =
+      (UI.idea + Number(d.idea) + 3) % 3;
+
+    resetIdea();
+
+  }
+
+
+  /* INSPIRATION · REMOVE HOLDING */
+
+  else if(d.remove !== undefined){
+
+    if(UI.removed.length < 4){
+
+      UI.removed.push(Number(d.remove));
+
+    }
+
+    UI.keep = false;
+
+    delete UI.targets.custom;
+
+  }
+
+
+  /* INSPIRATION · UNDO */
+
+  else if("undo" in d){
+
+    UI.removed.pop();
+
+    UI.keep = false;
+
+    delete UI.targets.custom;
+
+  }
+
+
+  /* INSPIRATION · KEEP IDEA */
+
+  else if("keep" in d){
+
+    UI.keep = !UI.keep;
+
+  }
+
+
+  /* MARKET PULSE · TOP / BOTTOM 10 */
+
+  else if(d.pulseSide){
+
+    const side = d.pulseSide;
+
+    if(side !== "up" && side !== "down"){
+      return;
+    }
+
+    if(UI.pulseSide === side) return;
+
+    UI.pulseSide = side;
+
+    UI.company = null;
+
+    renderPulse();
+
+    return;
+
+  }
+
+
+  /* MARKET PULSE · EXPAND INSTRUMENT */
+
+  else if(d.company){
+
+    UI.company =
+
+      UI.company === d.company
+
+        ? null
+
+        : d.company;
+
+    renderCompanies();
+
+    return;
+
+  }
+
+
+  /* NAVIGATE TO RELATED MODEL */
+
+  else if(d.jump !== undefined){
+
+    const id = Number(d.jump);
+
+    if(!Number.isInteger(id) || id < 0 || id > 25){
+      return;
+    }
+
+
+    /* WELCOME MODELS · 0–13 */
+
+    if(id < 14){
+
+      UI.side = id < 7 ? "up" : "down";
+
+      UI.open = id;
+
+      go(1);
+
+      requestAnimationFrame(() => {
+
+        document
+          .querySelector(`[data-story="${id}"]`)
+          ?.scrollIntoView({
+            block:"start"
+          });
+
+      });
+
+    }
+
+
+    /* INSPIRATION MODELS · 14–25 */
+
+    else{
+
+      UI.mood =
+        Math.floor((id - 14) / 3);
+
+      UI.idea =
+        (id - 14) % 3;
+
+      resetIdea();
+
+      go(2);
+
+    }
+
+    return;
+
+  }
+
+
+  /* UNHANDLED BUTTON */
+
+  else{
+
+    return;
+
+  }
+
+
+  render();
+
+});
+
+
+/* =====================================================
+   GLOBAL · LANGUAGE
+===================================================== */
+
+$("language").onclick = () => {
+
+  LANG = LANG === "da" ? "en" : "da";
+
+  render();
+
+};
+
+
+/* =====================================================
+   GLOBAL · BRAND NAVIGATION
+===================================================== */
+
+$("brand").onclick = () => go(1);
+
+
+/* =====================================================
+   GLOBAL · RESPONSIVE RENDERING
+===================================================== */
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(() => {
+
+    if(SM_STATE.loaded){
+
+      render();
+
+    }
+
+  },150);
+
+});
 
 
 
@@ -7645,6 +8744,34 @@ function bindAuthPanel(){
     }
 
   );
+
+/* =====================================================
+   MARKET PULSE · TOGGLE BINDING
+===================================================== */
+
+document.addEventListener("click", event => {
+
+  const button =
+    event.target.closest("[data-pulse-side]");
+
+  if(!button) return;
+
+  const side =
+    button.dataset.pulseSide;
+
+  if(side !== "up" && side !== "down"){
+    return;
+  }
+
+  if(UI.pulseSide === side) return;
+
+  UI.pulseSide = side;
+
+  UI.company = null;
+
+  renderPulse();
+
+});
 
 /* =====================================================
    MY ROOM · AUTHENTICATION LIFECYCLE
