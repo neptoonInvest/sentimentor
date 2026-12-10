@@ -2437,6 +2437,227 @@ button[data-mr-filter="reached"]:not(.active){
   color:#4E79BD !important;
 }
 
+/* =====================================================
+   LONG TERM · WEALTH PLAN SECTION
+===================================================== */
+
+.lt-section{
+
+  margin-top:24px;
+  margin-bottom:16px;
+
+  padding:16px 14px;
+
+  background:#F7F9FB;
+
+  border:0;
+  border-radius:0;
+
+}
+
+
+/* HEADER */
+
+.lt-header{
+
+  margin-bottom:16px;
+
+}
+
+.lt-header .kicker{
+
+  color:#4E79BD;
+
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1px;
+
+  margin-bottom:6px;
+
+}
+
+.lt-header h2{
+
+  font-size:20px;
+  font-weight:400;
+
+  line-height:1.3;
+
+  color:#4E79BD;
+
+  margin:0 0 8px;
+
+}
+
+.lt-header p{
+
+  font-size:12px;
+  font-weight:400;
+
+  line-height:1.6;
+
+  margin:0;
+
+}
+
+
+/* PORTFOLIO LIST */
+
+.lt-portfolios{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:0;
+
+  margin:12px 0;
+
+}
+
+.lt-portfolio{
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:12px 0;
+
+  border-bottom:1px solid #DCE2E9;
+
+}
+
+.lt-portfolio input[type="checkbox"]{
+
+  width:16px;
+  height:16px;
+
+  flex-shrink:0;
+
+  accent-color:#4E79BD;
+
+  cursor:pointer;
+
+}
+
+.lt-portfolio-name{
+
+  flex:1;
+
+  font-size:13px;
+  font-weight:400;
+
+}
+
+.lt-portfolio-issuer{
+
+  display:block;
+
+  font-size:10px;
+
+  color:#738296;
+
+  margin-top:3px;
+
+}
+
+
+/* REPORT DELIVERY */
+
+.lt-delivery{
+
+  margin-top:16px;
+
+}
+
+.lt-delivery > .row{
+
+  margin-bottom:10px;
+
+}
+
+#lt-count{
+
+  font-size:14px;
+  font-weight:400;
+
+  color:#4E79BD;
+
+}
+
+#lt-send{
+
+  width:100%;
+
+  min-height:40px;
+
+  padding:10px 12px;
+
+  background:#4E79BD;
+  color:#FFFFFF;
+
+  border:0;
+  border-radius:0;
+
+  font-size:11px;
+  font-weight:400;
+
+  letter-spacing:0.5px;
+
+  cursor:pointer;
+
+}
+
+#lt-send:disabled{
+
+  opacity:0.45;
+
+  cursor:default;
+
+}
+
+.lt-delivery .notice{
+
+  font-size:10px;
+  line-height:1.5;
+
+  margin:8px 0 0;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width:600px){
+
+  .lt-section{
+
+    margin-top:20px;
+
+    padding:14px 12px;
+
+  }
+
+  .lt-header h2{
+
+    font-size:18px;
+
+  }
+
+  .lt-header p{
+
+    font-size:12px;
+
+  }
+
+  .lt-portfolio{
+
+    padding:10px 0;
+
+  }
+
+}
+
 
 </style>
 
@@ -3213,6 +3434,99 @@ button[data-mr-filter="reached"]:not(.active){
 
       <div id="story-cards" hidden></div>
 
+
+
+<!-- ===============================================
+     LONG TERM · WEALTH PLANS
+================================================ -->
+
+<section class="lt-section" id="lt-section">
+
+  <div class="lt-header">
+
+    <div
+      class="kicker"
+      data-lang="ltKicker"
+    >
+      NEPTOON WEALTH · LONG TERM
+    </div>
+
+    <h2 data-lang="ltTitle">
+      Long-term investment strategies
+    </h2>
+
+    <p class="muted" data-lang="ltIntro">
+      Compare stock portfolios with selected
+      long-term investment strategies.
+      Receive a free report with expected returns,
+      risk and wealth scenarios.
+    </p>
+
+  </div>
+
+
+  <!-- CURATED LT PORTFOLIOS -->
+
+  <div id="lt-portfolios" class="lt-portfolios">
+
+    <!-- Populated dynamically -->
+
+  </div>
+
+
+  <!-- REPORT DELIVERY -->
+
+  <div class="lt-delivery">
+
+    <div class="row between">
+
+      <small
+        class="muted"
+        data-lang="ltSelected"
+      >
+        Selected portfolios
+      </small>
+
+      <strong id="lt-count">0</strong>
+
+    </div>
+
+    <button
+      type="button"
+      id="lt-send"
+      class="primary"
+      data-lang="ltSend"
+      disabled
+    >
+      GET FREE WEALTH REPORT
+    </button>
+
+    <div
+      id="lt-status"
+      class="notice"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <p
+      class="notice center"
+      data-lang="ltFree"
+    >
+      Free. No investment obligation.
+    </p>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
     </section>	
 
 
@@ -3642,10 +3956,90 @@ button[data-mr-filter="reached"]:not(.active){
 
       <!-- METHODOLOGY -->
 
-      <p class="notice" data-lang="mpMethodNote">
-        Hypothetical portfolio performance based on
-        equal weights and daily rebalancing.
-      </p>
+<!-- ===============================================
+     LONG TERM · WEALTH PLANS
+================================================ -->
+
+<section class="lt-section" id="lt-section">
+
+  <div class="lt-header">
+
+    <div
+      class="kicker"
+      data-lang="ltKicker"
+    >
+      NEPTOON WEALTH · LONG TERM
+    </div>
+
+    <h2 data-lang="ltTitle">
+      Long-term investment strategies
+    </h2>
+
+    <p class="muted" data-lang="ltIntro">
+      Compare stock portfolios with selected
+      long-term investment strategies.
+      Receive a free report with expected returns,
+      risk and wealth scenarios.
+    </p>
+
+  </div>
+
+
+  <!-- CURATED LT PORTFOLIOS -->
+
+  <div id="lt-portfolios" class="lt-portfolios">
+
+    <!-- Populated dynamically -->
+
+  </div>
+
+
+  <!-- REPORT DELIVERY -->
+
+  <div class="lt-delivery">
+
+    <div class="row between">
+
+      <small
+        class="muted"
+        data-lang="ltSelected"
+      >
+        Selected portfolios
+      </small>
+
+      <strong id="lt-count">0</strong>
+
+    </div>
+
+    <button
+      type="button"
+      id="lt-send"
+      class="primary"
+      data-lang="ltSend"
+      disabled
+    >
+      GET FREE WEALTH REPORT
+    </button>
+
+    <div
+      id="lt-status"
+      class="notice"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <p
+      class="notice center"
+      data-lang="ltFree"
+    >
+      Free. No investment obligation.
+    </p>
+
+  </div>
+
+</section>
+
+
 
     </section>
 
@@ -3960,7 +4354,30 @@ button[data-mr-filter="reached"]:not(.active){
    MY PORTFOLIO · STATE
 ===================================================== */
 
+/* =====================================================
+   LONG TERM · WEALTH PLAN DATABASE
+===================================================== */
 
+const LT_PORTFOLIOS_URL =
+  "https://neptooninvest.github.io/neptoon-data/portfolios_v1.json";
+
+const LT_STATE = {
+
+  loaded: false,
+
+  loading: false,
+
+  error: null,
+
+  version: null,
+
+  updatedAt: null,
+
+  portfolios: [],
+
+  byModelNo: new Map()
+
+};
 
 /* =====================================================
    MY PORTFOLIO · STATE AND ELIGIBLE STOCK UNIVERSE
@@ -4303,6 +4720,13 @@ mrMonitoringNote: "You will receive an email when your target is reached. Monito
 
     mpFromCurrent: 'From current NAV',
 
+ltKicker: "NEPTOON WEALTH · LONG TERM",
+ltTitle: "Long-term investment strategies",
+ltIntro: "Compare stock portfolios with selected long-term investment strategies. Receive a free report with expected returns, risk and wealth scenarios.",
+ltSelected: "Selected portfolios",
+ltSend: "GET FREE WEALTH REPORT",
+ltFree: "Free. No investment obligation.",
+
 
     /* -------------------------------------------------
        14 · MY PORTFOLIO · DELIVERY
@@ -4485,6 +4909,13 @@ authJoinSub: "Hold liv i dine markedsidéer. Følg dine porteføljer og få besk
 
 authEmailLabel: "E-mailadresse",
 mpReportTitle: "Start din rejse",
+
+ltKicker: "NEPTOON WEALTH · LONG TERM",
+ltTitle: "Langsigtede investeringsstrategier",
+ltIntro: "Sammenlign aktieporteføljer med udvalgte langsigtede investeringsstrategier. Modtag en gratis rapport med forventet afkast, risiko og formuescenarier.",
+ltSelected: "Valgte porteføljer",
+ltSend: "MODTAG GRATIS FORMUERAPPORT",
+ltFree: "Gratis. Ingen investeringsforpligtelse.",
 
 mpReportSub: "Gem din portefølje og dit personlige kursmål i MitRum.",
 
@@ -6067,6 +6498,154 @@ ${
    MY ROOM · MODIFY TARGET EDITOR
 ===================================================== */
 
+/* =====================================================
+   LONG TERM · LOAD WEALTH PLAN DATABASE
+===================================================== */
+
+async function loadLTPortfolios(){
+
+  if(LT_STATE.loaded) return true;
+
+  if(LT_STATE.loading) return false;
+
+  LT_STATE.loading = true;
+
+  LT_STATE.error = null;
+
+  try {
+
+    const res = await fetch(
+
+      LT_PORTFOLIOS_URL,
+
+      { cache: "no-store" }
+
+    );
+
+    if(!res.ok){
+
+      throw new Error(
+        `LT Portfolio JSON HTTP ${res.status}`
+      );
+
+    }
+
+    const data = await res.json();
+
+
+    /* VALIDATE DATABASE */
+
+    if(
+
+      !Array.isArray(data.portfolios) ||
+
+      !data.portfolios.length
+
+    ){
+
+      throw new Error(
+        "Invalid LT portfolio database"
+      );
+
+    }
+
+
+    /* SORT AND INDEX */
+
+    const portfolios = [...data.portfolios]
+
+      .sort((a,b) =>
+
+        Number(a.modelNo) - Number(b.modelNo)
+
+      );
+
+    const byModelNo = new Map(
+
+      portfolios.map(p => [
+
+        Number(p.modelNo),
+
+        p
+
+      ])
+
+    );
+
+    if(
+
+      byModelNo.has(NaN) ||
+
+      byModelNo.size !== portfolios.length
+
+    ){
+
+      throw new Error(
+        "Invalid or duplicate LT modelNo"
+      );
+
+    }
+
+
+    /* POPULATE STATE */
+
+    LT_STATE.portfolios = portfolios;
+
+    LT_STATE.byModelNo = byModelNo;
+
+    LT_STATE.version = data.version ?? null;
+
+    LT_STATE.updatedAt = data.updatedAt ?? null;
+
+    LT_STATE.loaded = true;
+
+
+    /* CONTROL LOG */
+
+    console.log(
+
+      "SENTIMENTOR · LT PORTFOLIOS LOADED",
+
+      {
+
+        count: LT_STATE.portfolios.length,
+
+        version: LT_STATE.version,
+
+        updatedAt: LT_STATE.updatedAt
+
+      }
+
+    );
+
+    return true;
+
+
+  }catch(error){
+
+    LT_STATE.error = error.message;
+
+    LT_STATE.loaded = false;
+
+    console.error(
+
+      "SENTIMENTOR · LT PORTFOLIO LOAD ERROR",
+
+      error
+
+    );
+
+    return false;
+
+
+  }finally{
+
+    LT_STATE.loading = false;
+
+  }
+
+}
+
 function mrModifyTargetHTML(journey){
 
   const id = journey.id;
@@ -7414,7 +7993,7 @@ if(UI.open !== null){
   }
 
 }
-
+renderLTPortfolios();
 
 }
 
@@ -9072,7 +9651,6 @@ function renderMPTarget(){
 
   const activateButton = $("mp-send");
 
-  const wealthCheckbox = $("mp-include-wealth-plan");
 
 const nameInput = $("mp-portfolio-name");
 
@@ -9295,8 +9873,7 @@ portfolioName: portfolioName,
 
         language: LANG,
 
-        includeWealthPlan:
-          Boolean(wealthCheckbox?.checked)
+includeWealthPlan: false
 
       };
 
@@ -9319,14 +9896,11 @@ if(status){
 
       slider.disabled = true;
 
-      if(wealthCheckbox){
-        wealthCheckbox.disabled = true;
-      }
 
-      activateButton.textContent = LANG === "da"
-        ? "OPRETTER DIN REJSE..."
-        : "CREATING YOUR JOURNEY...";
 
+activateButton.textContent = LANG === "da"
+  ? "STARTER OVERVÅGNING..."
+  : "STARTING MONITORING...";
 
       try{
 
@@ -9360,9 +9934,7 @@ if(!result.success){
 
         slider.disabled = false;
 
-        if(wealthCheckbox){
-          wealthCheckbox.disabled = false;
-        }
+
 
         activateButton.textContent = originalLabel;
 
@@ -9542,7 +10114,7 @@ window.addEventListener(
 /* =====================================================
    START SENTIMENTOR
 ===================================================== */
-
+loadLTPortfolios();
 init();
 
 
