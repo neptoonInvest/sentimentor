@@ -7950,6 +7950,62 @@ if(!result.success){
 
 }
 
+/* =====================================================
+   LONG TERM · PORTFOLIO RENDERER
+===================================================== */
+
+function renderLTPortfolios(){
+
+  const container = $("lt-portfolios");
+
+  if(!container) return;
+
+  if(!LT_STATE.loaded){
+
+    container.innerHTML = "";
+
+    return;
+
+  }
+
+
+  /* ---------------------------------------------------
+     TEMPORARY MODEL SELECTION
+  --------------------------------------------------- */
+
+  const portfolios = LT_STATE.portfolios.slice(0,5);
+
+
+  /* ---------------------------------------------------
+     RENDER PORTFOLIO ROWS
+  --------------------------------------------------- */
+
+  container.innerHTML = portfolios.map(p => `
+
+    <label class="lt-portfolio">
+
+      <input
+        type="checkbox"
+        data-lt-model="${Number(p.modelNo)}"
+      />
+
+      <div class="lt-portfolio-name">
+
+        ${esc(p.modelLabel)}
+
+        <small class="lt-portfolio-issuer">
+
+          ${esc(p.issuerName)}
+
+        </small>
+
+      </div>
+
+    </label>
+
+  `).join("");
+
+}
 
 
 function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');
