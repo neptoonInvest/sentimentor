@@ -4830,7 +4830,7 @@ header.sm-header {
      SENTIMENTOR · AUTHENTICATION ENGINE
 ================================================== -->
 
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
 <!-- =================================================
@@ -6655,6 +6655,1685 @@ function syncMyRoomJourneys(){
   );
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   MY WEALTH · PDF GENERATOR
+===================================================== */
+
+function generateWealthPlanPDF(
+  plans = [],
+  download = true,
+  lang = "en",
+  preview = false
+){
+
+  const jsPDF = window.jspdf?.jsPDF;
+
+  if(!jsPDF){
+
+    console.error("jsPDF library not loaded");
+    return null;
+
+  }
+
+  if(!Array.isArray(plans) || !plans.length){
+
+    console.warn("No Wealth Plans selected");
+    return null;
+
+  }
+
+  const da = lang === "da";
+
+  const T = (en,dk) => da ? dk : en;
+
+  const pdf = new jsPDF({
+
+    orientation:"portrait",
+    unit:"mm",
+    format:"a4"
+
+  });
+
+
+  /* =====================================================
+     DOCUMENT GEOMETRY
+  ===================================================== */
+
+  const PAGE_W = 210;
+  const PAGE_H = 297;
+
+  const LEFT = 17;
+  const RIGHT = 193;
+
+  const CONTENT_W = RIGHT - LEFT;
+
+  const TOP = 43;
+  const BOTTOM = 273;
+
+/* =====================================================
+   NW-111 · INSTRUMENT DATABASE
+===================================================== */
+
+
+
+
+
+  /* =====================================================
+     MY WEALTH · DESIGN SYSTEM
+  ===================================================== */
+
+  const BLUE   = [78,121,189];
+  const ACTION = [40,100,173];
+  const NAVY   = [20,43,72];
+  const MUTED  = [82,102,125];
+
+  const GREY   = [233,237,243];
+  const BORDER = [203,212,224];
+
+  const GOLD   = [173,135,70];
+
+  const WAVE_1 = [214,227,246];
+  const WAVE_2 = [155,187,229];
+  const WAVE_3 = [111,155,212];
+
+
+  const timestamp = new Date();
+
+  const dateText = new Intl.DateTimeFormat(
+
+    da ? "da-DK" : "en-GB",
+
+    {
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    }
+
+  ).format(timestamp);
+
+
+  let y = TOP;
+
+
+  /* =====================================================
+     FORMAT HELPERS
+  ===================================================== */
+
+  const clean = value => String(value ?? "-")
+
+    .replace(/[–—]/g,"-")
+    .replace(/\u00a0/g," ");
+
+
+  function pct(value,digits = 2){
+
+    if(
+      value === null ||
+      value === undefined ||
+      value === "" ||
+      !Number.isFinite(Number(value))
+    ){
+
+      return "-";
+
+    }
+
+    return (
+
+      Number(value) * 100
+
+    ).toLocaleString(
+
+      da ? "da-DK" : "en-GB",
+
+      {
+        minimumFractionDigits:digits,
+        maximumFractionDigits:digits
+      }
+
+    ) + "%";
+
+  }
+
+
+  function isCustom(p){
+
+    return p.source === "custom";
+
+  }
+
+
+  /* =====================================================
+     NEPTOON BRAND
+  ===================================================== */
+
+  function drawBrand(x,y,scale = 1){
+
+    const r = 2.7 * scale;
+    const gap = 6.2 * scale;
+
+    pdf.setDrawColor(...BLUE);
+    pdf.setFillColor(...BLUE);
+
+    pdf.setLineWidth(.65 * scale);
+
+    pdf.circle(x,y,r,"S");
+
+    pdf.circle(
+      x+gap,y,r,"F"
+    );
+
+    pdf.circle(
+      x,y+gap,r,"S"
+    );
+
+    pdf.circle(
+      x+gap,y+gap,r,"S"
+    );
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(19 * scale);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      "NEPTOON",
+      x+12*scale,
+      y+1.5*scale
+    );
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9 * scale);
+
+    pdf.text(
+      "MY WEALTH",
+      x+12*scale,
+      y+6.5*scale
+    );
+
+  }
+
+
+  /* =====================================================
+     FRONT PAGE · BLUE WAVES
+  ===================================================== */
+
+  function drawWave(
+    startY,
+    control1Y,
+    control2Y,
+    endY,
+    color
+  ){
+
+    pdf.setFillColor(...color);
+
+    pdf.path([
+
+      {
+        op:"m",
+        c:[0,startY]
+      },
+
+      {
+        op:"c",
+        c:[
+          65,control1Y,
+          145,control2Y,
+          PAGE_W,endY
+        ]
+      },
+
+      {
+        op:"l",
+        c:[PAGE_W,PAGE_H]
+      },
+
+      {
+        op:"l",
+        c:[0,PAGE_H]
+      },
+
+      {
+        op:"h",
+        c:[]
+      }
+
+    ]);
+
+    pdf.fill();
+
+  }
+
+
+  /* =====================================================
+     FRONT PAGE
+  ===================================================== */
+
+  function drawCover(){
+
+    drawBrand(22,24,1.2);
+
+
+    // Editorial kicker
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+    pdf.setTextColor(...GOLD);
+
+    pdf.text(
+
+      T(
+        "YOUR MONEY. YOUR DECISIONS.",
+        "DIN FORMUE. DINE BESLUTNINGER."
+      ),
+
+      LEFT,
+      86
+
+    );
+
+
+    // Main title
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(43);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+
+      T(
+        "Wealth Plan",
+        "Din formueplan"
+      ),
+
+      LEFT,
+      111
+
+    );
+
+    pdf.text(
+
+      T(
+        "Summary.",
+        "og portefølje."
+      ),
+
+      LEFT,
+      130
+
+    );
+
+
+    // Blue accent line
+
+    pdf.setDrawColor(...BLUE);
+    pdf.setLineWidth(.9);
+
+    pdf.line(
+      LEFT,
+      143,
+      LEFT+28,
+      143
+    );
+
+
+    // Subtitle
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(11);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+
+      T(
+        "Your selected investment portfolios.",
+        "Dine valgte investeringsporteføljer."
+      ),
+
+      LEFT,
+      157
+
+    );
+
+    pdf.text(
+
+      T(
+        "Financial models and portfolio comparison.",
+        "Finansielle modeller og porteføljesammenligning."
+      ),
+
+      LEFT,
+      164
+
+    );
+
+
+    // Portfolio count
+
+    pdf.setFillColor(...GREY);
+
+    pdf.rect(
+      LEFT,
+      177,
+      78,
+      19,
+      "F"
+    );
+
+    pdf.setFontSize(8);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+
+      T(
+        "PORTFOLIOS INCLUDED",
+        "INKLUDEREDE PORTEFØLJER"
+      ),
+
+      LEFT+5,
+      183
+
+    );
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(20);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      String(plans.length),
+      LEFT+5,
+      192
+    );
+
+
+    // Date
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+      clean(dateText),
+      LEFT,
+      215
+    );
+
+
+    // Cover artwork
+
+    drawWave(
+      258,205,208,229,
+      WAVE_1
+    );
+
+    drawWave(
+      273,227,226,248,
+      WAVE_2
+    );
+
+    drawWave(
+      287,250,249,268,
+      WAVE_3
+    );
+
+
+    pdf.setFontSize(8);
+    pdf.setTextColor(255,255,255);
+
+    pdf.text(
+      "Powered by Neptoon Wealth",
+      LEFT,
+      287
+    );
+
+  }
+
+
+  /* =====================================================
+     INTERIOR HEADER
+  ===================================================== */
+
+  function drawHeader(){
+
+    pdf.setFillColor(...GREY);
+
+    pdf.rect(
+      0,0,
+      PAGE_W,30,
+      "F"
+    );
+
+    drawBrand(20,10,.85);
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(8);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+
+      T(
+        "WEALTH PLAN",
+        "FORMUEPLAN"
+      ),
+
+      RIGHT,
+      12,
+      {align:"right"}
+
+    );
+
+    pdf.text(
+
+      clean(dateText),
+
+      RIGHT,
+      18,
+      {align:"right"}
+
+    );
+
+    pdf.setDrawColor(...BLUE);
+    pdf.setLineWidth(.5);
+
+    pdf.line(
+      0,30,
+      PAGE_W,30
+    );
+
+  }
+
+
+
+  /* =====================================================
+     INTERIOR FOOTER
+  ===================================================== */
+
+  function drawFooter(page,pageCount){
+
+    pdf.setDrawColor(...BORDER);
+    pdf.setLineWidth(.25);
+
+    pdf.line(
+      LEFT,281,
+      RIGHT,281
+    );
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(7);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+
+      T(
+        "Educational financial modelling. Returns are not guaranteed.",
+        "Finansiel modellering til undervisningsbrug. Afkast er ikke garanteret."
+      ),
+
+      LEFT,
+      286
+
+    );
+
+    pdf.text(
+
+      `${page} / ${pageCount}`,
+
+      RIGHT,
+      286,
+      {align:"right"}
+
+    );
+
+  }
+
+
+  /* =====================================================
+     PAGE MANAGEMENT
+  ===================================================== */
+
+  function newPage(){
+
+    pdf.addPage();
+
+    drawHeader();
+
+    y = TOP;
+
+  }
+
+
+  function ensureSpace(height){
+
+    if(y+height > BOTTOM){
+
+      newPage();
+
+      return true;
+
+    }
+
+    return false;
+
+  }
+
+
+  /* =====================================================
+     TEXT HELPERS
+  ===================================================== */
+
+  function kicker(text){
+
+    ensureSpace(10);
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(8);
+    pdf.setTextColor(...ACTION);
+
+    pdf.text(
+      clean(text),
+      LEFT,y
+    );
+
+    y += 10;
+
+  }
+
+
+  function title(text,size = 26){
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(size);
+
+    const lines = pdf.splitTextToSize(
+      clean(text),
+      CONTENT_W
+    );
+
+    const lineHeight = size * .42;
+
+    ensureSpace(
+      lines.length * lineHeight + 5
+    );
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(size);
+    pdf.setTextColor(...NAVY);
+
+    lines.forEach(line => {
+
+      pdf.text(line,LEFT,y);
+
+      y += lineHeight;
+
+    });
+
+    y += 5;
+
+  }
+
+
+  function heading(text){
+
+    ensureSpace(16);
+
+    pdf.setFont("times","normal");
+    pdf.setFontSize(17);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      clean(text),
+      LEFT,y
+    );
+
+    y += 9;
+
+  }
+
+
+  function smallText(text){
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+
+    const lines = pdf.splitTextToSize(
+
+      clean(text),
+      CONTENT_W
+
+    );
+
+    lines.forEach(line => {
+
+      ensureSpace(5);
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(9);
+      pdf.setTextColor(...MUTED);
+
+      pdf.text(line,LEFT,y);
+
+      y += 5;
+
+    });
+
+  }
+
+
+  function divider(){
+
+    ensureSpace(8);
+
+    pdf.setDrawColor(...BORDER);
+    pdf.setLineWidth(.25);
+
+    pdf.line(
+      LEFT,y,
+      RIGHT,y
+    );
+
+    y += 8;
+
+  }
+
+
+  /* =====================================================
+     KEY FIGURE CARDS
+  ===================================================== */
+
+  function metricCards(k){
+
+    ensureSpace(34);
+
+    const cards = [
+
+      [
+        T("Net return p.a.","Nettoafkast p.a."),
+        pct(k.expRetNet)
+      ],
+
+      [
+        T("Volatility p.a.","Volatilitet p.a."),
+        pct(k.risk)
+      ],
+
+      [
+        T("Annual costs","Årlige omkostninger"),
+        pct(k.costs)
+      ]
+
+    ];
+
+    const gap = 3;
+
+    const w = (
+      CONTENT_W - gap*2
+    ) / 3;
+
+    cards.forEach(([label,value],i) => {
+
+      const x = LEFT+i*(w+gap);
+
+      pdf.setFillColor(...GREY);
+
+      pdf.rect(
+        x,y,w,27,"F"
+      );
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(8);
+      pdf.setTextColor(...MUTED);
+
+      pdf.text(
+        clean(label),
+        x+4,y+8
+      );
+
+      pdf.setFont("times","normal");
+      pdf.setFontSize(23);
+      pdf.setTextColor(...NAVY);
+
+      pdf.text(
+        clean(value),
+        x+4,y+20
+      );
+
+    });
+
+    y += 36;
+
+  }
+
+
+  /* =====================================================
+     METRIC ROW
+  ===================================================== */
+
+  function metricRow(label,value){
+
+    ensureSpace(10);
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+      clean(label),
+      LEFT,y+3
+    );
+
+    pdf.setFontSize(10);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      clean(value),
+      RIGHT,y+3,
+      {align:"right"}
+    );
+
+    pdf.setDrawColor(...BORDER);
+    pdf.setLineWidth(.2);
+
+    pdf.line(
+      LEFT,y+7,
+      RIGHT,y+7
+    );
+
+    y += 11;
+
+  }
+
+
+  /* =====================================================
+     PAGE 1 · COVER
+  ===================================================== */
+
+  drawCover();
+
+
+  /* =====================================================
+     PAGE 2 · PORTFOLIO COMPARISON
+  ===================================================== */
+
+  newPage();
+
+  kicker(
+    T("YOUR RESULTS","DINE RESULTATER")
+  );
+
+  title(
+    T(
+      "Portfolio comparison.",
+      "Porteføljesammenligning."
+    )
+  );
+
+  smallText(
+
+    T(
+      `${plans.length} selected investment portfolios.`,
+      `${plans.length} valgte investeringsporteføljer.`
+    )
+
+  );
+
+  y += 10;
+
+
+  /* =====================================================
+     COMPARISON TABLE HEADER
+  ===================================================== */
+
+  function comparisonHeader(){
+
+    pdf.setFillColor(...GREY);
+
+    pdf.rect(
+      LEFT,y,
+      CONTENT_W,11,
+      "F"
+    );
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(8);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      T("Portfolio","Portefølje"),
+      LEFT+3,y+7
+    );
+
+    pdf.text(
+      T("Net return","Nettoafkast"),
+      125,y+7,
+      {align:"right"}
+    );
+
+    pdf.text(
+      T("Risk","Risiko"),
+      156,y+7,
+      {align:"right"}
+    );
+
+    pdf.text(
+      T("Costs","Omkostn."),
+      RIGHT-3,y+7,
+      {align:"right"}
+    );
+
+    y += 13;
+
+  }
+
+
+  comparisonHeader();
+
+
+  plans.forEach(p => {
+
+    const k = p.objKeyFigures || {};
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+
+    const nameLines = pdf.splitTextToSize(
+
+      clean(p.modelLabel || "Portfolio"),
+      75
+
+    );
+
+    const rowH = Math.max(
+      17,
+      nameLines.length*4.5+10
+    );
+
+    if(ensureSpace(rowH+12)){
+
+      comparisonHeader();
+
+    }
+
+    if(isCustom(p)){
+
+      pdf.setFillColor(...GREY);
+
+      pdf.rect(
+        LEFT,y,
+        CONTENT_W,rowH,
+        "F"
+      );
+
+    }
+
+    pdf.setFont("helvetica","normal");
+    pdf.setFontSize(9);
+    pdf.setTextColor(...NAVY);
+
+    pdf.text(
+      nameLines,
+      LEFT+3,y+5
+    );
+
+    pdf.text(
+      pct(k.expRetNet),
+      125,y+5,
+      {align:"right"}
+    );
+
+    pdf.text(
+      pct(k.risk),
+      156,y+5,
+      {align:"right"}
+    );
+
+    pdf.text(
+      pct(k.costs),
+      RIGHT-3,y+5,
+      {align:"right"}
+    );
+
+
+    // Secondary provider label
+
+    pdf.setFontSize(7);
+    pdf.setTextColor(...MUTED);
+
+    pdf.text(
+
+      clean(
+        isCustom(p)
+
+          ? T(
+              "Customized portfolio",
+              "Personlig portefølje"
+            )
+
+          : p.issuerName || "-"
+      ),
+
+      LEFT+3,
+      y+5+nameLines.length*4.5
+
+    );
+
+    pdf.setDrawColor(...BORDER);
+    pdf.setLineWidth(.25);
+
+    pdf.line(
+      LEFT,y+rowH,
+      RIGHT,y+rowH
+    );
+
+    y += rowH+2;
+
+  });
+
+
+  y += 10;
+
+  smallText(
+
+    T(
+
+      "Expected returns and volatility are forward-looking model assumptions. Costs are annual estimates. Past performance is not a reliable indicator of future results.",
+
+      "Forventet afkast og volatilitet er fremadrettede modelforudsætninger. Omkostninger er årlige estimater. Historiske afkast er ikke en pålidelig indikator for fremtidige resultater."
+
+    )
+
+  );
+
+/* =====================================================
+   PREVIEW MODE · COVER + COMPARISON ONLY
+===================================================== */
+
+if(preview){
+
+  const pageCount =
+    pdf.internal.getNumberOfPages();
+
+  for(let i=2;i<=pageCount;i++){
+
+    pdf.setPage(i);
+
+    drawFooter(i,pageCount);
+
+  }
+
+  pdf.setPage(1);
+
+  pdf.setProperties({
+
+    title:T(
+      "Neptoon My Wealth - PDF Preview",
+      "Neptoon My Wealth - PDF Forhåndsvisning"
+    ),
+
+    author:"Neptoon Wealth",
+
+    creator:"Neptoon My Wealth"
+
+  });
+
+  console.log(
+    "MY WEALTH · PDF PREVIEW GENERATED",
+    {
+      portfolios:plans.length,
+      pages:pageCount
+    }
+  );
+
+  return pdf.output("arraybuffer");
+
+}
+
+  /* =====================================================
+     INDIVIDUAL PORTFOLIO PAGES
+  ===================================================== */
+
+  plans.forEach((p,index) => {
+
+    newPage();
+
+    const k = p.objKeyFigures || {};
+
+    const custom = isCustom(p);
+
+
+    kicker(
+
+      (
+        custom
+
+          ? T(
+              "CUSTOMIZED PORTFOLIO",
+              "PERSONLIG PORTEFØLJE"
+            )
+
+          : T(
+              "PROFESSIONAL WEALTH PLAN",
+              "PROFESSIONEL FORMUEPLAN"
+            )
+
+      ) + `  ${index+1} / ${plans.length}`
+
+    );
+
+
+    title(
+      p.modelLabel || "Portfolio"
+    );
+
+
+    if(custom){
+
+      smallText(
+
+        T(
+          "Created by you using Neptoon My Wealth.",
+          "Sammensat af dig med Neptoon My Wealth."
+        )
+
+      );
+
+    }else{
+
+      smallText(
+
+        `${p.issuerName || "-"}` +
+
+        (
+          p.modelNo != null
+
+            ? `  |  Model No. ${p.modelNo}`
+
+            : ""
+        )
+
+      );
+
+    }
+
+    y += 8;
+
+
+    /* =====================================
+       PRIMARY KEY FIGURES
+    ===================================== */
+
+    metricCards(k);
+
+
+    /* =====================================
+       ADDITIONAL KEY FIGURES
+    ===================================== */
+
+    metricRow(
+
+      T(
+        "Equity allocation",
+        "Aktieandel"
+      ),
+
+      pct(k.equityWeight,1)
+
+    );
+
+
+    metricRow(
+
+      T(
+        "Bond allocation",
+        "Obligationsandel"
+      ),
+
+      pct(k.bondsWeight,1)
+
+    );
+
+    y += 8;
+
+
+    /* =====================================
+       PORTFOLIO HOLDINGS
+    ===================================== */
+
+    const holdings =
+
+      Array.isArray(p.arrayHoldings)
+
+        ? p.arrayHoldings
+
+        : [];
+
+
+    ensureSpace(30);
+
+    heading(
+
+      T(
+        "Portfolio holdings",
+        "Porteføljens beholdninger"
+      )
+
+    );
+
+
+    function holdingsHeader(){
+
+      pdf.setFillColor(...GREY);
+
+      pdf.rect(
+        LEFT,y,
+        CONTENT_W,10,
+        "F"
+      );
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(8);
+      pdf.setTextColor(...NAVY);
+
+      pdf.text(
+        "Instrument",
+        LEFT+3,y+6.5
+      );
+
+      pdf.text(
+        "ISIN",
+        114,y+6.5
+      );
+
+      pdf.text(
+        "CCY",
+        164,y+6.5
+      );
+
+      pdf.text(
+
+        T("Weight","Vægt"),
+
+        RIGHT-3,y+6.5,
+        {align:"right"}
+
+      );
+
+      y += 12;
+
+    }
+
+
+    if(!holdings.length){
+
+      smallText(
+
+        T(
+          "No holdings available.",
+          "Ingen beholdninger tilgængelige."
+        )
+
+      );
+
+    }else{
+
+      holdingsHeader();
+
+    }
+
+
+    holdings.forEach(h => {
+
+
+      const name =
+
+        h.instrumentName ||
+        h.name ||
+        h.tickerExchange ||
+        "-";
+
+
+      const assetClass = da
+
+        ? h.classMajorTop
+
+        : h.class_major_top_eng;
+
+
+      // Secondary instrument metadata
+
+      const subMeta = [
+
+        assetClass,
+
+        h.instrumentType,
+
+        h.tickerExchange
+
+      ].filter(Boolean).join(" | ");
+
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(8.5);
+
+      const nameLines = pdf.splitTextToSize(
+
+        clean(name),
+        87
+
+      );
+
+
+      pdf.setFontSize(7);
+
+      const metaLines = subMeta
+
+        ? pdf.splitTextToSize(
+            clean(subMeta),87
+          )
+
+        : [];
+
+
+      const rowH = Math.max(
+
+        15,
+
+        nameLines.length*4 +
+
+        metaLines.length*3.5 +
+
+        6
+
+      );
+
+
+      if(ensureSpace(rowH+12)){
+
+        holdingsHeader();
+
+      }
+
+
+      // Instrument name
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(...NAVY);
+
+      pdf.text(
+
+        nameLines,
+        LEFT+3,y+4
+
+      );
+
+
+      // Instrument metadata
+
+      if(metaLines.length){
+
+        pdf.setFontSize(7);
+        pdf.setTextColor(...MUTED);
+
+        pdf.text(
+
+          metaLines,
+
+          LEFT+3,
+
+          y+4+nameLines.length*4
+
+        );
+
+      }
+
+
+      // ISIN / Currency / Weight
+
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(...NAVY);
+
+      pdf.text(
+        clean(h.isin || "-"),
+        114,y+4
+      );
+
+      pdf.text(
+        clean(h.ccy || "-"),
+        164,y+4
+      );
+
+      pdf.text(
+
+        pct(h.weight,1),
+
+        RIGHT-3,y+4,
+        {align:"right"}
+
+      );
+
+
+      pdf.setDrawColor(...BORDER);
+      pdf.setLineWidth(.2);
+
+      pdf.line(
+
+        LEFT,y+rowH,
+
+        RIGHT,y+rowH
+
+      );
+
+      y += rowH+2;
+
+    });
+
+
+    /* =====================================
+       TOTAL ALLOCATION
+    ===================================== */
+
+    if(holdings.length){
+
+      ensureSpace(20);
+
+      const totalWeight = holdings.reduce(
+
+        (sum,h) =>
+
+          sum+(Number(h.weight) || 0),
+
+        0
+
+      );
+
+      pdf.setFillColor(...GREY);
+
+      pdf.rect(
+
+        LEFT,y,
+        CONTENT_W,12,
+        "F"
+
+      );
+
+      pdf.setFont("helvetica","normal");
+      pdf.setFontSize(9);
+      pdf.setTextColor(...NAVY);
+
+      pdf.text(
+
+        T(
+          "TOTAL ALLOCATION",
+          "SAMLET ALLOKERING"
+        ),
+
+        LEFT+3,y+7.5
+
+      );
+
+      pdf.text(
+
+        pct(totalWeight,1),
+
+        RIGHT-3,y+7.5,
+        {align:"right"}
+
+      );
+
+      y += 22;
+
+    }
+
+
+    /* =====================================
+       PORTFOLIO STRATEGY
+    ===================================== */
+
+    const description = da
+
+      ? p.descriptionLong_da
+
+      : p.descriptionLong_en;
+
+
+    if(description){
+
+      ensureSpace(30);
+
+      heading(
+
+        T(
+          "Portfolio strategy",
+          "Porteføljestrategi"
+        )
+
+      );
+
+      const intro = String(description)
+
+        .split(/\n\s*\n/)[0]
+
+        .trim();
+
+      smallText(
+  String(description).trim()
+);
+
+    }
+
+  });
+
+
+  /* =====================================================
+     ADD INTERIOR FOOTERS
+  ===================================================== */
+
+  const pageCount =
+
+    pdf.internal.getNumberOfPages();
+
+
+  // Cover page has its own footer.
+
+  for(let i=2;i<=pageCount;i++){
+
+    pdf.setPage(i);
+
+    drawFooter(i,pageCount);
+
+  }
+
+  pdf.setPage(1);
+
+
+  /* =====================================================
+     DOCUMENT METADATA
+  ===================================================== */
+
+  pdf.setProperties({
+
+    title:T(
+      "Neptoon My Wealth - Wealth Plan Summary",
+      "Neptoon My Wealth - Formueplan"
+    ),
+
+    author:"Neptoon Wealth",
+
+    subject:"Investment portfolio comparison",
+
+    creator:"Neptoon My Wealth"
+
+  });
+
+
+  /* =====================================================
+     OUTPUT
+  ===================================================== */
+
+  const dateFile =
+
+    timestamp.toISOString().slice(0,10);
+
+
+  console.log(
+
+    "MY WEALTH · PDF GENERATED",
+
+    {
+
+      portfolios:plans.length,
+
+      pages:pageCount,
+
+      customized:plans.filter(isCustom).length
+
+    }
+
+  );
+
+
+  if(download){
+
+    pdf.save(
+
+      `Neptoon-Wealth-Plan-${dateFile}.pdf`
+
+    );
+
+    return;
+
+  }
+
+
+  return pdf.output("datauristring")
+
+    .split(",")[1];
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* =====================================================
    MY ROOM · REFRESH FROM DATABASE
