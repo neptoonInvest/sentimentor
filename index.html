@@ -3598,6 +3598,71 @@ body {
   text-decoration:underline;
 }
 
+/* =====================================================
+   MY PORTFOLIO · TARGET & ACTIVATION UX
+===================================================== */
+
+/* TARGET NAV */
+
+#mp-target-value {
+  font-size:18px !important;
+  font-weight:500 !important;
+  color:#4E79BD !important;
+  line-height:1.2 !important;
+}
+
+
+/* PORTFOLIO NAME FIELD */
+
+.mp-name-field {
+  margin-bottom:8px !important;
+  padding-bottom:0 !important;
+}
+
+#mp-portfolio-name {
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 10px !important;
+  margin-bottom:0 !important;
+  font-size:12px !important;
+  box-sizing:border-box !important;
+}
+
+
+/* ACTIVATE MONITORING BUTTON */
+
+#mp-send {
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 12px !important;
+  margin-top:0 !important;
+  font-size:11px !important;
+  font-weight:500 !important;
+  box-sizing:border-box !important;
+}
+/* =====================================================
+   SENTIMENTOR · CHART NAV READOUT
+===================================================== */
+
+[id^="read-"] {
+  display:block !important;
+  text-align:left !important;
+  font-size:11px;
+  line-height:1.6;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  margin:6px 0 8px;
+}
+
+[id^="read-"] > span {
+  display:inline !important;
+}
+
+[id^="read-"] b {
+  font-weight:500;
+}
+
+
 </style>
 
 
@@ -4807,12 +4872,6 @@ body {
 
   <div class="mp-name-field">
 
-    <label
-      for="mp-portfolio-name"
-      data-lang="mpPortfolioName"
-    >
-      Portfolio name
-    </label>
 
     <input
       id="mp-portfolio-name"
@@ -6614,19 +6673,63 @@ ctx.fillStyle = '#A84B43';
      NAV READOUT
   --------------------------------------------------- */
 
-  $('read-' + id).innerHTML = `
+/* ---------------------------------------------------
+   NAV READOUT
+--------------------------------------------------- */
 
-    <span>
-      ${esc(r.date)} ·
-      <b>${fmt(r.navEUR)}</b>
-      ${r.indicative ? ' · ' + esc(t('indicative')) : ''}
-    </span>
+let dateLabel = r.date.split("-").reverse().join("-");
+
+
+/* LATEST MARKET UPDATE */
+
+if(r.indicative && SM_STATE.marketPulse?.updatedAt){
+
+  const stamp = new Date(
+    SM_STATE.marketPulse.updatedAt
+  );
+
+  if(Number.isFinite(stamp.getTime())){
+
+    const time = stamp.toLocaleTimeString("en-GB",{
+
+      hour:"2-digit",
+      minute:"2-digit",
+      hour12:false,
+      timeZone:"Europe/Copenhagen"
+
+    }).replace(":",".");
+
+    dateLabel +=
+      (LANG === "da" ? " kl. " : " at ") + time;
+
+  }
+
+}
+
+
+/* RENDER READOUT */
+
+$('read-' + id).innerHTML = `
+
+  <span style="font-size:11px;line-height:1.6;">
+
+    ${esc(dateLabel)}
+
+    · NAV:
+
+    <b style="color:#4E79BD;font-weight:500;">
+      ${fmt(r.navEUR)}
+    </b>
+
+    · ${LANG === "da" ? "Afkast" : "Return"}:
 
     <b class="${cls(r.navEUR / 100 - 1)}">
       ${pct(r.navEUR / 100 - 1)}
     </b>
 
-  `;
+  </span>
+
+`;
 
 }
 
