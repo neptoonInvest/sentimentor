@@ -6244,11 +6244,8 @@ function mrJourneyHTML(journey){
 
   const id = journey.id;
 
-const displayNo = String(
-
-  MR_STATE.journeys.findIndex(j => j.id === id) + 1
-
-).padStart(2,"0");
+const displayNo =
+  MR_STATE.journeys.findIndex(j => j.id === id) + 1;
 
   const reached =
     journey.isTargetReached;
@@ -6300,7 +6297,7 @@ class="mr-journey
         <div class="grow">
 
 <div class="mr-journey-no">
-  ${LANG === "da" ? "Portefølje" : "Portfolio"} ${index + 1}
+  ${LANG === "da" ? "Portefølje" : "Portfolio"} ${displayNo}
 </div>
 
           <h3 class="mr-journey-name">
