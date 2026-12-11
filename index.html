@@ -3480,6 +3480,124 @@ header.sm-header {
   line-height:1.2 !important;
 }
 
+
+/* =====================================================
+   SENTIMENTOR · VIEWPORT LOCK & TICKER ALIGNMENT
+===================================================== */
+
+/* HORIZONTAL VIEWPORT LOCK */
+
+html,
+body {
+  max-width:100%;
+  overflow-x:hidden !important;
+}
+
+#app {
+  width:100%;
+  max-width:100%;
+  overflow-x:clip !important;
+  box-sizing:border-box;
+}
+
+
+/* ROLLING TICKER */
+
+#st-ticker {
+  margin-left:auto !important;
+  margin-right:auto !important;
+  overflow:hidden !important;
+  box-sizing:border-box;
+}
+
+
+/* DESKTOP ALIGNMENT */
+
+@media (min-width:768px){
+
+  #st-ticker {
+    width:calc(100% - 40px) !important;
+    max-width:720px !important;
+  }
+
+}
+
+
+/* MOBILE CONTAINMENT */
+
+@media (max-width:767px){
+
+  #st-ticker {
+    max-width:100% !important;
+  }
+
+}
+
+/* =====================================================
+   NEPTOON · GLOBAL APPLICATION FOOTER
+===================================================== */
+
+.app-footer {
+  width:100%;
+  max-width:760px;
+  margin:30px auto 0;
+  padding:20px 20px 90px;
+  box-sizing:border-box;
+  color:#72849A;
+}
+
+.app-footer-inner {
+  border-top:1px solid #C8D1DC;
+  padding-top:18px;
+}
+
+.app-footer-brand {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.app-footer-brand strong {
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.5px;
+}
+
+.app-footer-brand span {
+  font-size:10px;
+}
+
+.app-footer-disclaimer {
+  font-size:10px;
+  line-height:1.65;
+  margin:16px 0;
+}
+
+.app-footer-bottom {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:9px;
+}
+
+.app-footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+
+.app-footer-links a {
+  color:#4E79BD;
+  text-decoration:none;
+}
+
+.app-footer-links a:hover {
+  text-decoration:underline;
+}
+
 </style>
 
 
@@ -5120,6 +5238,93 @@ header.sm-header {
 
 </nav>
 
+<!-- =========================================
+     NEPTOON · GLOBAL APPLICATION FOOTER
+========================================= -->
+
+<footer class="app-footer">
+
+  <div class="app-footer-inner">
+
+    <!-- BRAND -->
+
+    <div class="app-footer-brand">
+
+      <strong>NEPTOON WEALTH</strong>
+
+      <span data-lang="footerTagline">
+        Financial modelling & investment analytics
+      </span>
+
+    </div>
+
+
+    <!-- DISCLAIMER -->
+
+<p
+  class="app-footer-disclaimer"
+  data-lang="footerDisclaimer"
+>
+  SentiMentor is a free educational and analytical tool.
+  Portfolio models, indicative valuations, expected returns
+  and risk estimates are illustrative.
+  Historical performance does not predict future returns.
+  Market data and notifications may be delayed.
+  The information does not constitute personal
+  investment advice.
+</p>
+
+
+    <!-- BOTTOM LINE -->
+
+    <div class="app-footer-bottom">
+
+      <span class="app-footer-copyright">
+        © 2026 NEPTOON WEALTH
+      </span>
+
+      <div class="app-footer-links">
+
+        <a
+          href="#how-it-works"
+          id="footer-how-it-works"
+          data-go="how-it-works"
+          data-lang="footerHowItWorks"
+        >
+          How it works
+        </a>
+
+        <span class="app-footer-separator">·</span>
+
+        <a
+          href="https://www.neptoonwealth.com/disclaimers"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-lang="footerDisclaimers"
+        >
+          Disclaimers
+        </a>
+
+        <span class="app-footer-separator">·</span>
+
+        <a
+          href="https://www.neptoonwealth.com/investment-methodology"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-lang="footerMethodology"
+        >
+          Investment Methodology
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
 </div>
 
 <!-- =================================================
@@ -6288,10 +6493,9 @@ if(journeyStart){
 
     ctx.save();
 
-    ctx.strokeStyle = '#4E79BD';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4,4]);
-
+ctx.strokeStyle = '#A84B43';
+ctx.lineWidth = 1;
+ctx.setLineDash([]);
     ctx.beginPath();
     ctx.moveTo(sx,pad.t);
     ctx.lineTo(sx,H-pad.b);
@@ -6299,7 +6503,7 @@ if(journeyStart){
 
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#4E79BD';
+ctx.fillStyle = '#A84B43';
     ctx.font = '9px system-ui';
 
     ctx.textAlign =
@@ -8869,7 +9073,24 @@ function mrJourneyDetailHTML(journey){
 
           <span>
             ${esc(t("mrSince"))}
-            ${esc(journey.createdAt)}
+           
+${esc(
+  new Date(journey.createdAt).toLocaleString(
+    LANG === "da" ? "da-DK" : "en-GB",
+    {
+      day:"2-digit",
+      month:"2-digit",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit",
+      timeZone:"Europe/Copenhagen"
+    }
+  )
+)}
+
+
+
+
           </span>
 
           <span>EUR NAV</span>
@@ -13627,6 +13848,10 @@ for(const event of ['touchend','touchcancel']) $('st-ticker').addEventListener(e
    SENTIMENTOR · APPLICATION INITIALIZATION
 ===================================================== */
 
+/* =====================================================
+   SENTIMENTOR · INTELLIGENT APPLICATION INITIALIZATION
+===================================================== */
+
 async function init(){
 
   applyLang();
@@ -13636,9 +13861,41 @@ async function init(){
   $("loading").textContent = t("loading");
 
 
-  try {
+  /* =================================================
+     DETECT ENTRY ROUTE
+  ================================================= */
 
-    /* INITIALIZE BOTH ENGINES IN PARALLEL */
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const directMyRoom =
+    params.get("page") === "myroom";
+
+
+  /* =================================================
+     DETECT RETURNING VISITOR
+  ================================================= */
+
+  let returningVisitor = false;
+
+  try{
+
+    returningVisitor =
+      localStorage.getItem("sm-visited") === "true";
+
+  }catch{}
+
+
+  const startedAt = Date.now();
+
+
+  try{
+
+
+    /* ===============================================
+       INITIALIZE BOTH ENGINES IN PARALLEL
+    =============================================== */
 
     const [ok, authOK] = await Promise.all([
 
@@ -13653,14 +13910,14 @@ async function init(){
 
         return false;
 
-      }),
-
-      new Promise(r => setTimeout(r,1100))
+      })
 
     ]);
 
 
-    /* FINANCIAL ENGINE VALIDATION */
+    /* ===============================================
+       FINANCIAL ENGINE VALIDATION
+    =============================================== */
 
     if(!ok){
 
@@ -13671,41 +13928,161 @@ async function init(){
     }
 
 
-    /* AUTHENTICATION STATUS */
-
-    console.log(
-
-      "SENTIMENTOR · MEMBERSHIP STATUS",
-
-      {
-        authReady:authOK,
-        isMember:isMember()
-      }
-
-    );
-
-
-    /* INITIALIZE MY PORTFOLIO */
+    /* ===============================================
+       INITIALIZE MY PORTFOLIO
+    =============================================== */
 
     await initMyPortfolio();
-bindAuthPanel();
+
+    bindAuthPanel();
 
 
-    /* SHOW APPLICATION */
+    /* ===============================================
+       PRELOAD MEMBER JOURNEYS
+    =============================================== */
+
+    let hasActiveMonitoring = false;
+
+    if(isMember()){
+
+      try{
+
+        const loaded = await loadJourneys();
+
+        if(loaded && isMember()){
+
+          syncMyRoomJourneys();
+
+          hasActiveMonitoring =
+            MR_STATE.journeys.some(
+              j => j.isMonitoringActive
+            );
+
+        }
+
+      }catch(error){
+
+        console.warn(
+
+          "SENTIMENTOR · JOURNEY PRELOAD FAILED",
+
+          error
+
+        );
+
+      }
+
+    }
+
+
+    /* ===============================================
+       INTELLIGENT LANDING PAGE
+    =============================================== */
+
+    if(directMyRoom){
+
+      UI.page = 5;
+
+    }else if(isMember() && hasActiveMonitoring){
+
+      UI.page = 5;
+
+    }else{
+
+      UI.page = 1;
+
+    }
+
+
+    /* ===============================================
+       FIRST VISIT SPLASH ONLY
+    =============================================== */
+
+    if(
+      !returningVisitor &&
+      !isMember() &&
+      !directMyRoom
+    ){
+
+      const remaining =
+        Math.max(0,1100 - (Date.now() - startedAt));
+
+      if(remaining > 0){
+
+        await new Promise(
+          resolve => setTimeout(resolve,remaining)
+        );
+
+      }
+
+    }
+
+
+    /* ===============================================
+       SHOW APPLICATION
+    =============================================== */
 
     $("app").hidden = false;
 
     $("splash").hidden = true;
 
 
-    /* MARKET STATUS */
-
-renderMarketStatus();
-
-
-    /* RENDER APPLICATION */
+    renderMarketStatus();
 
     render();
+
+    window.scrollTo(0,0);
+
+
+    /* ===============================================
+       EMAIL LINK · AUTHENTICATION REQUIRED
+    =============================================== */
+
+    if(directMyRoom && !isMember()){
+
+      openAuthPanel();
+
+    }
+
+
+    /* ===============================================
+       REGISTER SUCCESSFUL VISIT
+    =============================================== */
+
+    try{
+
+      localStorage.setItem("sm-visited","true");
+
+    }catch{}
+
+
+    /* ===============================================
+       INITIALIZATION DIAGNOSTICS
+    =============================================== */
+
+    console.log(
+
+      "SENTIMENTOR · SMART INIT",
+
+      {
+
+        authReady:authOK,
+
+        isMember:isMember(),
+
+        returningVisitor,
+
+        directMyRoom,
+
+        hasActiveMonitoring,
+
+        landingPage:UI.page,
+
+        elapsedMs:Date.now() - startedAt
+
+      }
+
+    );
 
 
   }catch(e){
