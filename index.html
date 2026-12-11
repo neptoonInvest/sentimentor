@@ -3090,6 +3090,76 @@ header.sm-header {
   font-weight: 400 !important;
 }
 
+/* =====================================================
+   LONG TERM · EMAIL DELIVERY
+===================================================== */
+
+#lt-email-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#lt-email {
+  width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 1px solid #D0D8E3;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  outline: none;
+}
+
+#lt-email:focus {
+  border-color: #4E79BD;
+}
+
+#lt-send {
+  width: 100%;
+  min-height: 36px;
+  border-radius: 0;
+}
+
+#lt-status {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* =====================================================
+   LONG TERM · EMAIL DELIVERY STATES
+===================================================== */
+
+#lt-send.lt-sending {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#lt-send.lt-success {
+  background: #47855C !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#lt-send.lt-error {
+  background: #A84B43 !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#lt-status.email-success {
+  color: #47855C;
+}
+
+#lt-status.email-error {
+  color: #A84B43;
+}
+
 </style>
 
 
@@ -3887,23 +3957,39 @@ header.sm-header {
 
   <!-- REPORT DELIVERY -->
 
-  <div class="lt-delivery">
 
-    <div class="row between">
+<!-- REPORT DELIVERY -->
 
-      <small
-        class="muted"
-        data-lang="ltSelected"
-      >
-        Selected portfolios
-      </small>
+<div class="lt-delivery">
 
-      <strong id="lt-count">0</strong>
+  <div class="row between">
 
-    </div>
+    <small
+      class="muted"
+      data-lang="ltSelected"
+    >
+      Selected portfolios
+    </small>
+
+    <strong id="lt-count">0</strong>
+
+  </div>
+
+
+  <form id="lt-email-form">
+
+    <input
+      type="email"
+      id="lt-email"
+      name="email"
+      autocomplete="email"
+      placeholder="Your email address"
+      data-lang-placeholder="ltEmailPlaceholder"
+      required
+    />
 
     <button
-      type="button"
+      type="submit"
       id="lt-send"
       class="primary"
       data-lang="ltSend"
@@ -3912,21 +3998,25 @@ header.sm-header {
       GET FREE WEALTH REPORT
     </button>
 
-    <div
-      id="lt-status"
-      class="notice"
-      aria-live="polite"
-      hidden
-    ></div>
+  </form>
 
-    <p
-      class="notice center"
-      data-lang="ltFree"
-    >
-      Free. No investment obligation.
-    </p>
 
-  </div>
+  <div
+    id="lt-status"
+    class="notice"
+    aria-live="polite"
+    hidden
+  ></div>
+
+  <p
+    class="notice center"
+    data-lang="ltFree"
+  >
+    Free. No investment obligation.
+  </p>
+
+</div>
+
 
 </section>
 
@@ -5200,6 +5290,11 @@ authExpiry: "Your code is valid for 10 minutes.",
 authMemberTitle: "Welcome, member",
 
 authMemberSub: "Your membership is active.",
+ltEmailPlaceholder: "Your email address",
+ltSend: "GET FREE WEALTH REPORT",
+ltSending: "GENERATING WEALTH REPORT...",
+ltSent: "Your wealth report has been sent to your email.",
+ltSendError: "Unable to send your report. Please try again.",
 
 authMembership: "Membership",
 
@@ -5554,6 +5649,12 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
     fromCurrent: 'Fra aktuel NAV',
 
     targetLabel: 'Ønsket NAV',
+
+ltEmailPlaceholder: "Din e-mailadresse",
+ltSend: "MODTAG GRATIS FORMUERAPPORT",
+ltSending: "GENERERER FORMUERAPPORT...",
+ltSent: "Din formuerapport er sendt til din e-mail.",
+ltSendError: "Rapporten kunne ikke sendes. Prøv igen.",
 
 
     /* -------------------------------------------------
@@ -8349,6 +8450,14 @@ function bindTarget(id, h, b = [], context = null){
    LONG TERM · PORTFOLIO RENDERER
 ===================================================== */
 
+const LT_SELECTION = new Set();
+let LT_EMAIL_BUSY = false;
+
+
+/* =====================================================
+   LONG TERM · PORTFOLIO RENDERER
+===================================================== */
+
 function renderLTPortfolios(){
 
   const container = $("lt-portfolios");
@@ -8359,22 +8468,24 @@ function renderLTPortfolios(){
 
     container.innerHTML = "";
 
+    updateLTSelection();
+
     return;
 
   }
 
 
   /* ---------------------------------------------------
-     TEMPORARY MODEL SELECTION
+     CURATED MODEL SELECTION
   --------------------------------------------------- */
 
- const modelNos = LT_MODELS[UI.side] || [];
+  const modelNos = LT_MODELS[UI.side] || [];
 
-const portfolios = modelNos
+  const portfolios = modelNos
 
-  .map(modelNo => LT_STATE.byModelNo.get(modelNo))
+    .map(modelNo => LT_STATE.byModelNo.get(modelNo))
 
-  .filter(Boolean);
+    .filter(Boolean);
 
 
   /* ---------------------------------------------------
@@ -8388,6 +8499,7 @@ const portfolios = modelNos
       <input
         type="checkbox"
         data-lt-model="${Number(p.modelNo)}"
+        ${LT_SELECTION.has(Number(p.modelNo)) ? "checked" : ""}
       />
 
       <div class="lt-portfolio-name">
@@ -8406,9 +8518,418 @@ const portfolios = modelNos
 
   `).join("");
 
+
+  /* ---------------------------------------------------
+     BIND SELECTION
+  --------------------------------------------------- */
+
+  container.querySelectorAll("[data-lt-model]")
+
+    .forEach(input => {
+
+      input.addEventListener("change", () => {
+
+        const modelNo = Number(input.dataset.ltModel);
+
+        if(input.checked){
+
+          LT_SELECTION.add(modelNo);
+
+        } else {
+
+          LT_SELECTION.delete(modelNo);
+
+        }
+
+        updateLTSelection();
+
+      });
+
+    });
+
+
+  updateLTSelection();
+
 }
 
+/* =====================================================
+   LONG TERM · SELECTION CONTROLLER
+===================================================== */
+function updateLTSelection(){
 
+  const count = $("lt-count");
+
+  const button = $("lt-send");
+
+  const n = LT_SELECTION.size;
+
+  if(count){
+
+    count.textContent = n;
+
+  }
+
+  if(button){
+
+    button.disabled =
+
+      !LT_STATE.loaded ||
+
+      n === 0 ||
+
+      LT_EMAIL_BUSY;
+
+  }
+
+}
+
+/* =====================================================
+   SENTIMENTOR · LONG TERM · SUPABASE PDF EMAIL DELIVERY
+===================================================== */
+
+function bindLTWealthPlanEmail(){
+
+  const form = $("lt-email-form");
+
+  const emailInput = $("lt-email");
+
+  const status = $("lt-status");
+
+  const button = $("lt-send");
+
+
+  if(!form || !emailInput || !button || !status){
+
+    console.error(
+      "SENTIMENTOR · LT EMAIL ELEMENTS MISSING"
+    );
+
+    return;
+
+  }
+
+
+  /* PREVENT DUPLICATE BINDINGS */
+
+  if(form.dataset.emailBound === "true") return;
+
+  form.dataset.emailBound = "true";
+
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if(LT_EMAIL_BUSY || button.disabled) return;
+
+    if(!form.reportValidity()) return;
+
+
+    const lang = LANG === "da" ? "da" : "en";
+
+    const da = lang === "da";
+
+    const email = emailInput.value.trim();
+
+    const plans = getLTWealthPlanBasket();
+
+    let success = false;
+
+
+    if(!plans.length) return;
+
+
+    /* ==========================================
+       1 · SENDING STATE
+    ========================================== */
+
+    LT_EMAIL_BUSY = true;
+
+    updateLTSelection();
+
+    emailInput.disabled = true;
+
+    button.textContent =
+
+      da
+        ? "KLARGØR FORMUERAPPORT..."
+        : "PREPARING WEALTH REPORT...";
+
+    button.classList.add("lt-sending");
+
+    status.hidden = false;
+
+    status.classList.remove(
+      "email-success",
+      "email-error"
+    );
+
+    status.textContent =
+
+      da
+        ? "Din PDF bliver klargjort."
+        : "Preparing your PDF.";
+
+
+    try{
+
+
+      /* ALLOW BROWSER TO PAINT */
+
+      await new Promise(resolve =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(resolve)
+        )
+      );
+
+
+      /* ==========================================
+         2 · GENERATE COMPLETE PDF
+      ========================================== */
+
+      const pdfBase64 = await generateWealthPlanPDF(
+
+        plans,
+
+        false,
+
+        lang,
+
+        false
+
+      );
+
+
+      if(!pdfBase64){
+
+        throw new Error("PDF generation failed");
+
+      }
+
+
+      console.log(
+
+        "SENTIMENTOR · LT PDF GENERATED",
+
+        {
+
+          portfolios: plans.length,
+
+          base64Length: pdfBase64.length
+
+        }
+
+      );
+
+
+      /* ==========================================
+         3 · SEND VIA SUPABASE
+      ========================================== */
+
+      button.textContent =
+
+        da
+          ? "SENDER FORMUERAPPORT..."
+          : "SENDING WEALTH REPORT...";
+
+
+      status.textContent =
+
+        da
+          ? "Sender din formuerapport."
+          : "Delivering your wealth report.";
+
+
+      const response = await fetch(
+
+        "https://qwrztkweyxoivzwqwaki.supabase.co/functions/v1/send-wealth-plan",
+
+        {
+
+          method: "POST",
+
+          headers: {
+
+            "Content-Type": "application/json"
+
+          },
+
+          body: JSON.stringify({
+
+            email,
+
+            language: lang,
+
+            pdfBase64
+
+          })
+
+        }
+
+      );
+
+
+      const raw = await response.text();
+
+      let result;
+
+
+      try{
+
+        result = JSON.parse(raw);
+
+      }catch{
+
+        throw new Error(
+          `Invalid server response (${response.status})`
+        );
+
+      }
+
+
+      if(!response.ok || !result?.success){
+
+        throw new Error(
+
+          result?.error ||
+
+          "Email delivery failed"
+
+        );
+
+      }
+
+
+      /* ==========================================
+         4 · SUCCESS STATE
+      ========================================== */
+
+      success = true;
+
+
+      button.textContent =
+
+        da
+          ? "✓ FORMUERAPPORT SENDT"
+          : "✓ WEALTH REPORT SENT";
+
+
+      status.textContent =
+
+        da
+          ? "Din formuerapport er sendt til din e-mail."
+          : "Your wealth report has been sent to your email.";
+
+
+      emailInput.value = "";
+
+
+    }catch(error){
+
+
+      /* ==========================================
+         5 · ERROR STATE
+      ========================================== */
+
+      console.error(
+
+        "SENTIMENTOR · LT EMAIL ERROR",
+
+        error
+
+      );
+
+
+      button.textContent =
+
+        da
+          ? "KUNNE IKKE SENDE"
+          : "COULD NOT SEND";
+
+
+      status.textContent =
+
+        da
+          ? "Rapporten kunne ikke sendes. Prøv igen."
+          : "Unable to send your report. Please try again.";
+
+
+    }finally{
+
+
+      /* ==========================================
+         6 · RESTORE BUTTON
+      ========================================== */
+
+      button.classList.remove("lt-sending");
+
+
+      button.classList.add(
+
+        success
+
+          ? "lt-success"
+
+          : "lt-error"
+
+      );
+
+
+      status.classList.toggle(
+        "email-success",
+        success
+      );
+
+      status.classList.toggle(
+        "email-error",
+        !success
+      );
+
+
+      await new Promise(resolve =>
+        setTimeout(resolve,3000)
+      );
+
+
+      button.classList.remove(
+
+        "lt-success",
+
+        "lt-error"
+
+      );
+
+
+      LT_EMAIL_BUSY = false;
+
+      emailInput.disabled = false;
+
+      button.textContent = t("ltSend");
+
+      updateLTSelection();
+
+
+    }
+
+  });
+
+}
+
+/* =====================================================
+   LONG TERM · WEALTH PLAN BASKET
+===================================================== */
+
+function getLTWealthPlanBasket(){
+
+  return Array.from(LT_SELECTION)
+
+    .map(modelNo => LT_STATE.byModelNo.get(modelNo))
+
+    .filter(Boolean)
+
+    .sort((a,b) => Number(a.modelNo) - Number(b.modelNo));
+
+}
 function renderWelcome(){
 
   const ids = Array.from(
@@ -10943,6 +11464,7 @@ window.addEventListener(
    START SENTIMENTOR
 ===================================================== */
 loadLTPortfolios();
+bindLTWealthPlanEmail();
 init();
 
 
