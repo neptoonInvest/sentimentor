@@ -3447,6 +3447,39 @@ header.sm-header {
 
 }
 
+/* =====================================================
+   MY ROOM · COMPACT BUTTONS & TARGET EDITOR
+===================================================== */
+
+/* FILTER BUTTONS */
+
+#page5 button[data-mr-filter] {
+  height:26px !important;
+  min-height:26px !important;
+  padding:0 8px !important;
+  box-sizing:border-box !important;
+}
+
+
+/* JOURNEY & TARGET ACTION BUTTONS */
+
+#page5 .mr-actions button {
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 10px !important;
+  box-sizing:border-box !important;
+}
+
+
+/* MODIFY TARGET · NAV READOUT */
+
+#page5 [id^="mr-modify-nav-"] {
+  font-size:18px !important;
+  font-weight:500 !important;
+  color:#4E79BD !important;
+  line-height:1.2 !important;
+}
+
 </style>
 
 
@@ -6067,7 +6100,94 @@ function holdingHTML(h,extra=''){const meta=[h.country,h.sector_eng||h.sector].f
 
 function chartHTML(id){return `<div class="row between chart-readout" id="read-${id}"></div><canvas id="chart-${id}" aria-label="NAV history"></canvas><div class="row between"><small>${tr('base')}</small><small>${tr('accumulated')}</small></div>`;}
 
-function drawChart(id,h,target=null,benchmark=[]){const canvas=$('chart-'+id);if(!canvas||!h.length)return;const w=canvas.clientWidth,H=canvas.clientHeight;if(!w||!H)return;const dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const pad={l:42,r:12,t:12,b:24};const vals=[...h,...benchmark].map(r=>r.navEUR).filter(Number.isFinite);if(Number.isFinite(target))vals.push(target);let lo=Math.min(100,...vals),hi=Math.max(100,...vals);const spread=Math.max(10,hi-lo);lo=Math.max(0,lo-spread*.08);hi+=spread*.08;const start=Date.parse(h[0].date),end=Date.parse(h.at(-1).date);const x=r=>pad.l+(Date.parse(r.date)-start)/Math.max(1,end-start)*(w-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
+function drawChart(
+  id,
+  h,
+  target = null,
+  benchmark = [],
+  journeyStart = null
+){
+
+  const canvas = $('chart-' + id);
+
+  if(!canvas || !h.length) return;
+
+
+  const w = canvas.clientWidth;
+  const H = canvas.clientHeight;
+
+  if(!w || !H) return;
+
+
+  const dpr = devicePixelRatio || 1;
+
+  canvas.width = w * dpr;
+  canvas.height = H * dpr;
+
+
+  const ctx = canvas.getContext('2d');
+
+  ctx.scale(dpr,dpr);
+
+
+  const pad = {
+
+    l:42,
+    r:12,
+    t:12,
+    b:24
+
+  };
+
+
+  const vals = [...h,...benchmark]
+
+    .map(r => r.navEUR)
+
+    .filter(Number.isFinite);
+
+
+  if(Number.isFinite(target)){
+
+    vals.push(target);
+
+  }
+
+
+  let lo = Math.min(100,...vals);
+  let hi = Math.max(100,...vals);
+
+
+  const spread = Math.max(10,hi-lo);
+
+  lo = Math.max(0,lo-spread*.08);
+
+  hi += spread*.08;
+
+
+  const start = Date.parse(h[0].date);
+
+  const end = Date.parse(h.at(-1).date);
+
+
+  const x = r =>
+
+    pad.l +
+
+    (Date.parse(r.date)-start) /
+
+    Math.max(1,end-start) *
+
+    (w-pad.l-pad.r);
+
+
+  const y = v =>
+
+    pad.t +
+
+    (hi-v)/(hi-lo) *
+
+    (H-pad.t-pad.b);
 
 
 
@@ -6146,6 +6266,56 @@ function paint(i = h.length - 1, showCrosshair = false){
     line(benchmark, '#9CA8B5');
 
   }
+
+/* =====================================================
+   MY ROOM · JOURNEY START MARKER
+===================================================== */
+
+if(journeyStart){
+
+  const startDate =
+    String(journeyStart).slice(0,10);
+
+  const startTime = Date.parse(startDate);
+
+  if(
+    Number.isFinite(startTime) &&
+    startTime >= start &&
+    startTime <= end
+  ){
+
+    const sx = x({date:startDate});
+
+    ctx.save();
+
+    ctx.strokeStyle = '#4E79BD';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+
+    ctx.beginPath();
+    ctx.moveTo(sx,pad.t);
+    ctx.lineTo(sx,H-pad.b);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#4E79BD';
+    ctx.font = '9px system-ui';
+
+    ctx.textAlign =
+      sx > w - 60 ? 'right' : 'left';
+
+    ctx.fillText(
+      'START',
+      sx > w - 60 ? sx - 5 : sx + 5,
+      pad.t + 10
+    );
+
+    ctx.restore();
+
+  }
+
+}
 
   line(h, '#4E79BD');
 
@@ -12588,11 +12758,6 @@ function drawMRJourneyChart(journey){
     journey.holdings
   );
 
-  const b = getNAVHistory(
-    "benchmark",
-    "EUNL.XETRA"
-  );
-
   if(!h.length) return;
 
   drawChart(
@@ -12603,12 +12768,13 @@ function drawMRJourneyChart(journey){
 
     journey.targetNAV,
 
-    b
+    [],
+
+    journey.createdAt
 
   );
 
 }
-
 /* =====================================================
    ACCOUNT PANEL · EVENT BINDINGS
 ===================================================== */
