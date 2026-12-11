@@ -3160,6 +3160,293 @@ header.sm-header {
   color: #A84B43;
 }
 
+
+/* =====================================================
+   MY ROOM · COMPACT PORTFOLIO HOLDINGS
+===================================================== */
+
+#page5 .mr-holdings-title{
+  margin-bottom:10px;
+}
+
+
+/* COLUMN STRUCTURE */
+
+#page5 .mr-holding-columns,
+#page5 .mr-holding-row{
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    44px
+    62px
+    66px;
+
+  align-items:center;
+
+  column-gap:6px;
+
+}
+
+
+/* COLUMN HEADERS */
+
+#page5 .mr-holding-columns{
+
+  padding:4px 0 7px;
+
+  font-size:9px;
+
+  font-weight:400;
+
+  color:#8292A7;
+
+  border-bottom:1px solid #D0D8E3;
+
+}
+
+#page5 .mr-holding-columns > span:not(:first-child){
+
+  text-align:right;
+
+}
+
+
+/* COMPACT ROW */
+
+#page5 .mr-holding-row{
+
+  padding:5px 0;
+
+  min-height:0;
+
+  border-bottom:1px solid #DCE3EB;
+
+}
+
+
+/* COMPANY */
+
+#page5 .mr-holding-company{
+
+  min-width:0;
+
+}
+
+#page5 .mr-holding-name{
+
+  font-size:12px;
+
+  font-weight:400;
+
+  line-height:1.3;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+
+}
+
+#page5 .mr-holding-ticker{
+
+  font-size:9px;
+
+  line-height:1.2;
+
+  color:#8292A7;
+
+  margin-top:2px;
+
+}
+
+
+/* FINANCIAL VALUES */
+
+#page5 .mr-holding-weight,
+#page5 .mr-holding-price,
+#page5 .mr-holding-return{
+
+  text-align:right;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  font-variant-numeric:tabular-nums;
+
+  white-space:nowrap;
+
+}
+
+#page5 .mr-holding-weight{
+
+  font-size:11px;
+
+  color:#72849A;
+
+}
+
+
+/* METHODOLOGY NOTE */
+
+#page5 .mr-holdings-note{
+
+  font-size:9px;
+
+  line-height:1.4;
+
+  color:#8292A7;
+
+  margin-top:8px;
+
+}
+
+/* =====================================================
+   MY ROOM · COMPACT PORTFOLIO HOLDINGS
+===================================================== */
+
+#page5 .mr-holdings-title{
+  margin-bottom:10px;
+}
+
+
+/* COLUMN STRUCTURE */
+
+#page5 .mr-holding-columns,
+#page5 .mr-holding-row{
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    44px
+    62px
+    66px;
+
+  align-items:center;
+
+  column-gap:6px;
+
+}
+
+
+/* COLUMN HEADERS */
+
+#page5 .mr-holding-columns{
+
+  padding:4px 0 7px;
+
+  font-size:9px;
+
+  font-weight:400;
+
+  color:#8292A7;
+
+  border-bottom:1px solid #D0D8E3;
+
+}
+
+#page5 .mr-holding-columns > span:not(:first-child){
+
+  text-align:right;
+
+}
+
+
+/* COMPACT ROW */
+
+#page5 .mr-holding-row{
+
+  padding:5px 0;
+
+  min-height:0;
+
+  border-bottom:1px solid #DCE3EB;
+
+}
+
+
+/* COMPANY */
+
+#page5 .mr-holding-company{
+
+  min-width:0;
+
+}
+
+#page5 .mr-holding-name{
+
+  font-size:12px;
+
+  font-weight:400;
+
+  line-height:1.3;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+
+}
+
+#page5 .mr-holding-ticker{
+
+  font-size:9px;
+
+  line-height:1.2;
+
+  color:#8292A7;
+
+  margin-top:2px;
+
+}
+
+
+/* FINANCIAL VALUES */
+
+#page5 .mr-holding-weight,
+#page5 .mr-holding-price,
+#page5 .mr-holding-return{
+
+  text-align:right;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  font-variant-numeric:tabular-nums;
+
+  white-space:nowrap;
+
+}
+
+#page5 .mr-holding-weight{
+
+  font-size:11px;
+
+  color:#72849A;
+
+}
+
+
+/* METHODOLOGY NOTE */
+
+#page5 .mr-holdings-note{
+
+  font-size:9px;
+
+  line-height:1.4;
+
+  color:#8292A7;
+
+  margin-top:8px;
+
+}
+
 </style>
 
 
@@ -6611,6 +6898,11 @@ function syncMyRoomJourneys(){
 
     holdings: j.holdings,
 
+    activationSnapshot:
+      Array.isArray(j.activation_snapshot)
+        ? j.activation_snapshot
+        : [],
+
     initialNAV: Number(j.start_nav),
 
     currentNAV: Number(j.current_nav),
@@ -6646,8 +6938,6 @@ function syncMyRoomJourneys(){
   );
 
 }
-
-
 
 
 
@@ -8388,6 +8678,10 @@ async function refreshMyRoom(){
    MY ROOM · JOURNEY DETAILS
 ===================================================== */
 
+/* =====================================================
+   MY ROOM · JOURNEY DETAILS
+===================================================== */
+
 function mrJourneyDetailHTML(journey){
 
   const id = journey.id;
@@ -8419,67 +8713,65 @@ function mrJourneyDetailHTML(journey){
 
       <!-- TARGET REACHED INFORMATION -->
 
-<!-- TARGET REACHED INFORMATION -->
+      ${
+        journey.isTargetReached
 
-${
-  journey.isTargetReached
+          ? `
 
-    ? `
+            <div class="mr-hit-note">
 
-      <div class="mr-hit-note">
-
-        <div>
-
-          ${LANG === "da"
-            ? "Dit mål blev nået den"
-            : "Your target was reached on"}
-
-          ${esc(
-            new Date(journey.reachedAt)
-              .toLocaleDateString(
-                LANG === "da" ? "da-DK" : "en-GB"
-              )
-          )}.
-
-        </div>
-
-        <div style="margin-top:6px;">
-
-          ${LANG === "da"
-            ? "NAV ved målopnåelse"
-            : "NAV at target achievement"}
-
-          · ${fmt(journey.reachedNAV)}
-
-        </div>
-
-        ${
-          journey.isMonitoringActive
-
-            ? `
-
-              <div style="
-                margin-top:10px;
-                color:#4E79BD;
-              ">
+              <div>
 
                 ${LANG === "da"
-                  ? "Overvågningen fortsætter."
-                  : "Monitoring continues."}
+                  ? "Dit mål blev nået den"
+                  : "Your target was reached on"}
+
+                ${esc(
+                  new Date(journey.reachedAt)
+                    .toLocaleDateString(
+                      LANG === "da" ? "da-DK" : "en-GB"
+                    )
+                )}.
 
               </div>
 
-            `
+              <div style="margin-top:6px;">
 
-            : ""
-        }
+                ${LANG === "da"
+                  ? "NAV ved målopnåelse"
+                  : "NAV at target achievement"}
 
-      </div>
+                · ${fmt(journey.reachedNAV)}
 
-    `
+              </div>
 
-    : ""
-}
+              ${
+                journey.isMonitoringActive
+
+                  ? `
+
+                    <div style="
+                      margin-top:10px;
+                      color:#4E79BD;
+                    ">
+
+                      ${LANG === "da"
+                        ? "Overvågningen fortsætter."
+                        : "Monitoring continues."}
+
+                    </div>
+
+                  `
+
+                  : ""
+              }
+
+            </div>
+
+          `
+
+          : ""
+      }
 
 
       <!-- PORTFOLIO HOLDINGS -->
@@ -8489,25 +8781,68 @@ ${
 
           ? `
 
-            <div class="mr-detail-section">
+            <div class="mr-detail-section mr-holdings">
 
-              <div class="row between">
+              <div class="kicker mr-holdings-title">
 
-                <span class="kicker">
-                  ${esc(t("companies"))}
-                </span>
-
-                <small>
-                  ${esc(t("weight"))}
-                </small>
+                ${esc(t("companies"))}
 
               </div>
 
+
+              <!-- COLUMN HEADERS -->
+
+              <div class="mr-holding-columns">
+
+                <span>
+                  ${LANG === "da"
+                    ? "Virksomhed"
+                    : "Company"}
+                </span>
+
+                <span>
+                  ${LANG === "da"
+                    ? "Vægt"
+                    : "Weight"}
+                </span>
+
+                <span>
+                  ${LANG === "da"
+                    ? "Kurs"
+                    : "Price"}
+                </span>
+
+                <span>
+                  ${LANG === "da"
+                    ? "Siden start"
+                    : "Since start"}
+                </span>
+
+              </div>
+
+
+              <!-- HOLDING ROWS -->
+
               ${
                 journey.holdings
-                  .map(h => holdingHTML(h))
+
+                  .map(h => mrHoldingHTML(h, journey))
+
                   .join("")
               }
+
+
+              <!-- METHODOLOGY NOTE -->
+
+              <div class="mr-holdings-note">
+
+                ${LANG === "da"
+
+                  ? "Seneste tilgængelige kurs · Afkast siden start i EUR"
+
+                  : "Latest available price · Return since start in EUR"}
+
+              </div>
 
             </div>
 
@@ -8521,30 +8856,33 @@ ${
 
       <div class="mr-actions">
 
-<button
-  type="button"
-  class="mr-modify"
-  data-mr-modify="${id}"
-  ${MR_STATE.modifyLoading || MR_STATE.closeLoading
-    ? "disabled"
-    : ""}
->
+        <button
+          type="button"
+          class="mr-modify"
+          data-mr-modify="${id}"
+          ${MR_STATE.modifyLoading || MR_STATE.closeLoading
+            ? "disabled"
+            : ""}
+        >
 
-  ${esc(t("mrModify"))}
+          ${esc(t("mrModify"))}
 
-</button>
+        </button>
 
 
-<button
-  type="button"
-  class="mr-close"
-  data-mr-close="${id}"
-  ${MR_STATE.closeLoading ? "disabled" : ""}
->
-  ${esc(t("mrClose"))}
-</button>
+        <button
+          type="button"
+          class="mr-close"
+          data-mr-close="${id}"
+          ${MR_STATE.closeLoading ? "disabled" : ""}
+        >
+
+          ${esc(t("mrClose"))}
+
+        </button>
 
       </div>
+
 
       <!-- MODIFY TARGET EDITOR -->
 
@@ -8557,82 +8895,88 @@ ${
       }
 
 
+      <!-- CLOSE JOURNEY CONFIRMATION -->
+
+      ${
+        MR_STATE.closeJourneyId === id
+
+          ? `
+
+            <div class="mr-close-confirm">
+
+              <h3>
+                ${LANG === "da"
+                  ? "Vil du afslutte denne rejse?"
+                  : "Close this journey?"}
+              </h3>
+
+              <p class="muted">
+                ${LANG === "da"
+                  ? "Rejsen slettes permanent, og du får plads til en ny rejse."
+                  : "The journey will be permanently deleted, freeing a slot for a new journey."}
+              </p>
+
+              <div class="mr-close-buttons">
+
+                <button
+                  type="button"
+                  data-mr-close-cancel
+                  ${MR_STATE.closeLoading ? "disabled" : ""}
+                >
+
+                  ${LANG === "da"
+                    ? "Annuller"
+                    : "Cancel"}
+
+                </button>
+
+                <button
+                  type="button"
+                  class="mr-close-confirm-button"
+                  data-mr-close-confirm="${id}"
+                  ${MR_STATE.closeLoading ? "disabled" : ""}
+                >
+
+                  ${MR_STATE.closeLoading
+
+                    ? (LANG === "da"
+                        ? "Afslutter..."
+                        : "Closing...")
+
+                    : (LANG === "da"
+                        ? "Afslut rejse"
+                        : "Close journey")
+                  }
+
+                </button>
+
+              </div>
 
 
-${
+              ${
+                MR_STATE.closeError
 
-  MR_STATE.closeJourneyId === id
+                  ? `
 
-    ? `
+                    <p class="mr-close-error">
 
-      <div class="mr-close-confirm">
+                      ${LANG === "da"
+                        ? "Rejsen kunne ikke afsluttes. Prøv igen."
+                        : "The journey could not be closed. Please try again."}
 
-        <h3>
-          ${LANG === "da"
-            ? "Vil du afslutte denne rejse?"
-            : "Close this journey?"}
-        </h3>
+                    </p>
 
-        <p class="muted">
-          ${LANG === "da"
-            ? "Rejsen slettes permanent, og du får plads til en ny rejse."
-            : "The journey will be permanently deleted, freeing a slot for a new journey."}
-        </p>
+                  `
 
-        <div class="mr-close-buttons">
+                  : ""
+              }
 
-          <button
-            type="button"
-            data-mr-close-cancel
-            ${MR_STATE.closeLoading ? "disabled" : ""}
-          >
-            ${LANG === "da"
-              ? "Annuller"
-              : "Cancel"}
-          </button>
+            </div>
 
-          <button
-            type="button"
-            class="mr-close-confirm-button"
-            data-mr-close-confirm="${id}"
-            ${MR_STATE.closeLoading ? "disabled" : ""}
-          >
-            ${MR_STATE.closeLoading
-
-              ? (LANG === "da"
-                  ? "Afslutter..."
-                  : "Closing...")
-
-              : (LANG === "da"
-                  ? "Afslut rejse"
-                  : "Close journey")
-
-            }
-          </button>
-
-        </div>
-
-        ${MR_STATE.closeError
-
-          ? `<p class="mr-close-error">
-
-              ${LANG === "da"
-                ? "Rejsen kunne ikke afsluttes. Prøv igen."
-                : "The journey could not be closed. Please try again."}
-
-            </p>`
+          `
 
           : ""
-
-        }
-
-      </div>
-
-    `
-
-    : ""
-
-}
+      }
 
 
       <!-- PORTFOLIO REPORT -->
@@ -8666,10 +9010,133 @@ ${
   `;
 
 }
-
 /* =====================================================
    MY ROOM · MAIN RENDER
 ===================================================== */
+
+/* =====================================================
+   MY ROOM · COMPACT HOLDINGS RENDERER
+===================================================== */
+
+function mrHoldingHTML(holding, journey){
+
+  const ticker = holding.tickerExchange;
+
+  const instrument =
+    SM_STATE.objTodayInstruments[ticker];
+
+  const snapshot =
+    journey.activationSnapshot?.find(
+      s => s.tickerExchange === ticker
+    );
+
+
+  /* ---------------------------------------------------
+     COMPANY IDENTITY
+  --------------------------------------------------- */
+
+  const metadata =
+    SM_STATE.portfolios
+      ?.flatMap(p => p.arrayHoldings || [])
+      .find(h => h.tickerExchange === ticker);
+
+  const companyName =
+    holding.instrumentName ||
+    metadata?.instrumentName ||
+    ticker;
+
+
+  /* ---------------------------------------------------
+     LATEST TRADING PRICE
+  --------------------------------------------------- */
+
+  const price =
+    instrument?.usable &&
+    Number.isFinite(instrument.priceLocal) &&
+    instrument.priceLocal > 0
+
+      ? instrument.priceLocal
+
+      : null;
+
+
+  /* ---------------------------------------------------
+     EUR RETURN SINCE ACTIVATION
+  --------------------------------------------------- */
+
+  let retSinceStart = null;
+
+  if(
+
+    snapshot &&
+
+    instrument?.usable &&
+
+    Number.isFinite(snapshot.startNAVEUR) &&
+
+    snapshot.startNAVEUR > 0 &&
+
+    Number.isFinite(instrument.navEUR) &&
+
+    instrument.navEUR > 0 &&
+
+    instrument.date >= snapshot.valuationDate
+
+  ){
+
+    retSinceStart =
+      instrument.navEUR / snapshot.startNAVEUR - 1;
+
+  }
+
+
+  /* ---------------------------------------------------
+     RENDER HOLDING
+  --------------------------------------------------- */
+
+  return `
+
+    <div class="mr-holding-row">
+
+      <div class="mr-holding-company">
+
+        <div class="mr-holding-name">
+          ${esc(companyName)}
+        </div>
+
+        <div class="mr-holding-ticker">
+          ${esc(ticker)}
+        </div>
+
+      </div>
+
+
+      <div class="mr-holding-weight">
+
+        ${fmt(holding.weight * 100,1)}%
+
+      </div>
+
+
+      <div class="mr-holding-price">
+
+        ${price === null ? "—" : fmt(price,2)}
+
+      </div>
+
+
+      <div class="mr-holding-return
+        ${retSinceStart === null ? "" : cls(retSinceStart)}">
+
+        ${retSinceStart === null ? "—" : pct(retSinceStart)}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
 /* =====================================================
    MY ROOM · MODIFY TARGET EDITOR
 ===================================================== */
