@@ -2658,7 +2658,54 @@ button[data-mr-filter="reached"]:not(.active){
 
 }
 
+/* =====================================================
+   ST PORTFOLIOS · ACTIVE ROW & COMPACT DETAIL
+===================================================== */
 
+/* Active portfolio header */
+
+#stories button.story-head[aria-expanded="true"] {
+  background: #DCE7F5 !important;
+  box-shadow: inset 3px 0 0 #4E79BD !important;
+}
+
+#stories button.story-head[aria-expanded="true"] h3 {
+  color: #4E79BD !important;
+}
+
+
+/* Compact holdings */
+
+#stories .holding {
+  padding: 5px 0 !important;
+  min-height: 0 !important;
+  gap: 8px !important;
+}
+
+#stories .holding .grow {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+
+#stories .holding .sub {
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+  margin-top: 2px !important;
+}
+
+#stories .holding .weight {
+  font-size: 12px !important;
+}
+
+
+/* Personal NAV target */
+
+#stories .metric[id^="target-value-"] {
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: #4E79BD !important;
+}
 </style>
 
 
@@ -3542,15 +3589,6 @@ button[data-mr-filter="reached"]:not(.active){
 <section id="page2" hidden>
 
 
-  <!-- COMPACT HEADER -->
-
-  <div class="inspiration-compact-header">
-
-    <h1>Inspiration</h1>
-
-  </div>
-
-
   <!-- MOOD SELECTORS -->
 
   <div
@@ -3567,7 +3605,7 @@ button[data-mr-filter="reached"]:not(.active){
   ></div>
 
 
-  <!-- INSPIRATION MODEL -->
+  <!-- INSPIRATION PORTFOLIO CAROUSEL -->
 
   <div id="inspiration"></div>
 
@@ -3577,8 +3615,7 @@ button[data-mr-filter="reached"]:not(.active){
 
 <!-- ===============================================
      PAGE 3 · MARKET PULSE
-================================================ -->  
-
+================================================ -->
 <!-- ===============================================
      PAGE 3 · MARKET PULSE
 ================================================ -->
@@ -5679,30 +5716,16 @@ function targetHTML(id, h){
 
       <div class="section">
 
-        <h3>
-          ${LANG === "da"
-            ? "Start din rejse"
-            : "Start your journey"}
-        </h3>
+
 
         <p class="muted">
 
           ${LANG === "da"
-            ? "Gem din portefølje og dit personlige kursmål i MitRum."
+            ? "Gem portefølje og kursmål i MitRum."
             : "Save your portfolio and personal NAV target in My Room."}
 
         </p>
 
-        <label class="row">
-
-          <input
-            type="checkbox"
-            id="target-wealth-${id}"
-          />
-
-          <small>${tr('includeWealth')}</small>
-
-        </label>
 
         <button
           type="button"
@@ -5712,8 +5735,8 @@ function targetHTML(id, h){
         >
 
           ${LANG === "da"
-            ? "START MIN REJSE"
-            : "START MY JOURNEY"}
+            ? "START OVERVÅGNING"
+            : "START MONITORING"}
 
         </button>
 
@@ -7713,6 +7736,8 @@ function bindMyRoom(){
   });
 
 }
+
+
 /* =====================================================
    NAV TARGET · BIND RELATIVE SLIDER
 ===================================================== */
@@ -7728,9 +7753,6 @@ function bindTarget(id, h, b = [], context = null){
 
   const activateButton =
     $("target-activate-" + id);
-
-  const wealthCheckbox =
-    $("target-wealth-" + id);
 
   const status =
     $("target-status-" + id);
@@ -7813,7 +7835,7 @@ function bindTarget(id, h, b = [], context = null){
 
 
   /* ---------------------------------------------------
-     ACTIVATE JOURNEY
+     ACTIVATE MONITORING
   --------------------------------------------------- */
 
   if(activateButton && context){
@@ -7867,8 +7889,7 @@ function bindTarget(id, h, b = [], context = null){
 
         language: LANG,
 
-        includeWealthPlan:
-          Boolean(wealthCheckbox?.checked)
+        includeWealthPlan: false
 
       };
 
@@ -7877,10 +7898,6 @@ function bindTarget(id, h, b = [], context = null){
 
       el.disabled = true;
 
-      if(wealthCheckbox){
-        wealthCheckbox.disabled = true;
-      }
-
       updateActivationButton();
 
 
@@ -7888,9 +7905,9 @@ function bindTarget(id, h, b = [], context = null){
 
         LANG === "da"
 
-          ? "Opretter din rejse..."
+          ? "Starter overvågning..."
 
-          : "Creating your journey..."
+          : "Starting monitoring..."
 
       );
 
@@ -7901,19 +7918,19 @@ function bindTarget(id, h, b = [], context = null){
           await activateJourney(payload);
 
 
-if(!result.success){
+        if(!result.success){
 
-  showJourneyActivationError(
+          showJourneyActivationError(
 
-    status,
+            status,
 
-    result.error
+            result.error
 
-  );
+          );
 
-  return;
+          return;
 
-}
+        }
 
 
         console.log(
@@ -7933,10 +7950,6 @@ if(!result.success){
         submitting = false;
 
         el.disabled = false;
-
-        if(wealthCheckbox){
-          wealthCheckbox.disabled = false;
-        }
 
         updateActivationButton();
 
@@ -7966,7 +7979,7 @@ if(!result.success){
 
   updateActivationButton();
 
-}
+}	
 
 /* =====================================================
    LONG TERM · PORTFOLIO RENDERER
@@ -8032,52 +8045,207 @@ const portfolios = modelNos
 }
 
 
-function renderWelcome(){const ids=Array.from({length:7},(_,i)=>i+(UI.side==='up'?0:7));$('side-title').textContent=t(UI.side==='up'?'stAggressive':'stDefensive');document.querySelectorAll('[data-side]').forEach(e=>{e.classList.toggle('active',e.dataset.side===UI.side);e.setAttribute('aria-pressed',String(e.dataset.side===UI.side));});const rank=ids.map(id=>[id,periodReturn(history(id),'week')]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>b[1]-a[1]);$('stories').innerHTML=ids.map(id=>{const p=portfolio(id),r=current(id),open=UI.open===id;if(!p)return '';return `<article class="story"><button class="story-head" data-story="${id}" aria-expanded="${open}"><div class="grow"><h3 class="st-model-name">${esc(getSTModelName(id))}</h3><small class="st-model-meta">${esc(name(p))}</small>${rank[0]?.[0]===id?`<small class="sub attention">${esc(t('attention'))}</small>`:''}</div><div class="right">${fmt(r?.navEUR)}<small class="sub ${cls(r?.retDailyAdjClose_EUR)}">${pct(r?.retDailyAdjClose_EUR)}</small></div><span>${open?'⌃':'⌄'}</span></button>${open?`<div class="detail"><p>${esc(description(p))}</p><div class="section"><div class="kicker">${tr('journey')}</div>${chartHTML('m'+id)}</div><div class="section"><div class="row between"><span class="kicker">${tr('companies')}</span><small>${tr('weight')}</small></div>${p.arrayHoldings.map(h=>holdingHTML(h)).join('')}</div>${targetHTML('m'+id,history(id))}</div>`:''}</article>`;}).join('');
+function renderWelcome(){
 
-if(UI.open !== null){
+  const ids = Array.from(
+    {length:7},
+    (_,i) => i + (UI.side === 'up' ? 0 : 7)
+  );
 
-  const modelNo = UI.open;
+  $('side-title').textContent =
+    t(UI.side === 'up' ? 'stAggressive' : 'stDefensive');
 
-  const p = portfolio(modelNo);
 
-  if(p){
+  document.querySelectorAll('[data-side]').forEach(e => {
 
-    bindTarget(
-
-      "m" + modelNo,
-
-      history(modelNo),
-
-      [],
-
-      {
-
-        portfolioName: getSTModelName(modelNo),
-
-        source: "welcome",
-
-        modelNo,
-
-        holdings: p.arrayHoldings.map(h => ({
-
-          tickerExchange: h.tickerExchange,
-
-          weight: h.weight
-
-        }))
-
-      }
-
+    e.classList.toggle(
+      'active',
+      e.dataset.side === UI.side
     );
+
+    e.setAttribute(
+      'aria-pressed',
+      String(e.dataset.side === UI.side)
+    );
+
+  });
+
+
+  const rank = ids
+
+    .map(id => [
+      id,
+      periodReturn(history(id),'week')
+    ])
+
+    .filter(x => Number.isFinite(x[1]))
+
+    .sort((a,b) => b[1] - a[1]);
+
+
+  $('stories').innerHTML = ids.map(id => {
+
+    const p = portfolio(id);
+    const r = current(id);
+    const open = UI.open === id;
+
+    if(!p) return '';
+
+
+    return `
+
+      <article class="story">
+
+        <!-- PORTFOLIO HEADER -->
+
+        <button
+          class="story-head"
+          data-story="${id}"
+          aria-expanded="${open}"
+        >
+
+          <div class="grow">
+
+            <h3 class="st-model-name">
+              ${esc(getSTModelName(id))}
+            </h3>
+
+            <small class="st-model-meta">
+              ${esc(name(p))}
+            </small>
+
+            ${rank[0]?.[0] === id ? `
+              <small class="sub attention">
+                ${esc(t('attention'))}
+              </small>
+            ` : ''}
+
+          </div>
+
+
+          <div class="right">
+
+            ${fmt(r?.navEUR)}
+
+            <small class="sub ${cls(r?.retDailyAdjClose_EUR)}">
+              ${pct(r?.retDailyAdjClose_EUR)}
+            </small>
+
+          </div>
+
+          <span>${open ? '⌃' : '⌄'}</span>
+
+        </button>
+
+
+        ${open ? `
+
+          <div class="detail">
+
+
+            <!-- A · COMPANIES -->
+
+            <div class="section">
+
+              <div class="row between">
+
+                <span class="kicker">
+                  ${tr('companies')}
+                </span>
+
+                <small>
+                  ${tr('weight')}
+                </small>
+
+              </div>
+
+              ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
+
+            </div>
+
+
+            <!-- B · JOURNEY -->
+
+            <div class="section">
+
+              <div class="kicker">
+                ${tr('journey')}
+              </div>
+
+              ${chartHTML('m' + id)}
+
+            </div>
+
+
+            <!-- C · PERSONAL TARGET -->
+
+            ${targetHTML('m' + id, history(id))}
+
+
+          </div>
+
+        ` : ''}
+
+      </article>
+
+    `;
+
+  }).join('');
+
+
+
+  /* =====================================================
+     BIND PERSONAL TARGET
+  ===================================================== */
+
+  if(UI.open !== null){
+
+    const modelNo = UI.open;
+
+    const p = portfolio(modelNo);
+
+    if(p){
+
+      bindTarget(
+
+        "m" + modelNo,
+
+        history(modelNo),
+
+        [],
+
+        {
+
+          portfolioName: getSTModelName(modelNo),
+
+          source: "welcome",
+
+          modelNo,
+
+          holdings: p.arrayHoldings.map(h => ({
+
+            tickerExchange: h.tickerExchange,
+
+            weight: h.weight
+
+          }))
+
+        }
+
+      );
+
+    }
 
   }
 
-}
-renderLTPortfolios();
+
+  /* =====================================================
+     LONG-TERM PORTFOLIOS
+  ===================================================== */
+
+  renderLTPortfolios();
 
 }
-
-
 
 
 /* =====================================================
@@ -8140,7 +8308,221 @@ function customHistory(holdings){
 
 
 
-function renderInspiration(){const [key,color,start]=MOODS[UI.mood];$('mood-selectors').innerHTML=MOODS.map(([k,c],i)=>`<button class="mood ${i===UI.mood?'active':''}" style="--mood:${c}" data-mood="${i}" aria-pressed="${i===UI.mood}">${icon(k,c)}${k.toUpperCase()}</button>`).join('');$('mood-quote').innerHTML=`<h2 style="color:${color}">“${esc(t(key))}”</h2>`;const p=portfolio(start+UI.idea);if(!p)return;const active=p.arrayHoldings.map((h,i)=>({...h,i})).filter(h=>!UI.removed.includes(h.i));const sum=active.reduce((s,h)=>s+h.weight,0);const h=UI.removed.length?customHistory(active):history(p.modelNo);const b=getNAVHistory('benchmark');$('inspiration').innerHTML=`<div class="panel"><div class="row between"><span class="kicker" style="color:${color}">${key.toUpperCase()} · 0${UI.idea+1} / 03</span><div><button data-idea="-1" data-lang-aria-label="previous">‹</button><button data-idea="1" data-lang-aria-label="next">›</button></div></div><h2>${esc(name(p))}</h2><p class="muted">${esc(description(p))}</p><div class="section" id="custom-holdings">${active.map(v=>holdingHTML({...v,weight:v.weight/sum},`<button data-remove="${v.i}" ${active.length===1?'disabled':''} data-lang-aria-label="remove">−</button>`)).join('')}</div><div class="row between"><small>${active.length} · 100%</small><button data-undo ${UI.removed.length?'':'disabled'}>${tr('undo')}</button></div><div class="section">${chartHTML('custom')}<small>MSCI World ETF · EUNL</small></div><div class="row between section"><button data-idea="1">× ${tr('next')}</button><button data-keep>♡ ${tr('keep')}</button></div>${UI.keep?targetHTML('custom',h):''}</div>`;
+function renderInspiration(){
+
+  const [key, color, start] = MOODS[UI.mood];
+
+
+  /* =====================================================
+     MOOD SELECTORS
+  ===================================================== */
+
+  $('mood-selectors').innerHTML = MOODS.map(([k,c],i) => `
+
+    <button
+      class="mood ${i === UI.mood ? 'active' : ''}"
+      style="--mood:${c}"
+      data-mood="${i}"
+      aria-pressed="${i === UI.mood}"
+    >
+
+      ${icon(k,c)}
+
+      ${k.toUpperCase()}
+
+    </button>
+
+  `).join('');
+
+
+  $('mood-quote').innerHTML = `
+    <h2 style="color:${color}">
+      “${esc(t(key))}”
+    </h2>
+  `;
+
+
+  /* =====================================================
+     PORTFOLIO DATA
+  ===================================================== */
+
+  const p = portfolio(start + UI.idea);
+
+  if(!p) return;
+
+
+  const active = p.arrayHoldings
+
+    .map((h,i) => ({...h,i}))
+
+    .filter(h => !UI.removed.includes(h.i));
+
+
+  const sum =
+    active.reduce((s,h) => s + h.weight,0);
+
+
+  const h = UI.removed.length
+    ? customHistory(active)
+    : history(p.modelNo);
+
+
+  const b = getNAVHistory('benchmark');
+
+
+  /* =====================================================
+     RENDER PORTFOLIO
+  ===================================================== */
+
+  $('inspiration').innerHTML = `
+
+    <div class="panel inspiration-panel"
+         style="--idea-color:${color}">
+
+
+      <!-- CAROUSEL COUNTER -->
+
+      <div class="idea-counter">
+
+        <span class="kicker">
+
+          ${key.toUpperCase()} ·
+
+          ${LANG === "da"
+            ? `PORTEFØLJE ${UI.idea + 1} AF 3`
+            : `PORTFOLIO ${UI.idea + 1} OF 3`
+          }
+
+        </span>
+
+
+        <div class="idea-dots">
+
+          ${Array.from({length:3},(_,i) => `
+
+            <span class="idea-dot
+              ${i === UI.idea ? 'active' : ''}">
+            </span>
+
+          `).join('')}
+
+        </div>
+
+      </div>
+
+
+      <!-- CAROUSEL NAVIGATION -->
+
+      <div class="idea-navigation">
+
+        <button
+          type="button"
+          class="idea-arrow"
+          data-idea="-1"
+          data-lang-aria-label="previous"
+        >
+          ‹
+        </button>
+
+
+        <h2 class="idea-title">
+
+          ${esc(name(p))}
+
+        </h2>
+
+
+        <button
+          type="button"
+          class="idea-arrow"
+          data-idea="1"
+          data-lang-aria-label="next"
+        >
+          ›
+        </button>
+
+      </div>
+
+
+      <!-- PORTFOLIO DESCRIPTION -->
+
+      <p class="muted idea-description">
+
+        ${esc(description(p))}
+
+      </p>
+
+
+      <!-- HOLDINGS -->
+
+      <div class="section" id="custom-holdings">
+
+        ${active.map(v => holdingHTML(
+
+          {...v, weight:v.weight/sum},
+
+          `<button
+            type="button"
+            class="idea-remove"
+            data-remove="${v.i}"
+            ${active.length === 1 ? 'disabled' : ''}
+            data-lang-aria-label="remove"
+          >×</button>`
+
+        )).join('')}
+
+      </div>
+
+
+      <!-- HOLDINGS SUMMARY -->
+
+      <div class="row between idea-holdings-summary">
+
+        <small>${active.length} · 100%</small>
+
+        <button
+          type="button"
+          data-undo
+          ${UI.removed.length ? '' : 'disabled'}
+        >
+          ${tr('undo')}
+        </button>
+
+      </div>
+
+
+      <!-- PORTFOLIO CHART -->
+
+      <div class="section">
+
+        ${chartHTML('custom')}
+
+        <small>MSCI World ETF · EUNL</small>
+
+      </div>
+
+
+      <!-- PORTFOLIO ACTIONS -->
+
+      <div class="row between section">
+
+        <button type="button" data-idea="1">
+          ${tr('next')} ›
+        </button>
+
+        <button type="button" data-keep>
+          ♡ ${tr('keep')}
+        </button>
+
+      </div>
+
+
+      ${UI.keep ? targetHTML('custom',h) : ''}
+
+
+    </div>
+
+  `;
 
 /* =====================================================
    INSPIRATION · JOURNEY ACTIVATION
