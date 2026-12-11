@@ -4359,94 +4359,80 @@ header.sm-header {
         </div>
 
 
-        <!-- JOURNEY ACTIVATION -->
+<!-- ===============================================
+     PORTFOLIO MONITORING ACTIVATION
+================================================ -->
 
-        <div class="section">
+<div class="section">
 
-          <h3 data-lang="mpReportTitle">
-            Start your journey
-          </h3>
+  <!-- PERSONAL PORTFOLIO NAME -->
 
-          <p class="muted" data-lang="mpReportSub">
-            Save your portfolio and personal NAV
-            target in My Room.
-          </p>
+  <div class="mp-name-field">
 
-<!-- PERSONAL PORTFOLIO NAME -->
+    <label
+      for="mp-portfolio-name"
+      data-lang="mpPortfolioName"
+    >
+      Portfolio name
+    </label>
 
-<div class="mp-name-field">
+    <input
+      id="mp-portfolio-name"
+      class="email"
+      type="text"
+      maxlength="40"
+      autocomplete="off"
+      data-lang-placeholder="mpPortfolioNamePlaceholder"
+      placeholder="Give your portfolio a name"
+    />
 
-  <label
-    for="mp-portfolio-name"
-    data-lang="mpPortfolioName"
+  </div>
+
+
+  <!-- ACTIVATE MONITORING -->
+
+  <button
+    type="button"
+    id="mp-send"
+    class="primary"
+    data-lang="mpActivate"
+    disabled
   >
-    Portfolio name
-  </label>
+    START MONITORING
+  </button>
 
-  <input
-    id="mp-portfolio-name"
-    class="email"
-    type="text"
-    maxlength="40"
-    autocomplete="off"
-    data-lang-placeholder="mpPortfolioNamePlaceholder"
-    placeholder="Give your portfolio a name"
-  />
+
+  <!-- ACTIVATION STATUS -->
+
+  <div
+    class="notice"
+    id="mp-activation-status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+
+  <!-- EMAIL INFORMATION -->
+
+  <p
+    class="notice center"
+    data-lang="mpEmailConfirmation"
+  >
+    You will receive a confirmation by email.
+  </p>
+
+
+  <p
+    class="notice center"
+    data-lang="mpFree"
+  >
+    Free. No investment obligation.
+  </p>
 
 </div>
 
+</div>
 
-          <!-- OPTIONAL LONG-TERM WEALTH PLAN -->
-
-          <label class="row">
-
-            <input
-              id="mp-include-wealth-plan"
-              type="checkbox"
-            />
-
-            <small data-lang="mpIncludeWealth">
-              Also include a long-term wealth plan
-            </small>
-
-          </label>
-
-
-          <!-- ACTIVATE JOURNEY -->
-
-          <button
-            type="button"
-            id="mp-send"
-            class="primary"
-            data-lang="mpActivate"
-            disabled
-          >
-            START MY JOURNEY
-          </button>
-
-
-          <!-- ACTIVATION STATUS -->
-
-<div
-  class="notice"
-  id="mp-activation-status"
-  aria-live="polite"
-  hidden
-></div>
-
-          <p
-            class="notice center"
-            data-lang="mpFree"
-          >
-            Free. No investment obligation.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <!-- METHODOLOGY -->
 
 <!-- ===============================================
      LONG TERM · WEALTH PLANS
@@ -5146,6 +5132,8 @@ mpBasketSubtitle: "Select up to 7 stocks and get free monitoring.",
     ------------------------------------------------- */
 
     mpJourney: 'A · Your portfolio journey',
+mpActivate: "START MONITORING",
+mpEmailConfirmation: "You will receive a confirmation by email.",
 
     mpBase: 'Base 100 · EUR',
 
@@ -5481,6 +5469,9 @@ authInvalidCode: "Indtast en gyldig sekscifret kode.",
 authSendError: "Koden kunne ikke sendes. Prøv igen.",
 
 authVerifyError: "Koden er forkert eller udløbet.",
+
+mpActivate: "START OVERVÅGNING",
+mpEmailConfirmation: "Du modtager en bekræftelse på din e-mail.",
 
 authLogoutError: "Du kunne ikke logges ud. Prøv igen.",
 
