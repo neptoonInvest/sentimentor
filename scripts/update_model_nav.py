@@ -440,6 +440,10 @@ def get_model_weights(
 # 05B · ST DAILY PLAYER ROTATION
 # =====================================================
 
+class ModelUnavailable(Exception):
+    """Expected market availability event, not a structural error."""
+
+
 def get_effective_weights(
     portfolio, weights, instrument_returns,
     unavailable_returns, date
@@ -463,7 +467,7 @@ def get_effective_weights(
             effective_weights[ticker] = weight
             continue
         if not reserves:
-            raise ValueError(
+            raise ModelUnavailable(
                 f"Model {portfolio['modelNo']}: No eligible reserve for {ticker} on {date}"
             )
         replacement = reserves.pop(0)
@@ -508,6 +512,7 @@ def update_single_model(
     )
 
     model_nav = history[-1][2]
+    reference.setdefault("lastValidValuationDate", history[-1][0])
 
     appended = 0
 
@@ -520,30 +525,39 @@ def update_single_model(
 
         effective_weights = weights
         substitutions = []
+        blocked = None
 
-        if 0 <= portfolio["modelNo"] <= 13:
-            effective_weights, substitutions = get_effective_weights(
-                portfolio, weights, instrument_returns,
-                unavailable_returns, date
+        try:
+            if 0 <= portfolio["modelNo"] <= 13:
+                effective_weights, substitutions = get_effective_weights(
+                    portfolio, weights, instrument_returns,
+                    unavailable_returns, date
+                )
+
+            missing = [
+                ticker for ticker in effective_weights
+                if date not in instrument_returns.get(ticker, {})
+                or date in unavailable_returns.get(ticker, [])
+            ]
+            if missing:
+                raise ModelUnavailable(f"Unavailable returns: {missing}")
+
+        except ModelUnavailable as exc:
+            blocked = str(exc)
+            substitutions = []
+
+        if blocked is not None:
+            model_return = 0.0
+            model_data.setdefault("objUnavailableModels", {}).setdefault(
+                model_no, {}
+            )[date] = blocked
+            print(f"Model {model_no} · {date} · CARRIED: {blocked}", flush=True)
+        else:
+            model_return = math.fsum(
+                weight * instrument_returns[ticker][date]
+                for ticker, weight in effective_weights.items()
             )
-
-        missing = [
-            ticker
-            for ticker in effective_weights
-            if date not in instrument_returns.get(ticker, {})
-        ]
-
-        if missing:
-
-            raise ValueError(
-                f"Model {model_no}: "
-                f"Missing returns on {date}: {missing}"
-            )
-
-        model_return = math.fsum(
-            weight * instrument_returns[ticker][date]
-            for ticker, weight in effective_weights.items()
-        )
+            reference["lastValidValuationDate"] = date
 
         model_nav *= (
             1 + model_return
@@ -593,6 +607,8 @@ def update_single_model(
             history[-1][2] / BASE_NAV - 1
         )
     })
+
+    reference["valuationAvailable"] = history[-1][0] not in model_data.get("objUnavailableModels", {}).get(model_no, {})
 
     return appended
 
@@ -685,6 +701,11 @@ def update_benchmark(
             daily_return,
             nav
         ])
+
+    unavailable = set(instrument_data.get("objUnavailableReturns", {}).get(BENCHMARK, []))
+    if unavailable.intersection(new_dates):
+        flags = model_data.setdefault("objUnavailableBenchmarkDates", [])
+        flags[:] = sorted(set(flags).union(unavailable.intersection(new_dates)))
 
     return len(new_dates)
 
