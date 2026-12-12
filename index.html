@@ -11795,32 +11795,6 @@ function getSTModelName(modelNo){
 
 
 
-function customHistory(holdings){
-  const total = holdings.reduce((sum,h)=>sum+h.weight,0);
-  if(!total) return [];
-  const series = holdings.map(h=>({
-    ticker: h.tickerExchange,
-    weight: h.weight/total,
-    rows: getNAVHistory('instrument',h.tickerExchange,false)
-  }));
-  if(series.some(s=>!s.rows.length)) return [];
-  const maps = series.map(s=>new Map(s.rows.map(r=>[r.date,r])));
-  const dates = series[0].rows.map(r=>r.date).filter(d=>maps.every(m=>m.has(d)));
-  let nav=100;
-  const result=dates.map((date,i)=>{
-    const r=i===0?0:series.reduce((sum,s,j)=>sum+s.weight*maps[j].get(date).retDailyAdjClose_EUR,0);
-    nav*=1+r;
-    return {date,navEUR:nav,retDailyAdjClose_EUR:r,indicative:false};
-  });
-  const live=series.map(s=>SM_STATE.objTodayInstruments[s.ticker]);
-  const last=result.at(-1);
-  if(last && live.every(r=>r?.usable && r.baseDate===last.date && Number.isFinite(r.retDailyAdjClose_EUR)) && live.some(r=>r.updated)){
-    const date=live.map(r=>r.date).sort().at(-1);
-    const r=series.reduce((sum,s,i)=>sum+s.weight*live[i].retDailyAdjClose_EUR,0);
-    if(date>last.date) result.push({date,navEUR:nav*(1+r),retDailyAdjClose_EUR:r,indicative:true});
-  }
-  return result;
-}
 
 
 
