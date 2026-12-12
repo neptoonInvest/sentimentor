@@ -1349,7 +1349,7 @@ function customHistory(holdings){
 
 
   /* ---------------------------------------------
-     HISTORICAL NAV · UNCHANGED
+  HISTORICAL NAV · FLEX WEIGHT NORMALIZATION
   --------------------------------------------- */
 
   if(series.some(s => !s.rows.length)) return [];
@@ -1362,19 +1362,63 @@ function customHistory(holdings){
     .map(r => r.date)
     .filter(d => maps.every(m => m.has(d)));
 
+
+  /* ---------------------------------------------
+     HISTORICAL FLEX · AVAILABILITY NORMALIZATION
+  --------------------------------------------- */
+
+  const unavailableReturns =
+    SM_STATE.instruments.objUnavailableReturns || {};
+
+  const unavailableSets = series.map(s =>
+    new Set(unavailableReturns[s.ticker] || [])
+  );
+
   let nav = 100;
 
   const result = dates.map((date,i) => {
 
-    const r = i === 0
-      ? 0
-      : series.reduce(
-          (sum,s,j) =>
-            sum +
-            s.weight *
-            maps[j].get(date).retDailyAdjClose_EUR,
-          0
-        );
+    let weightedReturn = 0;
+
+    let validWeight = 0;
+
+    if(i > 0){
+
+      for(let j = 0; j < series.length; j++){
+
+        const s = series[j];
+
+        const row = maps[j].get(date);
+
+        /* EXCLUDE MISSING AND RECOVERY DAYS */
+
+        if(
+          unavailableSets[j].has(date) ||
+          !row ||
+          !Number.isFinite(s.weight) ||
+          s.weight <= 0 ||
+          !Number.isFinite(row.retDailyAdjClose_EUR) ||
+          row.retDailyAdjClose_EUR <= -1
+        ){
+
+          continue;
+
+        }
+
+        weightedReturn +=
+          s.weight * row.retDailyAdjClose_EUR;
+
+        validWeight += s.weight;
+
+      }
+
+    }
+
+    /* NORMALIZE AVAILABLE WEIGHTS */
+
+    const r = validWeight > 0
+      ? weightedReturn / validWeight
+      : 0;
 
     nav *= 1 + r;
 
@@ -1386,6 +1430,7 @@ function customHistory(holdings){
     };
 
   });
+
 
 
   /* ---------------------------------------------
