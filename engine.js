@@ -389,53 +389,44 @@ function calculateTodayInstruments(){
        price-basis inconsistency.
     --------------------------------------------- */
 
-    const quote = quotes[ticker];
+/* ---------------------------------------------
+   CORPORATE ACTION / PRICE ANCHOR
+--------------------------------------------- */
 
-    if(local.updated){
+const quote = quotes[ticker];
 
-      const previousClose =
-        quote.previousClose;
+let returnAnchor = reference.lastClose;
 
-      if(
-        !smValidPrice(previousClose) ||
+if(local.updated){
 
-        Math.abs(
-          previousClose /
-          reference.lastClose - 1
-        ) > 0.0001
-      ){
+  const previousClose = quote.previousClose;
 
-        local.price =
-          reference.lastClose;
+  if(!smValidPrice(previousClose)){
 
-        local.updated = false;
+    local.price = reference.lastClose;
+    local.updated = false;
+    local.usable = false;
+    local.date = reference.lastPriceDate;
+    local.timestamp = null;
+    local.status = "invalid-price-anchor";
 
-        local.usable = false;
+  }else{
 
-        local.date =
-          reference.lastPriceDate;
+    returnAnchor = previousClose;
 
-        local.timestamp = null;
+  }
 
-        local.status =
-          "price-anchor-mismatch";
-
-      }
-
-    }
+}
 
 
-    /* ---------------------------------------------
-       LOCAL RETURN
-    --------------------------------------------- */
+/* ---------------------------------------------
+   LOCAL RETURN
+--------------------------------------------- */
 
-    const retLocal =
+const retLocal =
+  local.price / returnAnchor - 1;
 
-      local.price /
-
-      reference.lastClose - 1;
-
-
+  
     /* ---------------------------------------------
        FX RETURN
     --------------------------------------------- */
@@ -528,11 +519,18 @@ function calculateTodayInstruments(){
       fx.updated;
 
 
-    const usable =
+const pendingRecovery =
 
-      local.usable &&
+  reference.pendingPriceRecovery === true;
 
-      fx.usable;
+
+const usable =
+
+  local.usable &&
+
+  fx.usable &&
+
+  !pendingRecovery;
 
 
     const dates = [
@@ -576,7 +574,11 @@ function calculateTodayInstruments(){
 
       fxTimestamp: fx.timestamp,
 
-      priceStatus: local.status,
+     priceStatus: pendingRecovery
+
+  ? "pending-price-recovery"
+
+  : local.status,
 
       fxStatus: fx.status,
 
@@ -626,6 +628,11 @@ function calculateTodayModels(){
 
     const reference = references[modelNo];
 
+    const isST =
+      modelNo >= 0 &&
+      modelNo <= 13;
+
+
     if(
       !reference ||
       !smValidPrice(reference.lastNAVEUR)
@@ -636,6 +643,7 @@ function calculateTodayModels(){
       );
 
     }
+
 
     let retEUR = 0;
 
@@ -648,9 +656,78 @@ function calculateTodayModels(){
     let date =
       reference.lastValuationDate;
 
+
     const holdings = [];
 
     const issues = [];
+
+    const substitutions = [];
+
+
+    /* ---------------------------------------------
+       INSTRUMENT RETURN AVAILABILITY
+    --------------------------------------------- */
+
+    function isAvailable(ticker){
+
+      const row = todayInstruments[ticker];
+
+      return (
+
+        row?.usable === true &&
+
+        row.baseDate ===
+          reference.lastValuationDate &&
+
+        Number.isFinite(
+          row.retDailyAdjClose_EUR
+        ) &&
+
+        row.retDailyAdjClose_EUR > -1
+
+      );
+
+    }
+
+
+    /* ---------------------------------------------
+       ST · BUILD AVAILABLE STRATEGIC BENCH
+    --------------------------------------------- */
+
+    const reserves = [];
+
+    const used = new Set(
+
+      portfolio.arrayHoldings.map(
+        h => h.tickerExchange
+      )
+
+    );
+
+
+    if(isST){
+
+      for(const reserve of
+        portfolio.arrayFallbacks || []
+      ){
+
+        const ticker =
+          reserve.tickerExchange;
+
+        if(
+          !used.has(ticker) &&
+          isAvailable(ticker)
+        ){
+
+          reserves.push(reserve);
+
+          used.add(ticker);
+
+        }
+
+      }
+
+    }
 
 
     /* ---------------------------------------------
@@ -659,28 +736,100 @@ function calculateTodayModels(){
 
     for(const holding of portfolio.arrayHoldings){
 
-      const ticker =
+      const originalTicker =
         holding.tickerExchange;
 
       const weight =
         holding.weight;
 
-      const instrument =
-        todayInstruments[ticker];
 
-
-      if(
-        !instrument ||
-        !smValidPrice(weight)
-      ){
+      if(!smValidPrice(weight)){
 
         throw new Error(
-          `Model ${modelNo} · Invalid holding ${ticker}`
+          `Model ${modelNo} · Invalid weight ${originalTicker}`
         );
 
       }
 
+
       totalWeight += weight;
+
+      let ticker = originalTicker;
+
+
+      /* -------------------------------------------
+         ST · PURE 1:1 PLAYER ROTATION
+      ------------------------------------------- */
+
+      if(
+        isST &&
+        !isAvailable(ticker) &&
+        reserves.length
+      ){
+
+        const reserve =
+          reserves.shift();
+
+        ticker =
+          reserve.tickerExchange;
+
+        substitutions.push({
+
+          out: originalTicker,
+
+          in: ticker,
+
+          weight
+
+        });
+
+      }
+
+
+      const instrument =
+        todayInstruments[ticker];
+
+      const instrumentUsable =
+        isAvailable(ticker);
+
+
+      /* -------------------------------------------
+         UNAVAILABLE POSITION
+      ------------------------------------------- */
+
+      if(!instrumentUsable){
+
+        usable = false;
+
+        issues.push(ticker);
+
+        holdings.push({
+
+          tickerExchange: ticker,
+
+          originalTicker,
+
+          weight,
+
+          retDailyAdjClose_EUR: null,
+
+          contribution: null,
+
+          usable: false,
+
+          substituted:
+            ticker !== originalTicker
+
+        });
+
+        continue;
+
+      }
+
+
+      /* -------------------------------------------
+         VALID WEIGHTED CONTRIBUTION
+      ------------------------------------------- */
 
       const contribution =
 
@@ -688,7 +837,9 @@ function calculateTodayModels(){
 
         instrument.retDailyAdjClose_EUR;
 
+
       retEUR += contribution;
+
 
       if(instrument.updated){
 
@@ -696,13 +847,6 @@ function calculateTodayModels(){
 
       }
 
-      if(!instrument.usable){
-
-        usable = false;
-
-        issues.push(ticker);
-
-      }
 
       if(instrument.date > date){
 
@@ -710,9 +854,12 @@ function calculateTodayModels(){
 
       }
 
+
       holdings.push({
 
         tickerExchange: ticker,
+
+        originalTicker,
 
         weight,
 
@@ -721,7 +868,10 @@ function calculateTodayModels(){
 
         contribution,
 
-        usable: instrument.usable
+        usable: true,
+
+        substituted:
+          ticker !== originalTicker
 
       });
 
@@ -737,6 +887,22 @@ function calculateTodayModels(){
       throw new Error(
         `Model ${modelNo} · Invalid total weight`
       );
+
+    }
+
+
+    /* ---------------------------------------------
+       BLOCK INCOMPLETE MODEL VALUATION
+    --------------------------------------------- */
+
+    if(!usable){
+
+      retEUR = 0;
+
+      updated = false;
+
+      date =
+        reference.lastValuationDate;
 
     }
 
@@ -780,7 +946,9 @@ function calculateTodayModels(){
 
       indicative: true,
 
-      holdings
+      holdings,
+
+      substitutions
 
     };
 
@@ -802,10 +970,10 @@ function calculateTodayModels(){
 
   );
 
+
   return output;
 
 }
-
 
 /* =====================================================
    10 · UNIVERSAL NAV HISTORY GETTER
@@ -1149,5 +1317,171 @@ async function loadSentiMentorData(){
     SM_STATE.loading = false;
 
   }
+
+}
+
+/* =====================================================
+   13 · CUSTOM PORTFOLIO HISTORY · FLEX
+===================================================== */
+
+function customHistory(holdings){
+
+  const total = holdings.reduce(
+    (sum,h) => sum + h.weight,
+    0
+  );
+
+  if(!total) return [];
+
+  const series = holdings.map(h => ({
+
+    ticker: h.tickerExchange,
+
+    weight: h.weight / total,
+
+    rows: getNAVHistory(
+      'instrument',
+      h.tickerExchange,
+      false
+    )
+
+  }));
+
+
+  /* ---------------------------------------------
+     HISTORICAL NAV · UNCHANGED
+  --------------------------------------------- */
+
+  if(series.some(s => !s.rows.length)) return [];
+
+  const maps = series.map(s =>
+    new Map(s.rows.map(r => [r.date,r]))
+  );
+
+  const dates = series[0].rows
+    .map(r => r.date)
+    .filter(d => maps.every(m => m.has(d)));
+
+  let nav = 100;
+
+  const result = dates.map((date,i) => {
+
+    const r = i === 0
+      ? 0
+      : series.reduce(
+          (sum,s,j) =>
+            sum +
+            s.weight *
+            maps[j].get(date).retDailyAdjClose_EUR,
+          0
+        );
+
+    nav *= 1 + r;
+
+    return {
+      date,
+      navEUR: nav,
+      retDailyAdjClose_EUR: r,
+      indicative: false
+    };
+
+  });
+
+
+  /* ---------------------------------------------
+     INDICATIVE NAV · FLEX WEIGHT NORMALIZATION
+  --------------------------------------------- */
+
+  const last = result.at(-1);
+
+  if(!last) return result;
+
+  let weightedReturn = 0;
+
+  let validWeight = 0;
+
+  let updated = false;
+
+  let date = last.date;
+
+
+  for(const s of series){
+
+    const instrument =
+      SM_STATE.objTodayInstruments[s.ticker];
+
+
+    /* EXCLUDE UNUSABLE INSTRUMENTS */
+
+    if(
+      !instrument ||
+      instrument.usable !== true ||
+      instrument.baseDate !== last.date ||
+      !Number.isFinite(s.weight) ||
+      s.weight <= 0 ||
+      !Number.isFinite(
+        instrument.retDailyAdjClose_EUR
+      ) ||
+      instrument.retDailyAdjClose_EUR <= -1
+    ){
+
+      continue;
+
+    }
+
+
+    /* ACCUMULATE AVAILABLE RETURNS AND WEIGHTS */
+
+    weightedReturn +=
+
+      s.weight *
+
+      instrument.retDailyAdjClose_EUR;
+
+    validWeight += s.weight;
+
+
+    if(instrument.updated){
+
+      updated = true;
+
+    }
+
+    if(instrument.date > date){
+
+      date = instrument.date;
+
+    }
+
+  }
+
+
+  /* ---------------------------------------------
+     APPEND NORMALIZED INDICATIVE RETURN
+  --------------------------------------------- */
+
+  if(
+    validWeight > 0 &&
+    updated &&
+    date > last.date
+  ){
+
+    const r = weightedReturn / validWeight;
+
+    result.push({
+
+      date,
+
+      navEUR: nav * (1 + r),
+
+      retDailyAdjClose_EUR: r,
+
+      indicative: true
+
+    });
+
+  }
+
+  return result;
 
 }
