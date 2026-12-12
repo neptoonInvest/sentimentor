@@ -431,7 +431,9 @@ def update_instrument(
     reference,
     prices,
     currency_history,
-    valuation_dates
+    valuation_dates,
+    exchange_dates,
+    unavailable_returns
 ):
 
     is_usd = ticker.endswith(".US")
@@ -515,9 +517,11 @@ def update_instrument(
         prices[last_price_date]["adjustedClose"]
     )
 
-    appended = 0
-
+    pending_recovery = reference.get("pendingPriceRecovery", False)
+    unavailable_dates = set(unavailable_returns.get(ticker, []))
     missing_price_dates = []
+    recovery_dates = []
+    appended = 0
 
 
     # -------------------------------------------------
@@ -563,9 +567,18 @@ def update_instrument(
 
             last_price_date = date
 
-        else:
+            if pending_recovery:
+                unavailable_dates.add(date)
+                recovery_dates.append(date)
+                pending_recovery = False
 
+        elif date in exchange_dates:
             missing_price_dates.append(date)
+            unavailable_dates.add(date)
+            pending_recovery = True
+
+        elif pending_recovery:
+            unavailable_dates.add(date)
 
 
         # ---------------------------------------------
@@ -664,14 +677,24 @@ def update_instrument(
         "lastEURUSD": previous_eurusd,
         "lastValuationDate": history[-1][0],
         "lastNAVLocal": nav_local,
-        "lastNAVEUR": nav_eur
+        "lastNAVEUR": nav_eur,
+        "pendingPriceRecovery": pending_recovery
     })
+
+    if unavailable_dates:
+        unavailable_returns[ticker] = sorted(unavailable_dates)
 
     if missing_price_dates:
 
         print(
-            f"{ticker} · No price observations on "
+            f"{ticker} · Missing price observations: "
             f"{missing_price_dates}",
+            flush=True
+        )
+
+    if recovery_dates:
+        print(
+            f"{ticker} · Price recovery dates: {recovery_dates}",
             flush=True
         )
 
@@ -870,6 +893,18 @@ def update_database():
 
 
     # -------------------------------------------------
+    # ESTABLISH EXCHANGE ACTIVITY
+    # -------------------------------------------------
+
+    exchange_activity = {}
+
+    for ticker, prices in objPrices.items():
+        exchange = ticker.rsplit(".", 1)[-1]
+        exchange_activity.setdefault(exchange, set()).update(prices.keys())
+
+    unavailable_returns = data.setdefault("objUnavailableReturns", {})
+
+    # -------------------------------------------------
     # UPDATE ALL INSTRUMENT HISTORIES
     # -------------------------------------------------
 
@@ -877,13 +912,17 @@ def update_database():
 
     for ticker in tickers:
 
+        exchange = ticker.rsplit(".", 1)[-1]
+
         appended = update_instrument(
             ticker,
             data["objInstruments"][ticker],
             data["objReferences"][ticker],
             objPrices[ticker],
             currency_history,
-            valuation_dates
+            valuation_dates,
+            exchange_activity[exchange],
+            unavailable_returns
         )
 
         total_appended += appended
