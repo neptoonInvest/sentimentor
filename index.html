@@ -3662,6 +3662,149 @@ body {
   font-weight:500;
 }
 
+/* =====================================================
+   ACCOUNT PANEL · LOGIN / SIGNUP SELECTOR
+===================================================== */
+
+#auth-panel .auth-mode-selector{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin:4px 0 22px;
+  border-bottom:1px solid #DCE2E9;
+}
+
+#auth-panel .auth-mode{
+  appearance:none;
+  background:transparent;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:0;
+  padding:10px 6px;
+  margin:0 0 -1px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:400;
+  color:#788594;
+  text-align:center;
+  cursor:pointer;
+  transition:color .15s, border-color .15s;
+}
+
+#auth-panel .auth-mode.active{
+  color:#4E79BD;
+  border-bottom-color:#4E79BD;
+  font-weight:500;
+}
+
+#auth-panel .auth-mode:hover{
+  color:#4E79BD;
+}
+
+#auth-panel .auth-mode:focus-visible{
+  outline:1px solid #4E79BD;
+  outline-offset:-4px;
+}
+
+#auth-panel .auth-mode:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+/* =====================================================
+   ACCOUNT PANEL · LOGIN / SIGNUP SELECTOR
+===================================================== */
+
+#auth-panel .auth-mode-selector{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin:0 0 14px;
+  border-bottom:1px solid #DCE2E9;
+}
+
+#auth-panel .auth-mode{
+  appearance:none;
+  background:transparent;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:0;
+  height:32px;
+  min-height:0;
+  padding:0 4px;
+  margin:0 0 -1px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.2;
+  color:#788594;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:none;
+}
+
+#auth-panel .auth-mode.active{
+  color:#4E79BD;
+  border-bottom-color:#4E79BD;
+  font-weight:500;
+}
+
+#auth-panel .auth-mode:hover{
+  color:#4E79BD;
+}
+
+#auth-panel .auth-mode:focus-visible{
+  outline:1px solid #4E79BD;
+  outline-offset:-3px;
+}
+
+#auth-panel .auth-mode:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+/* =====================================================
+   ACCOUNT PANEL · COMPACT TYPOGRAPHY
+===================================================== */
+
+#auth-panel h2{
+  font-size:18px;
+  font-weight:400;
+  line-height:1.3;
+  margin:0 0 8px;
+}
+
+#auth-panel .muted{
+  font-size:12px;
+  font-weight:400;
+  line-height:1.5;
+  margin:0 0 14px;
+}
+
+#auth-panel .auth-mode,
+#auth-panel .auth-mode.active{
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0;
+  text-transform:none;
+}
+
+#auth-panel .auth-label{
+  font-size:12px;
+  font-weight:400;
+}
+
+#auth-panel .auth-footnote{
+  font-size:10px;
+  font-weight:400;
+  line-height:1.4;
+}
+
+#auth-panel .auth-primary{
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0;
+}
 
 </style>
 
@@ -3872,25 +4015,60 @@ body {
   </div>
 
 
+ 
   <!-- =============================================
        STATE 1 · EMAIL ENTRY
   ============================================== -->
 
   <div id="auth-email-state">
 
-    <h2 data-lang="authJoinTitle">
-      Become a member
+    <!-- LOGIN / SIGNUP SELECTOR -->
+
+    <div class="auth-mode-selector">
+
+      <button
+        type="button"
+        class="auth-mode active"
+        data-auth-mode="login"
+        data-lang="authLoginTab"
+        aria-pressed="true"
+      >
+        Log in
+      </button>
+
+      <button
+        type="button"
+        class="auth-mode"
+        data-auth-mode="signup"
+        data-lang="authSignupTab"
+        aria-pressed="false"
+      >
+        Become a member
+      </button>
+
+    </div>
+
+
+    <!-- DYNAMIC TITLE AND SUBTITLE -->
+
+    <h2
+      id="auth-mode-title"
+      data-lang="authLoginTitle"
+    >
+      Welcome back
     </h2>
 
     <p
+      id="auth-mode-sub"
       class="muted"
-      data-lang="authJoinSub"
+      data-lang="authLoginSub"
     >
-      Keep your market ideas alive.
-      Follow your portfolios and receive a
-      notification when your targets are reached.
+      Log in with your email address and
+      access your portfolios in My Room.
     </p>
 
+
+    <!-- EMAIL FORM -->
 
     <form id="auth-email-form">
 
@@ -3933,6 +4111,10 @@ body {
 
   </div>
 
+
+  <!-- =============================================
+       STATE 2 · OTP VERIFICATION
+  ============================================== -->
 
   <!-- =============================================
        STATE 2 · OTP VERIFICATION
@@ -5882,6 +6064,10 @@ mpActivate: "START MY JOURNEY",
 mpFree: "Free. No investment obligation.",
 
 authLogout: "Sign out",
+authLoginTab: "Log in",
+authSignupTab: "Become a member",
+authLoginTitle: "Welcome back",
+authLoginSub: "Log in to access your portfolios in My Room.",
 
 
 /* STATUS MESSAGES */
@@ -6034,6 +6220,10 @@ authActive: "Gratis · Aktivt",
 authGoToRoom: "Gå til MitRum",
 
 authLogout: "Log ud",
+authLoginTab: "Log ind",
+authSignupTab: "Bliv medlem",
+authLoginTitle: "Velkommen tilbage",
+authLoginSub: "Log ind og få adgang til dine porteføljer i MitRum.",
 
 
 /* STATUS MESSAGES */
@@ -12888,6 +13078,53 @@ function renderMyPortfolio(){
 /* =====================================================
    HEADER · MARKET UPDATE TIMESTAMP
 ===================================================== */
+/* =====================================================
+   ACCOUNT PANEL · AUTHENTICATION MODE
+===================================================== */
+
+function renderAuthMode(){
+
+  const signup =
+    ACCOUNT_UI.mode === "signup";
+
+  document.querySelectorAll(
+    "#auth-panel [data-auth-mode]"
+  ).forEach(button => {
+
+    const active =
+      button.dataset.authMode === ACCOUNT_UI.mode;
+
+    button.classList.toggle("active", active);
+
+    button.setAttribute(
+      "aria-pressed",
+      String(active)
+    );
+
+  });
+
+
+  const title =
+    $("auth-mode-title");
+
+  const sub =
+    $("auth-mode-sub");
+
+
+  title.dataset.lang =
+    signup ? "authJoinTitle" : "authLoginTitle";
+
+  sub.dataset.lang =
+    signup ? "authJoinSub" : "authLoginSub";
+
+
+  title.textContent =
+    t(title.dataset.lang);
+
+  sub.textContent =
+    t(sub.dataset.lang);
+
+}
 
 function renderMarketStatus(){
 
@@ -12956,6 +13193,8 @@ const ACCOUNT_UI = {
 
   step:"email",
 
+  mode:"login",
+
   busy:false
 
 };
@@ -12983,6 +13222,9 @@ function setAuthMessage(key = null){
 ===================================================== */
 
 function renderAuthPanel(){
+
+
+  renderAuthMode();
 
   const member = isMember();
 
@@ -13086,6 +13328,37 @@ function bindAuthPanel(){
   $("auth-panel").dataset.bound = "true";
 
 
+/* -------------------------------------------------
+   LOGIN / SIGNUP MODE SELECTOR
+------------------------------------------------- */
+
+document.querySelectorAll(
+  "#auth-panel [data-auth-mode]"
+).forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    if(ACCOUNT_UI.busy) return;
+
+    const mode =
+      button.dataset.authMode;
+
+    if(mode !== "login" && mode !== "signup"){
+      return;
+    }
+
+    if(ACCOUNT_UI.mode === mode) return;
+
+    ACCOUNT_UI.mode = mode;
+
+    setAuthMessage();
+
+    renderAuthMode();
+
+  });
+
+});
+
   /* -------------------------------------------------
      BUSY STATE
   ------------------------------------------------- */
@@ -13149,7 +13422,10 @@ function bindAuthPanel(){
       try{
 
         const result =
-          await requestAuthOTP(email);
+     await requestAuthOTP(
+  email,
+  ACCOUNT_UI.mode
+);
 
         if(!result.success){
 
@@ -13373,11 +13649,13 @@ window.addEventListener(
 
       try{
 
-        const result = await requestAuthOTP(
+const result = await requestAuthOTP(
 
-          ACCOUNT_UI.pendingEmail
+  ACCOUNT_UI.pendingEmail,
 
-        );
+  ACCOUNT_UI.mode
+
+);
 
         if(!result.success){
 
@@ -13459,11 +13737,13 @@ window.addEventListener(
 
         }
 
-        ACCOUNT_UI.pendingEmail = null;
+ACCOUNT_UI.pendingEmail = null;
 
-        ACCOUNT_UI.step = "email";
+ACCOUNT_UI.step = "email";
 
-        $("auth-email").value = "";
+ACCOUNT_UI.mode = "login";
+
+$("auth-email").value = "";
 
         $("auth-otp").value = "";
 
