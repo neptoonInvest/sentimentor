@@ -515,7 +515,7 @@ def update_instrument(
         prices[last_price_date]["adjustedClose"]
     )
 
-       appended = 0
+    appended = 0
 
     missing_price_dates = []
 
@@ -559,7 +559,7 @@ def update_instrument(
                 - 1
             )
 
-                       return_anchor = current_adj_close
+            return_anchor = current_adj_close
 
             last_price_date = date
 
