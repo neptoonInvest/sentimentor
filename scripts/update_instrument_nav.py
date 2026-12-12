@@ -1,171 +1,147 @@
+import os
 import json
 import math
+import requests
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+
+EODHD_TOKEN = os.environ["EODHD_TOKEN"]
+
+EODHD_URL = "https://eodhd.com/api/eod"
+
+INPUT_FILE = "systemFixedPortfolios.json"
+OUTPUT_FILE = "systemInstrumentNAV.json"
 
 BASE_DATE = "2023-12-31"
 BASE_NAV = 100.0
 
-PORTFOLIOS_FILE = "systemFixedPortfolios.json"
-INSTRUMENTS_FILE = "systemInstrumentNAV.json"
-OUTPUT_FILE = "systemModelNAV.json"
-
 BENCHMARK = "EUNL.XETRA"
+FX_TICKER = "EURUSD.FOREX"
 
-MODEL_COLUMNS = [
+OVERLAP_DAYS = 14
+MAX_STALE_DAYS = 4
+
+COLUMNS = [
     "date",
+    "priceLocal",
+    "adjCloseLocal",
+    "retDailyAdjClose_Local",
+    "retDailyEUR_FX",
     "retDailyAdjClose_EUR",
+    "navLocal",
     "navEUR"
 ]
 
 
 # =====================================================
-# 01 · LOAD SOURCE DATABASES
+# 01 · LOAD EXISTING DATABASE
 # =====================================================
 
-def load_data():
-
-    with open(PORTFOLIOS_FILE, encoding="utf-8") as f:
-
-        portfolios = json.load(f)["arrayPortfolios"]
-
-    with open(INSTRUMENTS_FILE, encoding="utf-8") as f:
-
-        instrument_data = json.load(f)
+def load_database():
 
     with open(OUTPUT_FILE, encoding="utf-8") as f:
 
-        model_data = json.load(f)
+        data = json.load(f)
 
-    return (
-        portfolios,
-        instrument_data,
-        model_data
-    )
+    if data["version"] != "2.0":
 
+        raise ValueError("Invalid database version")
 
-# =====================================================
-# 02 · VALIDATE DATABASE METADATA
-# =====================================================
+    if data["baseDate"] != BASE_DATE:
 
-def validate_metadata(
-    portfolios,
-    instrument_data,
-    model_data
-):
+        raise ValueError("Invalid base date")
 
-    for data in [
-        instrument_data,
-        model_data
-    ]:
+    if data["baseNAV"] != BASE_NAV:
 
-        if data["version"] != "2.0":
+        raise ValueError("Invalid base NAV")
 
-            raise ValueError(
-                "Invalid database version"
-            )
+    if data["columns"] != COLUMNS:
 
-        if data["baseDate"] != BASE_DATE:
+        raise ValueError("Invalid instrument columns")
 
-            raise ValueError(
-                "Base date mismatch"
-            )
+    if data["referenceCurrency"] != "EUR":
 
-        if data["baseNAV"] != BASE_NAV:
+        raise ValueError("Invalid reference currency")
 
-            raise ValueError(
-                "Base NAV mismatch"
-            )
+    if data["fxAdjustment"] != "USD-only":
 
-        if data["referenceCurrency"] != "EUR":
+        raise ValueError("Invalid FX adjustment")
 
-            raise ValueError(
-                "Reference currency mismatch"
-            )
+    if data["fxTicker"] != FX_TICKER:
 
-        if data["fxAdjustment"] != "USD-only":
+        raise ValueError("Invalid FX ticker")
 
-            raise ValueError(
-                "FX adjustment mismatch"
-            )
+    if data.get("errors"):
 
-        if data["benchmark"] != BENCHMARK:
+        raise ValueError("Unresolved database errors")
 
-            raise ValueError(
-                "Benchmark mismatch"
-            )
-
-        if data.get("errors"):
-
-            raise ValueError(
-                "Unresolved database errors"
-            )
-
-    if model_data["columns"] != MODEL_COLUMNS:
-
-        raise ValueError(
-            "Invalid model columns"
-        )
-
-    if model_data["weightMethod"] != "fixed":
-
-        raise ValueError(
-            "Invalid model weight method"
-        )
-
-    if model_data["rebalanceFrequency"] != "daily":
-
-        raise ValueError(
-            "Invalid rebalancing frequency"
-        )
-
-    model_numbers = sorted([
-        portfolio["modelNo"]
-        for portfolio in portfolios
-    ])
-
-    if model_numbers != list(range(26)):
-
-        raise ValueError(
-            "Expected modelNo 0–25"
-        )
-
-    expected_models = {
-        str(model_no)
-        for model_no in model_numbers
-    }
-
-    if set(model_data["objModels"]) != expected_models:
-
-        raise ValueError(
-            "Model database mismatch"
-        )
-
-    if set(model_data["objReferences"]) != expected_models:
-
-        raise ValueError(
-            "Model references mismatch"
-        )
+    return data
 
 
 # =====================================================
-# 03 · VALIDATE EXISTING MODEL CALENDAR
+# 02 · EXTRACT UNIQUE TICKERS
 # =====================================================
 
-def validate_model_calendar(model_data):
+def load_tickers():
+
+    with open(INPUT_FILE, encoding="utf-8") as f:
+
+        data = json.load(f)
+
+    portfolios = data["arrayPortfolios"]
+
+    tickers = [BENCHMARK]
+
+    for portfolio in portfolios:
+
+        for holding in portfolio["arrayHoldings"]:
+
+            tickers.append(
+                holding["tickerExchange"]
+            )
+
+        for fallback in portfolio["arrayFallbacks"]:
+
+            tickers.append(
+                fallback["tickerExchange"]
+            )
+
+    return list(dict.fromkeys(tickers))
+
+
+# =====================================================
+# 03 · VALIDATE EXISTING VALUATION CALENDAR
+# =====================================================
+
+def validate_database(data, tickers):
+
+    instruments = data["objInstruments"]
+    references = data["objReferences"]
+
+    if set(tickers) != set(instruments):
+
+        raise ValueError(
+            "Instrument universe mismatch"
+        )
+
+    if set(tickers) != set(references):
+
+        raise ValueError(
+            "Instrument references mismatch"
+        )
 
     common_dates = None
 
-    for model_no, history in (
-        model_data["objModels"].items()
-    ):
+    for ticker in tickers:
+
+        history = instruments[ticker]
 
         if not history:
 
             raise ValueError(
-                f"Model {model_no}: Empty history"
+                f"{ticker}: Empty history"
             )
 
         dates = [
@@ -176,43 +152,13 @@ def validate_model_calendar(model_data):
         if dates != sorted(set(dates)):
 
             raise ValueError(
-                f"Model {model_no}: Invalid calendar"
+                f"{ticker}: Invalid history calendar"
             )
 
         if dates[0] != BASE_DATE:
 
             raise ValueError(
-                f"Model {model_no}: Invalid base date"
-            )
-
-        if history[0][2] != BASE_NAV:
-
-            raise ValueError(
-                f"Model {model_no}: Invalid base NAV"
-            )
-
-        last_nav = history[-1][2]
-
-        if not math.isfinite(last_nav) or last_nav <= 0:
-
-            raise ValueError(
-                f"Model {model_no}: Invalid last NAV"
-            )
-
-        reference = (
-            model_data["objReferences"][model_no]
-        )
-
-        if reference["lastValuationDate"] != dates[-1]:
-
-            raise ValueError(
-                f"Model {model_no}: Reference date mismatch"
-            )
-
-        if reference["lastNAVEUR"] != last_nav:
-
-            raise ValueError(
-                f"Model {model_no}: Reference NAV mismatch"
+                f"{ticker}: Invalid base date"
             )
 
         if common_dates is None:
@@ -222,649 +168,866 @@ def validate_model_calendar(model_data):
         elif dates != common_dates:
 
             raise ValueError(
-                f"Model {model_no}: Calendar mismatch"
+                f"{ticker}: Calendar mismatch"
             )
-
-    benchmark_history = (
-        model_data["objBenchmark"][BENCHMARK]
-    )
-
-    benchmark_dates = [
-        row[0]
-        for row in benchmark_history
-    ]
-
-    if benchmark_dates != common_dates:
-
-        raise ValueError(
-            "Existing benchmark calendar mismatch"
-        )
-
-    if model_data["lastValuationDate"] != common_dates[-1]:
-
-        raise ValueError(
-            "Model valuation date mismatch"
-        )
-
-    return common_dates
-
-
-# =====================================================
-# 04 · EXTRACT INSTRUMENT DAILY RETURNS
-# =====================================================
-
-def extract_instrument_returns(
-    instrument_data,
-    model_dates
-):
-
-    columns = instrument_data["columns"]
-
-    idx_date = columns.index("date")
-
-    idx_return = columns.index(
-        "retDailyAdjClose_EUR"
-    )
-
-    idx_nav = columns.index("navEUR")
-
-    instruments = (
-        instrument_data["objInstruments"]
-    )
-
-objReturns = {}
-
-common_dates = [
-    row[idx_date]
-    for row in instruments[BENCHMARK]
-]
-
-last_model_date = model_dates[-1]
-
-if common_dates[:len(model_dates)] != model_dates:
-
-    raise ValueError(
-        "Benchmark historical calendar mismatch"
-    )
-
-    for ticker, history in instruments.items():
-
-        if not history:
-
-            raise ValueError(
-                f"{ticker}: Empty history"
-            )
-
-        dates = [
-            row[idx_date]
-            for row in history
-        ]
-
-        if dates != sorted(set(dates)):
-
-            raise ValueError(
-                f"{ticker}: Invalid calendar"
-            )
-
-        if dates[0] != BASE_DATE:
-
-            raise ValueError(
-                f"{ticker}: Invalid base date"
-            )
-
-        if history[0][idx_nav] != BASE_NAV:
-
-            raise ValueError(
-                f"{ticker}: Invalid base NAV"
-            )
-
-if dates != common_dates:
-
-    print(
-        f"WARNING · {ticker}: "
-        "Instrument calendar differs from benchmark",
-        flush=True
-    )
-
-        returns = {}
-
-        for row in history:
-
-            date = row[idx_date]
-
-            if date <= last_model_date:
-
-                continue
-
-            daily_return = float(
-                row[idx_return]
-            )
-
-            if (
-                not math.isfinite(daily_return)
-                or daily_return <= -1.0
-            ):
-
-                raise ValueError(
-                    f"{ticker}: Invalid return on {date}"
-                )
-
-            returns[date] = daily_return
-
-        objReturns[ticker] = returns
-
-    if not common_dates:
-
-        raise ValueError(
-            "Instrument calendar unavailable"
-        )
-
-    new_dates = [
-        date
-        for date in common_dates
-        if date > last_model_date
-    ]
-
-    return objReturns, new_dates
-
-
-# =====================================================
-# 05 · VALIDATE AND EXTRACT MODEL WEIGHTS
-# =====================================================
-
-def get_model_weights(
-    portfolio,
-    instrument_returns
-):
-
-    model_no = portfolio["modelNo"]
-
-    holdings = portfolio["arrayHoldings"]
-
-    if not holdings:
-
-        raise ValueError(
-            f"Model {model_no}: No holdings"
-        )
-
-    weights = {}
-
-    for holding in holdings:
-
-        ticker = holding["tickerExchange"]
-
-        weight = float(
-            holding["weight"]
-        )
-
-        if not math.isfinite(weight) or weight <= 0:
-
-            raise ValueError(
-                f"Model {model_no}: Invalid weight {ticker}"
-            )
-
-        if ticker in weights:
-
-            raise ValueError(
-                f"Model {model_no}: Duplicate ticker {ticker}"
-            )
-
-        if ticker not in instrument_returns:
-
-            raise ValueError(
-                f"Model {model_no}: Missing instrument {ticker}"
-            )
-
-        weights[ticker] = weight
-
-    total_weight = math.fsum(
-        weights.values()
-    )
-
-    if not math.isclose(
-        total_weight,
-        1.0,
-        rel_tol=0,
-        abs_tol=0.000001
-    ):
-
-        raise ValueError(
-            f"Model {model_no}: "
-            f"Weights sum to {total_weight}"
-        )
-
-    return weights
-
-
-# =====================================================
-# 06 · APPEND MODEL NAV OBSERVATIONS
-# =====================================================
-
-def update_single_model(
-    portfolio,
-    model_data,
-    instrument_returns,
-    new_dates
-):
-
-    model_no = str(
-        portfolio["modelNo"]
-    )
-
-    weights = get_model_weights(
-        portfolio,
-        instrument_returns
-    )
-
-    history = (
-        model_data["objModels"][model_no]
-    )
-
-    reference = (
-        model_data["objReferences"][model_no]
-    )
-
-    model_nav = history[-1][2]
-
-    appended = 0
-
-
-    # -------------------------------------------------
-    # DAILY FIXED-WEIGHT COMPOUNDING
-    # -------------------------------------------------
-
-for date in new_dates:
-
-    missing = [
-        ticker
-        for ticker in weights
-        if date not in instrument_returns.get(ticker, {})
-    ]
-
-    if missing:
-
-        raise ValueError(
-            f"Model {model_no}: "
-            f"Missing returns on {date}: {missing}"
-        )
-
-    model_return = math.fsum(
-        weight * instrument_returns[ticker][date]
-        for ticker, weight in weights.items()
-    )
-
-        model_nav *= (
-            1 + model_return
-        )
 
         if (
-            not math.isfinite(model_nav)
-            or model_nav <= 0
+            references[ticker]["lastValuationDate"]
+            != dates[-1]
         ):
 
             raise ValueError(
-                f"Model {model_no}: "
-                f"Invalid NAV on {date}"
+                f"{ticker}: Reference date mismatch"
             )
+
+    return common_dates[-1]
+
+
+# =====================================================
+# 04 · DETERMINE FETCH WINDOW
+# =====================================================
+
+def get_fetch_window(data, last_valuation_date):
+
+    reference_dates = [
+        last_valuation_date
+    ]
+
+    for reference in data["objReferences"].values():
+
+        reference_dates.append(
+            reference["lastPriceDate"]
+        )
+
+        reference_dates.append(
+            reference["lastFXDate"]
+        )
+
+    earliest_date = min(reference_dates)
+
+    start_date = (
+        datetime.strptime(
+            earliest_date,
+            "%Y-%m-%d"
+        )
+        - timedelta(days=OVERLAP_DAYS)
+    ).strftime("%Y-%m-%d")
+
+    end_date = (
+        datetime.now(timezone.utc)
+        - timedelta(days=1)
+    ).strftime("%Y-%m-%d")
+
+    return start_date, end_date
+
+
+# =====================================================
+# 05 · FETCH EODHD DATA
+# =====================================================
+
+def fetch_eod_data(
+    ticker,
+    start_date,
+    end_date
+):
+
+    response = requests.get(
+        f"{EODHD_URL}/{ticker}",
+        params={
+            "api_token": EODHD_TOKEN,
+            "from": start_date,
+            "to": end_date,
+            "period": "d",
+            "fmt": "json"
+        },
+        timeout=30
+    )
+
+    if not response.ok:
+
+        raise ValueError(
+            f"{ticker}: HTTP {response.status_code}"
+        )
+
+    data = response.json()
+
+    if not isinstance(data, list):
+
+        raise ValueError(
+            f"{ticker}: Invalid EODHD response"
+        )
+
+    return data
+
+
+# =====================================================
+# 06 · VALIDATE NUMERIC PRICES
+# =====================================================
+
+def valid_price(value):
+
+    try:
+
+        value = float(value)
+
+    except (TypeError, ValueError):
+
+        return None
+
+    if not math.isfinite(value):
+
+        return None
+
+    if value <= 0:
+
+        return None
+
+    return value
+
+
+# =====================================================
+# 07 · FETCH CURRENCY HISTORY
+# =====================================================
+
+def fetch_currency_history(
+    start_date,
+    end_date
+):
+
+    data = fetch_eod_data(
+        FX_TICKER,
+        start_date,
+        end_date
+    )
+
+    prices = {}
+
+    for row in data:
+
+        date = row.get("date")
+
+        close = valid_price(
+            row.get("close")
+        )
+
+        if date is None or close is None:
+
+            continue
+
+        if date > end_date:
+
+            continue
+
+        prices[date] = close
+
+    if not prices:
+
+        raise ValueError(
+            "No valid EURUSD observations"
+        )
+
+    print(
+        f"EURUSD · {len(prices)} observations "
+        f"· Latest {max(prices)}",
+        flush=True
+    )
+
+    return prices
+
+
+# =====================================================
+# 08 · FETCH INSTRUMENT HISTORY
+# =====================================================
+
+def fetch_daily_prices(
+    ticker,
+    start_date,
+    end_date
+):
+
+    data = fetch_eod_data(
+        ticker,
+        start_date,
+        end_date
+    )
+
+    prices = {}
+
+    for row in data:
+
+        date = row.get("date")
+
+        raw_close = valid_price(
+            row.get("close")
+        )
+
+        adjusted_close = valid_price(
+            row.get("adjusted_close")
+        )
+
+        if (
+            date is None
+            or raw_close is None
+            or adjusted_close is None
+        ):
+
+            continue
+
+        if date > end_date:
+
+            continue
+
+        prices[date] = {
+            "close": raw_close,
+            "adjustedClose": adjusted_close
+        }
+
+    if not prices:
+
+        raise ValueError(
+            f"{ticker}: No valid prices"
+        )
+
+    return prices
+
+
+# =====================================================
+# 09 · VALIDATE PRICE FRESHNESS
+# =====================================================
+
+def validate_freshness(
+    ticker,
+    last_price_date,
+    end_date
+):
+
+    stale_days = (
+        datetime.strptime(
+            end_date,
+            "%Y-%m-%d"
+        )
+        -
+        datetime.strptime(
+            last_price_date,
+            "%Y-%m-%d"
+        )
+    ).days
+
+    if stale_days > MAX_STALE_DAYS:
+
+        raise ValueError(
+            f"{ticker}: Price history stale "
+            f"by {stale_days} calendar days"
+        )
+
+
+# =====================================================
+# 10 · UPDATE SINGLE INSTRUMENT
+# =====================================================
+
+def update_instrument(
+    ticker,
+    history,
+    reference,
+    prices,
+    currency_history,
+    valuation_dates
+):
+
+    is_usd = ticker.endswith(".US")
+
+    last_valuation_date = history[-1][0]
+
+    last_price_date = reference["lastPriceDate"]
+
+    last_fx_date = reference["lastFXDate"]
+
+
+    # -------------------------------------------------
+    # REQUIRE OVERLAPPING PRICE OBSERVATION
+    # -------------------------------------------------
+
+    if last_price_date not in prices:
+
+        raise ValueError(
+            f"{ticker}: Missing overlapping price "
+            f"on {last_price_date}"
+        )
+
+    if is_usd and last_fx_date not in currency_history:
+
+        raise ValueError(
+            f"{ticker}: Missing overlapping FX price "
+            f"on {last_fx_date}"
+        )
+
+
+    # -------------------------------------------------
+    # PROTECT AGAINST LATE HISTORICAL DATA
+    # -------------------------------------------------
+
+    late_dates = [
+        date
+        for date in prices
+        if (
+            last_price_date < date
+            <= last_valuation_date
+        )
+    ]
+
+    if late_dates:
+
+        raise ValueError(
+            f"{ticker}: Late historical prices "
+            f"{late_dates}"
+        )
+
+
+    # -------------------------------------------------
+    # LOAD EXISTING NAV
+    # -------------------------------------------------
+
+    previous_close = history[-1][1]
+
+    previous_adj_close = history[-1][2]
+
+    nav_local = history[-1][6]
+
+    nav_eur = history[-1][7]
+
+    previous_eurusd = (
+        currency_history[last_fx_date]
+        if is_usd
+        else reference["lastEURUSD"]
+    )
+
+
+    # -------------------------------------------------
+    # REBASE ADJUSTED CLOSE RETURN CALCULATION
+    #
+    # Use the overlapping adjusted close from
+    # the CURRENT API response.
+    #
+    # Existing historical rows remain untouched.
+    # -------------------------------------------------
+
+    return_anchor = (
+        prices[last_price_date]["adjustedClose"]
+    )
+
+       appended = 0
+
+    missing_price_dates = []
+
+
+    # -------------------------------------------------
+    # APPEND NEW VALUATION DATES
+    # -------------------------------------------------
+
+    for date in valuation_dates:
+
+        if date <= last_valuation_date:
+
+            continue
+
+        ret_daily_local = 0.0
+
+        ret_daily_fx = 0.0
+
+        current_close = previous_close
+
+        current_adj_close = previous_adj_close
+
+        current_eurusd = previous_eurusd
+
+
+        # ---------------------------------------------
+        # LOCAL STOCK RETURN
+        # ---------------------------------------------
+
+        if date in prices:
+
+            current_close = prices[date]["close"]
+
+            current_adj_close = (
+                prices[date]["adjustedClose"]
+            )
+
+            ret_daily_local = (
+                current_adj_close
+                / return_anchor
+                - 1
+            )
+
+                       return_anchor = current_adj_close
+
+            last_price_date = date
+
+        else:
+
+            missing_price_dates.append(date)
+
+
+        # ---------------------------------------------
+        # DAILY FX RETURN
+        # ---------------------------------------------
+
+        if date in currency_history:
+
+            current_eurusd = currency_history[date]
+
+            last_fx_date = date
+
+        if is_usd:
+
+            ret_daily_fx = (
+                previous_eurusd
+                / current_eurusd
+                - 1
+            )
+
+
+        # ---------------------------------------------
+        # COMBINED EUR RETURN
+        # ---------------------------------------------
+
+        ret_daily_eur = (
+            (1 + ret_daily_local)
+            * (1 + ret_daily_fx)
+            - 1
+        )
+
+
+        # ---------------------------------------------
+        # COMPOUND EXISTING NAV
+        # ---------------------------------------------
+
+        nav_local *= (
+            1 + ret_daily_local
+        )
+
+        nav_eur *= (
+            1 + ret_daily_eur
+        )
+
+        if (
+            not math.isfinite(nav_local)
+            or not math.isfinite(nav_eur)
+            or nav_local <= 0
+            or nav_eur <= 0
+        ):
+
+            raise ValueError(
+                f"{ticker}: Invalid NAV on {date}"
+            )
+
+
+        # ---------------------------------------------
+        # APPEND DAILY OBSERVATION
+        # ---------------------------------------------
 
         history.append([
             date,
-            model_return,
-            model_nav
+            current_close,
+            current_adj_close,
+            ret_daily_local,
+            ret_daily_fx,
+            ret_daily_eur,
+            nav_local,
+            nav_eur
         ])
+
+
+        # ---------------------------------------------
+        # UPDATE DAILY STATE
+        # ---------------------------------------------
+
+        previous_close = current_close
+
+        previous_adj_close = current_adj_close
+
+        previous_eurusd = current_eurusd
 
         appended += 1
 
 
     # -------------------------------------------------
-    # UPDATE MODEL REFERENCES
+    # UPDATE INSTRUMENT REFERENCES
     # -------------------------------------------------
 
     reference.update({
+        "isUSD": is_usd,
+        "lastPriceDate": last_price_date,
+        "lastAdjustedClose": return_anchor,
+        "lastClose": previous_close,
+        "lastFXDate": last_fx_date,
+        "lastEURUSD": previous_eurusd,
         "lastValuationDate": history[-1][0],
-        "lastDailyReturnEUR": history[-1][1],
-        "lastNAVEUR": history[-1][2],
-        "totalReturnEUR": (
-            history[-1][2] / BASE_NAV - 1
-        )
+        "lastNAVLocal": nav_local,
+        "lastNAVEUR": nav_eur
     })
+
+    if missing_price_dates:
+
+        print(
+            f"{ticker} · No price observations on "
+            f"{missing_price_dates}",
+            flush=True
+        )
 
     return appended
 
 
 # =====================================================
-# 07 · APPEND BENCHMARK HISTORY
-# =====================================================
-
-def update_benchmark(
-    instrument_data,
-    model_data,
-    new_dates
-):
-
-    columns = instrument_data["columns"]
-
-    idx_date = columns.index("date")
-
-    idx_return = columns.index(
-        "retDailyAdjClose_EUR"
-    )
-
-    idx_nav = columns.index("navEUR")
-
-    instrument_history = (
-        instrument_data["objInstruments"][BENCHMARK]
-    )
-
-    benchmark_history = (
-        model_data["objBenchmark"][BENCHMARK]
-    )
-
-    last_benchmark_date = (
-        benchmark_history[-1][0]
-    )
-
-    source_history = {
-        row[idx_date]: row
-        for row in instrument_history
-    }
-
-
-    # -------------------------------------------------
-    # VALIDATE EXISTING BENCHMARK NAV ANCHOR
-    # -------------------------------------------------
-
-    source_nav = (
-        source_history[last_benchmark_date][idx_nav]
-    )
-
-    stored_nav = benchmark_history[-1][2]
-
-    if not math.isclose(
-        source_nav,
-        stored_nav,
-        rel_tol=0.000000001,
-        abs_tol=0.000000001
-    ):
-
-        raise ValueError(
-            "Benchmark NAV anchor mismatch"
-        )
-
-
-    # -------------------------------------------------
-    # APPEND NEW BENCHMARK OBSERVATIONS
-    # -------------------------------------------------
-
-    for date in new_dates:
-
-        row = source_history[date]
-
-        daily_return = row[idx_return]
-
-        nav = row[idx_nav]
-
-        if (
-            not math.isfinite(daily_return)
-            or daily_return <= -1.0
-            or not math.isfinite(nav)
-            or nav <= 0
-        ):
-
-            raise ValueError(
-                f"Invalid benchmark observation on {date}"
-            )
-
-        benchmark_history.append([
-            date,
-            daily_return,
-            nav
-        ])
-
-    return len(new_dates)
-
-
-# =====================================================
-# 08 · DAILY MODEL DATABASE UPDATE
+# 11 · DAILY DATABASE UPDATE
 # =====================================================
 
 def update_database():
 
-    (
-        portfolios,
-        instrument_data,
-        model_data
-    ) = load_data()
+    data = load_database()
 
-    validate_metadata(
-        portfolios,
-        instrument_data,
-        model_data
+    tickers = load_tickers()
+
+    last_valuation_date = validate_database(
+        data,
+        tickers
     )
 
-    model_dates = validate_model_calendar(
-        model_data
+    start_date, end_date = get_fetch_window(
+        data,
+        last_valuation_date
     )
 
-    last_model_date = model_dates[-1]
+    print("\nSENTIMENTOR · INSTRUMENT NAV UPDATE")
 
-    instrument_returns, new_dates = (
-        extract_instrument_returns(
-            instrument_data,
-            model_dates
-        )
-    )
-
-    print("\nSENTIMENTOR · MODEL NAV UPDATE")
-
-    print(f"Models: {len(portfolios)}")
+    print(f"Instruments: {len(tickers)}")
 
     print(
-        f"Last model valuation: "
-        f"{last_model_date}"
+        f"Last valuation date: "
+        f"{last_valuation_date}"
     )
 
-    print(
-        f"New valuation dates: "
-        f"{len(new_dates)}"
-    )
+    print(f"Fetch from: {start_date}")
+
+    print(f"Fetch to: {end_date}")
 
 
     # -------------------------------------------------
     # NOTHING TO UPDATE
     # -------------------------------------------------
 
-    if not new_dates:
+    if end_date <= last_valuation_date:
 
-        print("\nNo new model observations")
+        print("\nNo new eligible valuation dates")
 
         return None
 
-    print(f"New dates: {new_dates}")
+
+    # -------------------------------------------------
+    # FETCH EURUSD ONCE
+    # -------------------------------------------------
+
+    currency_history = fetch_currency_history(
+        start_date,
+        end_date
+    )
+
+    validate_freshness(
+        FX_TICKER,
+        max(currency_history),
+        end_date
+    )
 
 
     # -------------------------------------------------
-    # UPDATE ALL MODELS
+    # FETCH ALL INSTRUMENTS
+    # -------------------------------------------------
+
+    objPrices = {}
+
+    errors = {}
+
+    total = len(tickers)
+
+    for i, ticker in enumerate(
+        tickers,
+        start=1
+    ):
+
+        try:
+
+            prices = fetch_daily_prices(
+                ticker,
+                start_date,
+                end_date
+            )
+
+            validate_freshness(
+                ticker,
+                max(prices),
+                end_date
+            )
+
+            objPrices[ticker] = prices
+
+            print(
+                f"[{i}/{total}] {ticker} "
+                f"OK · {len(prices)} prices "
+                f"· Latest {max(prices)}",
+                flush=True
+            )
+
+        except Exception as e:
+
+            message = str(e).replace(
+                EODHD_TOKEN,
+                "[REDACTED]"
+            )
+
+            errors[ticker] = message
+
+            print(
+                f"[{i}/{total}] {ticker} "
+                f"ERROR: {message}",
+                flush=True
+            )
+
+
+    # -------------------------------------------------
+    # ABORT IF ANY INSTRUMENT FETCH FAILED
+    # -------------------------------------------------
+
+    if errors:
+
+        raise RuntimeError(
+            f"{len(errors)} instrument errors. "
+            "Existing database preserved."
+        )
+
+
+    # -------------------------------------------------
+    # BUILD NEW COMMON VALUATION CALENDAR
+    # -------------------------------------------------
+
+    valuation_dates = set(
+        currency_history.keys()
+    )
+
+    for prices in objPrices.values():
+
+        valuation_dates.update(
+            prices.keys()
+        )
+
+    valuation_dates = sorted([
+        date
+        for date in valuation_dates
+        if (
+            last_valuation_date < date
+            <= end_date
+        )
+    ])
+
+    if not valuation_dates:
+
+        print("\nNo new market observations")
+
+        return None
+
+    print(
+        f"\nNew valuation dates: "
+        f"{valuation_dates}"
+    )
+
+
+    # -------------------------------------------------
+    # VALIDATE CURRENCY HISTORY CONTINUITY
+    # -------------------------------------------------
+
+    existing_currency_history = dict(
+        data["objCurrencies"][FX_TICKER]
+    )
+
+    last_currency_date = max(
+        existing_currency_history
+    )
+
+    late_fx_dates = [
+        date
+        for date in currency_history
+        if (
+            last_currency_date < date
+            <= last_valuation_date
+        )
+    ]
+
+    if late_fx_dates:
+
+        raise ValueError(
+            f"Late historical FX observations: "
+            f"{late_fx_dates}"
+        )
+
+
+    # -------------------------------------------------
+    # UPDATE ALL INSTRUMENT HISTORIES
     # -------------------------------------------------
 
     total_appended = 0
 
-    total = len(portfolios)
+    for ticker in tickers:
 
-    for i, portfolio in enumerate(
-        portfolios,
-        start=1
-    ):
-
-        model_no = str(
-            portfolio["modelNo"]
-        )
-
-        appended = update_single_model(
-            portfolio,
-            model_data,
-            instrument_returns,
-            new_dates
+        appended = update_instrument(
+            ticker,
+            data["objInstruments"][ticker],
+            data["objReferences"][ticker],
+            objPrices[ticker],
+            currency_history,
+            valuation_dates
         )
 
         total_appended += appended
 
         reference = (
-            model_data["objReferences"][model_no]
+            data["objReferences"][ticker]
         )
 
         print(
-            f"[{i}/{total}] "
-            f"Model {model_no} · "
-            f"{portfolio['modelLabel']} · "
+            f"{ticker} · "
             f"Appended {appended} · "
+            f"NAV LOCAL "
+            f"{reference['lastNAVLocal']:.2f} · "
             f"NAV EUR "
-            f"{reference['lastNAVEUR']:.2f} · "
-            f"Daily "
-            f"{reference['lastDailyReturnEUR'] * 100:+.2f}%",
+            f"{reference['lastNAVEUR']:.2f}",
             flush=True
         )
 
 
     # -------------------------------------------------
-    # UPDATE BENCHMARK
+    # APPEND CURRENCY OBSERVATIONS
     # -------------------------------------------------
 
-    benchmark_appended = update_benchmark(
-        instrument_data,
-        model_data,
-        new_dates
-    )
+    for date, close in sorted(
+        currency_history.items()
+    ):
 
-    print(
-        f"\nBenchmark {BENCHMARK} · "
-        f"Appended {benchmark_appended}",
-        flush=True
-    )
+        if date > last_valuation_date:
+
+            data["objCurrencies"][FX_TICKER].append([
+                date,
+                close
+            ])
 
 
     # -------------------------------------------------
-    # VALIDATE APPENDED OBSERVATIONS
+    # FINAL VALIDATION
     # -------------------------------------------------
 
     expected_appended = (
-        len(portfolios)
-        * len(new_dates)
+        len(tickers)
+        * len(valuation_dates)
     )
 
     if total_appended != expected_appended:
 
         raise ValueError(
-            "Unexpected model observation count"
+            "Unexpected observation count"
         )
 
-    final_date = new_dates[-1]
+    final_date = validate_database(
+        data,
+        tickers
+    )
+
+    if final_date != valuation_dates[-1]:
+
+        raise ValueError(
+            "Final valuation date mismatch"
+        )
 
 
     # -------------------------------------------------
     # UPDATE DATABASE METADATA
     # -------------------------------------------------
 
-    model_data["updatedAt"] = (
+    data["updatedAt"] = (
         datetime.now(timezone.utc).isoformat()
     )
 
-    model_data["instrumentDataUpdatedAt"] = (
-        instrument_data["updatedAt"]
-    )
+    data["lastValuationDate"] = final_date
 
-    model_data["lastValuationDate"] = final_date
+    data["errors"] = {}
 
-    model_data["errors"] = {}
+    print("\nINSTRUMENT UPDATE SUMMARY")
 
-
-    # -------------------------------------------------
-    # FINAL CALENDAR VALIDATION
-    # -------------------------------------------------
-
-    final_calendar = validate_model_calendar(
-        model_data
-    )
-
-    expected_calendar = (
-        model_dates + new_dates
-    )
-
-    if final_calendar != expected_calendar:
-
-        raise ValueError(
-            "Final model calendar mismatch"
-        )
-
-
-    # -------------------------------------------------
-    # SUMMARY
-    # -------------------------------------------------
-
-    print("\nMODEL UPDATE SUMMARY")
-
-    print(f"Models: {len(portfolios)}")
+    print(f"Instruments: {len(tickers)}")
 
     print(
         f"New valuation dates: "
-        f"{len(new_dates)}"
+        f"{len(valuation_dates)}"
     )
 
     print(
-        f"Model observations appended: "
+        f"Observations appended: "
         f"{total_appended}"
-    )
-
-    print(
-        f"Benchmark observations appended: "
-        f"{benchmark_appended}"
     )
 
     print(f"Last valuation date: {final_date}")
 
     print("Errors: 0")
 
-    return model_data
+    return data
 
 
 # =====================================================
-# 09 · MAIN · ATOMIC DATABASE UPDATE
+# 12 · MAIN · ATOMIC DATABASE UPDATE
 # =====================================================
 
 if __name__ == "__main__":
 
-    output = update_database()
+    try:
 
-    if output is None:
+        output = update_database()
 
-        print("\nDATABASE UNCHANGED")
+        if output is None:
 
-    else:
+            print("\nDATABASE UNCHANGED")
 
-        output_path = Path(OUTPUT_FILE)
+        else:
 
-        temporary_path = (
-            output_path.with_suffix(
-                ".json.tmp"
-            )
-        )
+            output_path = Path(OUTPUT_FILE)
 
-        with open(
-            temporary_path,
-            "w",
-            encoding="utf-8"
-        ) as f:
-
-            json.dump(
-                output,
-                f,
-                ensure_ascii=False,
-                allow_nan=False,
-                separators=(",", ":")
+            temporary_path = (
+                output_path.with_suffix(
+                    ".json.tmp"
+                )
             )
 
-        temporary_path.replace(output_path)
+            with open(
+                temporary_path,
+                "w",
+                encoding="utf-8"
+            ) as f:
 
-        print(
-            f"\nUPDATED: {OUTPUT_FILE}"
+                json.dump(
+                    output,
+                    f,
+                    ensure_ascii=False,
+                    allow_nan=False,
+                    separators=(",", ":")
+                )
+
+            temporary_path.replace(output_path)
+
+            print(
+                f"\nUPDATED: {OUTPUT_FILE}"
+            )
+
+    except Exception as e:
+
+        message = str(e).replace(
+            EODHD_TOKEN,
+            "[REDACTED]"
         )
+
+        raise RuntimeError(message) from None
