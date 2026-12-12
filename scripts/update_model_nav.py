@@ -437,6 +437,48 @@ def get_model_weights(
 
 
 # =====================================================
+# 05B · ST DAILY PLAYER ROTATION
+# =====================================================
+
+def get_effective_weights(
+    portfolio, weights, instrument_returns,
+    unavailable_returns, date
+):
+    def is_available(ticker):
+        return (
+            date in instrument_returns.get(ticker, {})
+            and date not in unavailable_returns.get(ticker, [])
+        )
+
+    reserves = []
+    for fallback in portfolio.get("arrayFallbacks", []):
+        ticker = fallback["tickerExchange"]
+        if ticker not in weights and ticker not in reserves and is_available(ticker):
+            reserves.append(ticker)
+
+    effective_weights = {}
+    substitutions = []
+    for ticker, weight in weights.items():
+        if is_available(ticker):
+            effective_weights[ticker] = weight
+            continue
+        if not reserves:
+            raise ValueError(
+                f"Model {portfolio['modelNo']}: No eligible reserve for {ticker} on {date}"
+            )
+        replacement = reserves.pop(0)
+        effective_weights[replacement] = weight
+        substitutions.append({"out": ticker, "in": replacement, "weight": weight})
+
+    if len(effective_weights) != len(weights) or not math.isclose(
+        math.fsum(effective_weights.values()), 1.0, rel_tol=0, abs_tol=0.000001
+    ):
+        raise ValueError("Invalid effective strategic weights")
+
+    return effective_weights, substitutions
+
+
+# =====================================================
 # 06 · APPEND MODEL NAV OBSERVATIONS
 # =====================================================
 
@@ -444,7 +486,8 @@ def update_single_model(
     portfolio,
     model_data,
     instrument_returns,
-    new_dates
+    new_dates,
+    unavailable_returns
 ):
 
     model_no = str(
@@ -475,9 +518,18 @@ def update_single_model(
 
     for date in new_dates:
 
+        effective_weights = weights
+        substitutions = []
+
+        if 0 <= portfolio["modelNo"] <= 13:
+            effective_weights, substitutions = get_effective_weights(
+                portfolio, weights, instrument_returns,
+                unavailable_returns, date
+            )
+
         missing = [
             ticker
-            for ticker in weights
+            for ticker in effective_weights
             if date not in instrument_returns.get(ticker, {})
         ]
 
@@ -490,7 +542,7 @@ def update_single_model(
 
         model_return = math.fsum(
             weight * instrument_returns[ticker][date]
-            for ticker, weight in weights.items()
+            for ticker, weight in effective_weights.items()
         )
 
         model_nav *= (
@@ -512,6 +564,19 @@ def update_single_model(
             model_return,
             model_nav
         ])
+
+        if substitutions:
+            model_data.setdefault("objSubstitutions", {}).setdefault(
+                model_no, {}
+            )[date] = substitutions
+
+            for substitution in substitutions:
+                print(
+                    f"Model {model_no} · {date} · ROTATION: "
+                    f"{substitution['out']} -> {substitution['in']} · "
+                    f"Weight {substitution['weight']:.2%}",
+                    flush=True
+                )
 
         appended += 1
 
@@ -704,7 +769,8 @@ def update_database():
             portfolio,
             model_data,
             instrument_returns,
-            new_dates
+            new_dates,
+            instrument_data.get("objUnavailableReturns", {})
         )
 
         total_appended += appended
