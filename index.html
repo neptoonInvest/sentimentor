@@ -3806,6 +3806,91 @@ body {
   letter-spacing:0;
 }
 
+/* =====================================================
+   ST PORTFOLIOS · RELATIVE SENSITIVITY
+===================================================== */
+
+.st-sensitivity{
+  display:block;
+  position:relative;
+  width:46px;
+  flex:0 0 46px;
+  height:4px;
+  background:#D6DCE3;
+  overflow:hidden;
+  margin:0 6px;
+  pointer-events:none;
+}
+
+.st-sensitivity-fill{
+  display:block;
+  height:100%;
+}
+
+.st-sensitivity.up .st-sensitivity-fill{
+  background:#4E79BD;
+}
+
+.st-sensitivity.down .st-sensitivity-fill{
+  background:#A84B43;
+}
+
+/* =====================================================
+   ST PORTFOLIOS · RESERVE BENCH
+===================================================== */
+
+.st-reserve-bench{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid #DCE2E9;
+}
+
+.st-reserve-head{
+  margin-bottom:5px;
+}
+
+.st-reserve-head .kicker{
+  font-size:9px;
+  font-weight:400;
+  color:#788594;
+}
+
+.st-reserve-row{
+  display:grid;
+  grid-template-columns:16px minmax(0,1fr) auto;
+  align-items:center;
+  gap:6px;
+  min-height:20px;
+  font-size:10px;
+  font-weight:400;
+  color:#72849A;
+}
+
+.st-reserve-no{
+  font-size:9px;
+  color:#98A4B2;
+}
+
+.st-reserve-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.st-reserve-ticker{
+  font-size:9px;
+  text-align:right;
+  white-space:nowrap;
+}
+
+.st-reserve-note{
+  font-size:10px;
+  font-weight:400;
+  line-height:1.4;
+  color:#788594;
+  margin:0 0 6px;
+}
+
 </style>
 
 
@@ -9973,6 +10058,65 @@ async function loadLTPortfolios(){
 
 }
 
+/* =====================================================
+   ST PORTFOLIOS · RESERVE BENCH
+===================================================== */
+
+function reserveBenchHTML(p){
+
+  const reserves =
+    p.arrayFallbacks || [];
+
+  if(!reserves.length) return "";
+
+  return `
+
+    <div class="st-reserve-bench">
+
+      <div class="st-reserve-head">
+
+        <span class="kicker">
+          ${LANG === "da" ? "RESERVEBÆNK" : "RESERVE BENCH"}
+        </span>
+
+      </div>
+
+
+      <p class="st-reserve-note">
+
+        ${LANG === "da"
+          ? "Reservevirksomheder erstatter i prioriteret rækkefølge en virksomhed, hvis kursdata ikke er tilgængelige. Den oprindelige vægt overtages."
+          : "Reserve companies replace a company in order of priority if its price data is unavailable, inheriting its original weight."
+        }
+
+      </p>
+
+
+      ${reserves.map((h,i) => `
+
+        <div class="st-reserve-row">
+
+          <span class="st-reserve-no">
+            0${i+1}
+          </span>
+
+          <span class="st-reserve-name">
+            ${esc(h.instrumentName)}
+          </span>
+
+          <span class="st-reserve-ticker">
+            ${esc(h.tickerExchange)}
+          </span>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
 function mrModifyTargetHTML(journey){
 
   const id = journey.id;
@@ -11737,6 +11881,35 @@ function bindLTWealthPlanEmail(){
 }
 
 /* =====================================================
+   ST PORTFOLIOS · RELATIVE SENSITIVITY
+===================================================== */
+
+function stSensitivityHTML(id){
+
+  const level =
+    7 - (id % 7);
+
+  const width =
+    (level / 7) * 100;
+
+  const side =
+    id < 7 ? "up" : "down";
+
+  return `
+
+    <span class="st-sensitivity ${side}">
+
+      <span
+        class="st-sensitivity-fill"
+        style="width:${width}%"
+      ></span>
+
+    </span>
+
+  `;
+
+}
+/* =====================================================
    LONG TERM · WEALTH PLAN BASKET
 ===================================================== */
 
@@ -11751,6 +11924,7 @@ function getLTWealthPlanBasket(){
     .sort((a,b) => Number(a.modelNo) - Number(b.modelNo));
 
 }
+
 function renderWelcome(){
 
   const ids = Array.from(
@@ -11829,6 +12003,8 @@ function renderWelcome(){
           </div>
 
 
+          ${stSensitivityHTML(id)}
+
           <div class="right">
 
             ${fmt(r?.navEUR)}
@@ -11865,7 +12041,9 @@ function renderWelcome(){
 
               </div>
 
-              ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
+             ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
+
+${reserveBenchHTML(p)}
 
             </div>
 
