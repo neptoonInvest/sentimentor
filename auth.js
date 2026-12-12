@@ -265,7 +265,14 @@ async function initAuth(){
    05 · REQUEST EMAIL VERIFICATION CODE
 ===================================================== */
 
-async function requestAuthOTP(email){
+/* =====================================================
+   05 · REQUEST EMAIL VERIFICATION CODE
+===================================================== */
+
+async function requestAuthOTP(
+  email,
+  mode = "signup"
+){
 
   if(AUTH_STATE.loading){
 
@@ -323,7 +330,7 @@ async function requestAuthOTP(email){
 
         options:{
 
-          shouldCreateUser:true
+          shouldCreateUser: mode === "signup"
 
         }
 
