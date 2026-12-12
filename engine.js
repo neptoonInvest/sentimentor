@@ -530,7 +530,8 @@ const usable =
 
   fx.usable &&
 
-  !pendingRecovery;
+  !pendingRecovery &&
+  (local.updated || !(SM_STATE.instruments.objUnavailableReturns?.[ticker] || []).includes(valuationDate));
 
 
     const dates = [
@@ -1075,7 +1076,14 @@ function getNAVHistory(
     columns.indexOf("navEUR");
 
 
+  const unavailable = new Set(type === "model"
+    ? Object.keys(SM_STATE.models.objUnavailableModels?.[id] || {})
+    : type === "benchmark"
+      ? (SM_STATE.models.objUnavailableBenchmarkDates || [])
+      : (SM_STATE.instruments.objUnavailableReturns?.[id] || []));
+
   const history = source.map(row => ({
+    valuationAvailable: !unavailable.has(row[idxDate]),
 
     date: row[idxDate],
 
@@ -1127,12 +1135,10 @@ function getNAVHistory(
       navEUR:
         today.navEUR,
 
-      indicative: true
-
+      indicative: true,
+      valuationAvailable: true
     });
-
   }
-
   return history;
 
 }
@@ -1426,6 +1432,7 @@ function customHistory(holdings){
       date,
       navEUR: nav,
       retDailyAdjClose_EUR: r,
+      valuationAvailable: i === 0 || validWeight > 0,
       indicative: false
     };
 
@@ -1518,9 +1525,8 @@ function customHistory(holdings){
       date,
 
       navEUR: nav * (1 + r),
-
       retDailyAdjClose_EUR: r,
-
+      valuationAvailable: true,
       indicative: true
 
     });
