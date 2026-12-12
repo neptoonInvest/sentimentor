@@ -433,7 +433,8 @@ def update_instrument(
     currency_history,
     valuation_dates,
     exchange_dates,
-    unavailable_returns
+    unavailable_returns,
+    fetch_failed=False
 ):
 
     is_usd = ticker.endswith(".US")
@@ -449,41 +450,22 @@ def update_instrument(
     # REQUIRE OVERLAPPING PRICE OBSERVATION
     # -------------------------------------------------
 
-    if last_price_date not in prices:
-
-        raise ValueError(
-            f"{ticker}: Missing overlapping price "
-            f"on {last_price_date}"
-        )
+    pending_recovery = reference.get("pendingPriceRecovery", False)
+    # Missing overlap is an instrument-level availability event.
+    # Never use an unverified adjusted-close ratio as a valid return.
+    missing_anchor = last_price_date not in prices
+    if missing_anchor:
+        pending_recovery = True
 
     if is_usd and last_fx_date not in currency_history:
+        raise ValueError(f"{ticker}: Missing overlapping FX price on {last_fx_date}")
 
-        raise ValueError(
-            f"{ticker}: Missing overlapping FX price "
-            f"on {last_fx_date}"
-        )
-
-
-    # -------------------------------------------------
-    # PROTECT AGAINST LATE HISTORICAL DATA
-    # -------------------------------------------------
-
-    late_dates = [
-        date
-        for date in prices
-        if (
-            last_price_date < date
-            <= last_valuation_date
-        )
-    ]
-
+    # Late prices cannot rewrite published history. Re-anchor only on
+    # the next new observation, which is excluded from portfolio returns.
+    late_dates = [d for d in prices if last_price_date < d <= last_valuation_date]
     if late_dates:
-
-        raise ValueError(
-            f"{ticker}: Late historical prices "
-            f"{late_dates}"
-        )
-
+        pending_recovery = True
+        print(f"{ticker} · Late prices ignored: {late_dates}", flush=True)
 
     # -------------------------------------------------
     # LOAD EXISTING NAV
@@ -515,9 +497,9 @@ def update_instrument(
 
     return_anchor = (
         prices[last_price_date]["adjustedClose"]
+        if not missing_anchor else reference["lastAdjustedClose"]
     )
 
-    pending_recovery = reference.get("pendingPriceRecovery", False)
     unavailable_dates = set(unavailable_returns.get(ticker, []))
     missing_price_dates = []
     recovery_dates = []
@@ -558,10 +540,9 @@ def update_instrument(
             )
 
             ret_daily_local = (
-                current_adj_close
-                / return_anchor
-                - 1
+                0.0 if missing_anchor else current_adj_close / return_anchor - 1
             )
+            missing_anchor = False
 
             return_anchor = current_adj_close
 
@@ -572,7 +553,7 @@ def update_instrument(
                 recovery_dates.append(date)
                 pending_recovery = False
 
-        elif date in exchange_dates:
+        elif fetch_failed or date in exchange_dates:
             missing_price_dates.append(date)
             unavailable_dates.add(date)
             pending_recovery = True
@@ -785,13 +766,12 @@ def update_database():
                 end_date
             )
 
-            validate_freshness(
-                ticker,
-                max(prices),
-                end_date
-            )
-
             objPrices[ticker] = prices
+            # Staleness is diagnostic, not a global abort.
+            try:
+                validate_freshness(ticker, max(prices), end_date)
+            except ValueError as warning:
+                print(f"WARNING: {warning}", flush=True)
 
             print(
                 f"[{i}/{total}] {ticker} "
@@ -808,6 +788,7 @@ def update_database():
             )
 
             errors[ticker] = message
+            objPrices[ticker] = {}
 
             print(
                 f"[{i}/{total}] {ticker} "
@@ -817,15 +798,16 @@ def update_database():
 
 
     # -------------------------------------------------
-    # ABORT IF ANY INSTRUMENT FETCH FAILED
+    # PROTECT AGAINST SYSTEM-WIDE FETCH FAILURE
     # -------------------------------------------------
 
-    if errors:
+    if len(errors) == len(tickers):
+        raise RuntimeError("All instrument fetches failed. Existing database preserved.")
 
-        raise RuntimeError(
-            f"{len(errors)} instrument errors. "
-            "Existing database preserved."
-        )
+    # If some requests failed and no stock has a new observation,
+    # we cannot distinguish a holiday from a broad provider outage.
+    if errors and not any(d > last_valuation_date for p in objPrices.values() for d in p):
+        raise RuntimeError("No fresh stock observations during fetch failures. Existing database preserved.")
 
 
     # -------------------------------------------------
@@ -922,7 +904,8 @@ def update_database():
             currency_history,
             valuation_dates,
             exchange_activity[exchange],
-            unavailable_returns
+            unavailable_returns,
+            fetch_failed=ticker in errors
         )
 
         total_appended += appended
@@ -996,6 +979,7 @@ def update_database():
     data["lastValuationDate"] = final_date
 
     data["errors"] = {}
+    data["availabilityWarnings"] = errors
 
     print("\nINSTRUMENT UPDATE SUMMARY")
 
@@ -1013,7 +997,7 @@ def update_database():
 
     print(f"Last valuation date: {final_date}")
 
-    print("Errors: 0")
+    print(f"Isolated fetch failures: {len(errors)}")
 
     return data
 
