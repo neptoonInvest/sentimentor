@@ -272,11 +272,20 @@ def extract_instrument_returns(
         instrument_data["objInstruments"]
     )
 
-    objReturns = {}
+objReturns = {}
 
-    common_dates = None
+common_dates = [
+    row[idx_date]
+    for row in instruments[BENCHMARK]
+]
 
-    last_model_date = model_dates[-1]
+last_model_date = model_dates[-1]
+
+if common_dates[:len(model_dates)] != model_dates:
+
+    raise ValueError(
+        "Benchmark historical calendar mismatch"
+    )
 
     for ticker, history in instruments.items():
 
@@ -309,21 +318,13 @@ def extract_instrument_returns(
                 f"{ticker}: Invalid base NAV"
             )
 
-        if common_dates is None:
+if dates != common_dates:
 
-            common_dates = dates
-
-        elif dates != common_dates:
-
-            raise ValueError(
-                f"{ticker}: Instrument calendar mismatch"
-            )
-
-        if dates[:len(model_dates)] != model_dates:
-
-            raise ValueError(
-                f"{ticker}: Historical calendar mismatch"
-            )
+    print(
+        f"WARNING · {ticker}: "
+        "Instrument calendar differs from benchmark",
+        flush=True
+    )
 
         returns = {}
 
@@ -472,12 +473,25 @@ def update_single_model(
     # DAILY FIXED-WEIGHT COMPOUNDING
     # -------------------------------------------------
 
-    for date in new_dates:
+for date in new_dates:
 
-        model_return = math.fsum(
-            weight * instrument_returns[ticker][date]
-            for ticker, weight in weights.items()
+    missing = [
+        ticker
+        for ticker in weights
+        if date not in instrument_returns.get(ticker, {})
+    ]
+
+    if missing:
+
+        raise ValueError(
+            f"Model {model_no}: "
+            f"Missing returns on {date}: {missing}"
         )
+
+    model_return = math.fsum(
+        weight * instrument_returns[ticker][date]
+        for ticker, weight in weights.items()
+    )
 
         model_nav *= (
             1 + model_return
