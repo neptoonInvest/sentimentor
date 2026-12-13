@@ -6305,6 +6305,38 @@ const MR_STATE = {
 
 };
 
+/* =====================================================
+   ANNUAL RISK & RETURN CLOCK · BETA CALIBRATION
+===================================================== */
+
+const SM_BETA = {
+
+  // OFFENSIVE
+
+  0:  { beta:3.50, min:3.3250, max:3.6750 },
+  1:  { beta:3.00, min:2.8500, max:3.1500 },
+  2:  { beta:2.50, min:2.3750, max:2.6250 },
+  3:  { beta:2.10, min:1.9950, max:2.2050 },
+  4:  { beta:1.75, min:1.6625, max:1.8375 },
+  5:  { beta:1.40, min:1.3300, max:1.4700 },
+  6:  { beta:1.10, min:1.0450, max:1.1550 },
+
+  // DEFENSIVE
+
+  7:  { beta:0.50, min:0.4750, max:0.5250 },
+  8:  { beta:0.60, min:0.5700, max:0.6300 },
+  9:  { beta:0.65, min:0.6175, max:0.6825 },
+  10: { beta:0.70, min:0.6650, max:0.7350 },
+  11: { beta:0.80, min:0.7600, max:0.8400 },
+  12: { beta:0.90, min:0.8550, max:0.9450 },
+  13: { beta:0.95, min:0.9025, max:0.9975 },
+
+  // CASH
+
+  "-1": { beta:0, min:0, max:0 }
+
+};
+
 const TXT = {
 
   /* ===================================================
@@ -10609,6 +10641,156 @@ async function loadLTPortfolios(){
     LT_STATE.loading = false;
 
   }
+
+}
+
+function getClockEquilibrium(){
+
+  const marketReturn =
+    getInstrumentMetadata("EUNL.XETRA")?.expRetGross;
+
+  const riskFreeRate =
+    LT_STATE.byModelNo.get(0)?.objKeyFigures?.riskFreeRate;
+
+  if(
+    !Number.isFinite(marketReturn) ||
+    !Number.isFinite(riskFreeRate)
+  ){
+
+    return null;
+
+  }
+
+  return {
+
+    marketReturn,
+
+    riskFreeRate,
+
+    equityPremium: marketReturn - riskFreeRate
+
+  };
+
+}
+
+function getClockDailyDraw(){
+
+  const date = new Intl.DateTimeFormat("en-CA", {
+
+    timeZone:"Europe/Copenhagen",
+
+    year:"numeric",
+
+    month:"2-digit",
+
+    day:"2-digit"
+
+  }).format(new Date());
+
+
+  let hash = 2166136261;
+
+  for(let i = 0; i < date.length; i++){
+
+    hash = Math.imul(
+
+      hash ^ date.charCodeAt(i),
+
+      16777619
+
+    );
+
+  }
+
+
+  hash ^= hash >>> 16;
+
+  hash = Math.imul(hash, 0x85ebca6b);
+
+  hash ^= hash >>> 13;
+
+  hash = Math.imul(hash, 0xc2b2ae35);
+
+  hash ^= hash >>> 16;
+
+
+  return (hash >>> 0) / 4294967296;
+
+}
+
+function drawClockBeta(modelNo){
+
+  const config = SM_BETA[modelNo];
+
+  if(!config) return null;
+
+
+  const draw = getClockDailyDraw();
+
+
+  return config.min +
+
+    draw * (config.max - config.min);
+
+}
+
+function getClockReturn(beta){
+
+  const eq = getClockEquilibrium();
+
+  if(!eq || !Number.isFinite(beta)){
+
+    return null;
+
+  }
+
+
+  const deltaBeta = beta - 1;
+
+
+  return eq.marketReturn +
+
+    deltaBeta * eq.equityPremium;
+
+}
+
+function getClockPortfolioMetrics(modelNo){
+
+  const config = SM_BETA[modelNo];
+
+  if(!config) return null;
+
+
+  const beta = drawClockBeta(modelNo);
+
+  const annualReturn = getClockReturn(beta);
+
+  if(annualReturn === null) return null;
+
+
+  return {
+
+    modelNo:Number(modelNo),
+
+    assignedBeta:config.beta,
+
+    minBeta:config.min,
+
+    maxBeta:config.max,
+
+    beta:beta,
+
+    deltaBeta:beta - 1,
+
+    annualReturn:annualReturn,
+
+    centralReturn:getClockReturn(config.beta),
+
+    minReturn:getClockReturn(config.min),
+
+    maxReturn:getClockReturn(config.max)
+
+  };
 
 }
 
