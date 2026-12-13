@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Neptoon Wealth · SentiMentor</title>
 <style>
-:root{--bg:#E5E9EE;--paper:#FAFBFC;--ink:#25364B;--muted:#7B8795;--blue:#4E79BD;--green:#47855C;--red:#A84B43;--line:#CCD3DB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,input,select{font:inherit;border-radius:0}button{cursor:pointer;color:inherit;border:0;background:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}header,main{max-width:760px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--line)}.brand{text-align:left;padding:0}.brand small{letter-spacing:.18em;font-size:10px}.brand strong{display:block;font:32px Georgia,serif;font-weight:400}main{padding:16px 12px 100px}h1,h2,h3,p{margin:0}h1{font:30px Georgia,serif}h2{font:23px Georgia,serif}h3{font-size:15px;font-weight:500}.center{text-align:center}.muted,small{color:var(--muted)}.kicker{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.hero{margin:8px 0 20px}.hero p{margin-top:7px}.grid2,.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moods{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{padding:0;text-align:left;background:var(--paper);border-bottom:3px solid transparent}.cover.active{border-color:var(--blue)}.cover-art{height:clamp(110px,25vw,220px);display:block;width:100%;object-fit:cover}.cover-copy{padding:10px}.cover-copy b{font:24px Georgia,serif;display:block}.panel,.story{background:var(--paper);margin:8px 0;padding:14px}.story{padding:0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.right{text-align:right;font-variant-numeric:tabular-nums}.story-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px}.story-head .right{min-width:80px}.sub{display:block;font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.attention{color:var(--blue)}.detail{padding:0 12px 14px}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.holding{padding:7px 0;border-bottom:1px solid var(--bg)}.weight{width:48px;text-align:right}.bar{width:55px;height:4px;background:var(--bg)}.bar i{display:block;height:100%;background:var(--blue)}canvas{width:100%;height:185px;display:block;touch-action:pan-y}.chart-readout{font-size:13px;margin:6px 0}.target{width:100%;accent-color:var(--blue)}.email{width:100%;padding:10px;border:1px solid var(--line);background:white;margin:8px 0}.primary{background:var(--blue);color:white;padding:11px;width:100%;margin-top:10px}.mood{padding:12px 1px;border-bottom:3px solid var(--line);font-size:10px}.mood svg{display:block;margin:0 auto 7px;width:30px;height:30px}.mood.active{background:var(--paper);border-color:var(--mood)}.mood-quote{padding:16px 0}.mood-quote h2{margin-bottom:5px}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}.nav button{width:min(33.33%,250px);padding:10px 0;font-size:11px;color:var(--muted)}.nav button.active{color:var(--blue)}.nav svg{display:block;width:22px;height:22px;margin:0 auto 4px}.splash{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center}.splash h1{font-size:42px}.splash .moods{max-width:180px;margin:24px auto}.splash .moods svg{width:32px;height:32px;margin:auto}.progress{height:2px;background:var(--line);margin:22px auto;width:180px;overflow:hidden}.progress i{display:block;width:40%;height:100%;background:var(--blue);animation:load 1s infinite alternate}@keyframes load{to{transform:translateX(150%)}}.meter{height:8px;background:var(--bg);position:relative;flex:1}.meter:after{content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--muted)}.meter i{position:absolute;height:100%}.pulse-row{padding:9px 0;border-bottom:1px solid var(--bg)}.metric{font-size:25px;font-weight:400}.error{color:var(--red);padding:12px}.dots button{padding:4px 10px}.notice{font-size:11px;color:var(--muted);margin-top:8px} @media(min-width:650px){main{padding:24px 20px 100px}.panel{padding:20px}canvas{height:220px}}
+:root{--bg:#E5E9EE;--paper:#FAFBFC;--ink:#25364B;--muted:#7B8795;--blue:#4E79BD;--green:#47855C;--red:#A84B43;--line:#CCD3DB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,input,select{font:inherit;border-radius:0}button{cursor:pointer;color:inherit;border:0;background:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}header,main{max-width:760px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--line)}.brand{text-align:left;padding:0}.brand small{letter-spacing:.18em;font-size:10px}.brand strong{display:block;font:32px Georgia,serif;font-weight:400}main{padding:16px 12px 100px}h1,h2,h3,p{margin:0}h1{font:30px Georgia,serif}h2{font:23px Georgia,serif}h3{font-size:15px;font-weight:500}.center{text-align:center}.muted,small{color:var(--muted)}.kicker{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.hero{margin:8px 0 20px}.hero p{margin-top:7px}.grid2,.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moods{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{padding:0;text-align:left;background:var(--paper);border-bottom:3px solid transparent}.cover.active{border-color:var(--blue)}.cover-art{height:clamp(110px,25vw,220px);display:block;width:100%;object-fit:cover}.cover-copy{padding:10px}.cover-copy b{font:24px Georgia,serif;display:block}.panel,.story{background:var(--paper);margin:8px 0;padding:14px}.story{padding:0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.right{text-align:right;font-variant-numeric:tabular-nums}.story-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px}.story-head .right{min-width:80px}.sub{display:block;font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.attention{color:var(--blue)}.detail{padding:0 12px 14px}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.holding{padding:7px 0;border-bottom:1px solid var(--bg)}.weight{width:48px;text-align:right}.bar{width:55px;height:4px;background:var(--bg)}.bar i{display:block;height:100%;background:var(--blue)}canvas{width:100%;height:185px;display:block;touch-action:pan-y}.chart-readout{font-size:13px;margin:6px 0}.target{width:100%;accent-color:var(--blue)}.email{width:100%;padding:10px;border:1px solid var(--line);background:white;margin:8px 0}.primary{background:var(--blue);color:white;padding:11px;width:100%;margin-top:10px}.mood{padding:12px 1px;border-bottom:3px solid var(--line);font-size:10px}.mood svg{display:block;margin:0 auto 7px;width:30px;height:30px}.mood.active{background:var(--paper);border-color:var(--mood)}.mood-quote{padding:16px 0}.mood-quote h2{margin-bottom:5px}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}.nav button{width:min(33.33%,250px);padding:10px 0;font-size:11px;color:var(--muted)}.nav button.active{color:var(--blue)}.nav svg{display:block;width:22px;height:22px;margin:0 auto 4px}.meter{height:8px;background:var(--bg);position:relative;flex:1}.meter:after{content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--muted)}.meter i{position:absolute;height:100%}.pulse-row{padding:9px 0;border-bottom:1px solid var(--bg)}.metric{font-size:25px;font-weight:400}.error{color:var(--red);padding:12px}.dots button{padding:4px 10px}.notice{font-size:11px;color:var(--muted);margin-top:8px} @media(min-width:650px){main{padding:24px 20px 100px}.panel{padding:20px}canvas{height:220px}}
 
 
 /* =====================================================
@@ -3891,6 +3891,261 @@ body {
   margin:0 0 6px;
 }
 
+/* =====================================================
+   SENTIMENTOR · PSYCHOLOGICAL CLOCK
+===================================================== */
+
+.sm-entrance{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:var(--bg);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  text-align:center;
+  color:var(--ink,#25384f);
+}
+
+.sm-entrance[hidden]{
+  display:none !important;
+}
+
+.sm-entrance-inner{
+  width:100%;
+  max-width:440px;
+  min-height:100%;
+  margin:0 auto;
+  padding:24px 18px 20px;
+  box-sizing:border-box;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.sm-entrance-brand{
+  margin-bottom:18px;
+}
+
+.sm-entrance-brand .kicker{
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:2.5px;
+}
+
+.sm-entrance-brand h1{
+  font-size:28px;
+  font-weight:400;
+  line-height:1.2;
+  margin:8px 0 0;
+}
+
+
+/* =====================================================
+   MARKET QUESTION
+===================================================== */
+
+.sm-clock-question{
+  font-size:14px;
+  font-weight:400;
+  line-height:1.4;
+  margin-bottom:4px;
+}
+
+
+/* =====================================================
+   CLOCK CANVAS
+===================================================== */
+
+.sm-clock-container{
+  width:100%;
+  max-width:360px;
+  margin:0 auto;
+}
+
+#sm-clock{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
+}
+
+#sm-clock:active{
+  cursor:grabbing;
+}
+
+
+/* =====================================================
+   SENTIMENT LABELS
+===================================================== */
+
+.sm-clock-labels{
+  display:flex;
+  justify-content:space-between;
+  max-width:340px;
+  margin:-4px auto 16px;
+  padding:0 12px;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+
+/* =====================================================
+   STOCK CINEMA
+===================================================== */
+
+.sm-clock-allocation{
+  min-height:90px;
+  padding:12px;
+  box-sizing:border-box;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+}
+
+
+/* =====================================================
+   CONTEXTUAL EDITORIAL TEXT
+===================================================== */
+
+.sm-clock-context{
+  min-height:82px;
+  padding:12px 8px;
+  box-sizing:border-box;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+
+/* =====================================================
+   PORTFOLIO ENTRY
+===================================================== */
+
+.sm-clock-action{
+  min-height:36px;
+  margin-bottom:14px;
+}
+
+#sm-clock-enter{
+  min-height:34px;
+  padding:8px 24px;
+  background:#4E79BD;
+  color:#fff;
+  border:0;
+  border-radius:0;
+  font-size:12px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+#sm-clock-enter:disabled{
+  opacity:.35;
+  cursor:default;
+}
+
+
+/* =====================================================
+   ALTERNATIVE GATES
+===================================================== */
+
+.sm-clock-alternatives{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+
+.sm-clock-alternatives button{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:10px 4px;
+  color:#4E79BD;
+  font-size:11px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   INITIALIZATION STATUS
+===================================================== */
+
+.sm-clock-status{
+  margin-top:10px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.sm-clock-status button{
+  margin:8px auto;
+  border-radius:0;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+  .sm-entrance-inner{
+    padding:18px 14px 14px;
+  }
+
+  .sm-entrance-brand{
+    margin-bottom:12px;
+  }
+
+  .sm-entrance-brand h1{
+    font-size:25px;
+  }
+
+  .sm-clock-question{
+    font-size:13px;
+  }
+
+  .sm-clock-container{
+    max-width:330px;
+  }
+
+}
+
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+@media(min-width:650px){
+
+  .sm-entrance-inner{
+    padding-top:30px;
+  }
+
+  .sm-clock-container{
+    max-width:360px;
+  }
+
+  #sm-clock{
+    height:auto;
+  }
+
+}
+
 </style>
 
 
@@ -3902,35 +4157,146 @@ body {
 
 <body>
 
+
 <!-- ==================================================
-     PAGE 0 · SPLASH
+     PAGE 0 · PSYCHOLOGICAL CLOCK
 =================================================== -->
 
-<div id="splash" class="splash">
+<div id="splash" class="sm-entrance">
 
-  <div>
+  <div class="sm-entrance-inner">
 
-    <div class="kicker">NEPTOON WEALTH</div>
+    <!-- BRAND -->
 
-    <h1>SentiMentor</h1>
+    <div class="sm-entrance-brand">
 
-    <div id="splash-icons" class="moods"></div>
+      <div class="kicker">NEPTOON WEALTH</div>
 
-    <p data-lang="tagline">
-      One market. Four moods.
-    </p>
+      <h1>SentiMentor</h1>
 
-    <div class="progress">
-      <i></i>
     </div>
 
-    <small id="loading" data-lang="loading">
-      Loading market data…
-    </small>
 
-    <button id="retry" hidden data-lang="retry">
-      Retry
-    </button>
+    <!-- MARKET SENTIMENT QUESTION -->
+
+    <div
+      class="sm-clock-question"
+      data-lang="clockQuestion"
+    >
+      How do you feel about the market?
+    </div>
+
+
+    <!-- PSYCHOLOGICAL CLOCK -->
+
+    <div class="sm-clock-container">
+
+      <canvas
+        id="sm-clock"
+        width="720"
+        height="720"
+        aria-label="Market sentiment selector"
+      ></canvas>
+
+    </div>
+
+
+    <!-- SENTIMENT LABELS -->
+
+    <div class="sm-clock-labels">
+
+      <span data-lang="clockPessimistic">
+        Pessimistic
+      </span>
+
+      <span data-lang="clockOptimistic">
+        Optimistic
+      </span>
+
+    </div>
+
+
+    <!-- DYNAMIC ALLOCATION STRIP -->
+
+    <div
+      id="sm-clock-allocation"
+      class="sm-clock-allocation"
+      aria-live="polite"
+    ></div>
+
+
+    <!-- CONTEXTUAL EDITORIAL TEXT -->
+
+    <div
+      id="sm-clock-context"
+      class="sm-clock-context"
+    ></div>
+
+
+    <!-- SELECTED PORTFOLIO GATE -->
+
+    <div class="sm-clock-action">
+
+      <button
+        type="button"
+        id="sm-clock-enter"
+        data-lang="clockEnter"
+        disabled
+      >
+        See portfolio
+      </button>
+
+    </div>
+
+
+    <!-- ALTERNATIVE GATES -->
+
+    <div class="sm-clock-alternatives">
+
+      <button
+        type="button"
+        id="sm-clock-wealth"
+        data-lang="clockWealthPlans"
+      >
+        Wealth Plans
+      </button>
+
+      <button
+        type="button"
+        id="sm-clock-flex"
+      >
+        My FLEX
+      </button>
+
+      <button
+        type="button"
+        id="sm-clock-myroom"
+        data-lang="clockMyRoom"
+      >
+        My Room
+      </button>
+
+    </div>
+
+
+    <!-- DATA INITIALIZATION STATUS -->
+
+    <div class="sm-clock-status">
+
+      <small id="loading" data-lang="loading">
+        Loading market data…
+      </small>
+
+      <button
+        type="button"
+        id="retry"
+        hidden
+        data-lang="retry"
+      >
+        Retry
+      </button>
+
+    </div>
 
   </div>
 
@@ -3939,6 +4305,8 @@ body {
 <!-- ==================================================
      MAIN APPLICATION
 =================================================== -->
+
+
 
 <div id="app" hidden>
 
@@ -14387,13 +14755,21 @@ for(const event of ['touchend','touchcancel']) $('st-ticker').addEventListener(e
    SENTIMENTOR · INTELLIGENT APPLICATION INITIALIZATION
 ===================================================== */
 
+/* =====================================================
+   SENTIMENTOR · APPLICATION INITIALIZATION
+===================================================== */
+
 async function init(){
 
   applyLang();
 
   $("retry").hidden = true;
 
+  $("loading").hidden = false;
+
   $("loading").textContent = t("loading");
+
+  $("sm-clock-enter").disabled = true;
 
 
   /* =================================================
@@ -14406,20 +14782,6 @@ async function init(){
 
   const directMyRoom =
     params.get("page") === "myroom";
-
-
-  /* =================================================
-     DETECT RETURNING VISITOR
-  ================================================= */
-
-  let returningVisitor = false;
-
-  try{
-
-    returningVisitor =
-      localStorage.getItem("sm-visited") === "true";
-
-  }catch{}
 
 
   const startedAt = Date.now();
@@ -14476,8 +14838,6 @@ async function init(){
        PRELOAD MEMBER JOURNEYS
     =============================================== */
 
-    let hasActiveMonitoring = false;
-
     if(isMember()){
 
       try{
@@ -14487,11 +14847,6 @@ async function init(){
         if(loaded && isMember()){
 
           syncMyRoomJourneys();
-
-          hasActiveMonitoring =
-            MR_STATE.journeys.some(
-              j => j.isMonitoringActive
-            );
 
         }
 
@@ -14511,60 +14866,48 @@ async function init(){
 
 
     /* ===============================================
-       INTELLIGENT LANDING PAGE
+       DEFAULT APPLICATION PAGE
     =============================================== */
 
-    if(directMyRoom){
-
-      UI.page = 5;
-
-    }else if(isMember() && hasActiveMonitoring){
-
-      UI.page = 5;
-
-    }else{
-
-      UI.page = 1;
-
-    }
+    UI.page = directMyRoom ? 5 : 1;
 
 
     /* ===============================================
-       FIRST VISIT SPLASH ONLY
+       RENDER EXISTING APPLICATION
     =============================================== */
-
-    if(
-      !returningVisitor &&
-      !isMember() &&
-      !directMyRoom
-    ){
-
-      const remaining =
-        Math.max(0,1100 - (Date.now() - startedAt));
-
-      if(remaining > 0){
-
-        await new Promise(
-          resolve => setTimeout(resolve,remaining)
-        );
-
-      }
-
-    }
-
-
-    /* ===============================================
-       SHOW APPLICATION
-    =============================================== */
-
-    $("app").hidden = false;
-
-    $("splash").hidden = true;
-
 
     renderMarketStatus();
 
     render();
+
+
+    /* ===============================================
+       DATA INITIALIZATION COMPLETE
+    =============================================== */
+
+    $("loading").hidden = true;
+
+    $("retry").hidden = true;
+
+
+    /* ===============================================
+       ENTRY ROUTING
+    =============================================== */
+
+    if(directMyRoom){
+
+      $("app").hidden = false;
+
+      $("splash").hidden = true;
+
+    }else{
+
+      $("app").hidden = true;
+
+      $("splash").hidden = false;
+
+    }
+
 
     window.scrollTo(0,0);
 
@@ -14581,23 +14924,12 @@ async function init(){
 
 
     /* ===============================================
-       REGISTER SUCCESSFUL VISIT
-    =============================================== */
-
-    try{
-
-      localStorage.setItem("sm-visited","true");
-
-    }catch{}
-
-
-    /* ===============================================
        INITIALIZATION DIAGNOSTICS
     =============================================== */
 
     console.log(
 
-      "SENTIMENTOR · SMART INIT",
+      "SENTIMENTOR · INIT",
 
       {
 
@@ -14605,13 +14937,11 @@ async function init(){
 
         isMember:isMember(),
 
-        returningVisitor,
-
         directMyRoom,
 
-        hasActiveMonitoring,
-
-        landingPage:UI.page,
+        landingPage:directMyRoom
+          ? "My Room"
+          : "Psychological Clock",
 
         elapsedMs:Date.now() - startedAt
 
@@ -14626,9 +14956,13 @@ async function init(){
 
     $("splash").hidden = false;
 
+    $("loading").hidden = false;
+
     $("loading").textContent = e.message;
 
     $("retry").hidden = false;
+
+    $("sm-clock-enter").disabled = true;
 
   }
 
@@ -14651,11 +14985,6 @@ document
   });
 
 
-$("splash-icons").innerHTML =
-
-  MOODS
-    .map(([k,c]) => icon(k,c))
-    .join("");
 
 
 /* =====================================================
