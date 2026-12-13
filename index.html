@@ -4462,6 +4462,84 @@ body {
 
 }
 
+/* =====================================================
+   CLOCK · CENTRAL RETURN DISPLAY
+===================================================== */
+
+.sm-clock-container{
+  position:relative;
+}
+
+.sm-clock-metrics{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:65%;
+
+  text-align:center;
+
+  pointer-events:none;
+
+  z-index:2;
+
+}
+
+.sm-clock-return-label{
+
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.6px;
+
+  color:#344454;
+
+}
+
+.sm-clock-return-value{
+
+  font-size:42px;
+  font-weight:500;
+  line-height:1.2;
+
+  font-variant-numeric:tabular-nums;
+
+  color:#263442;
+
+}
+
+.sm-clock-return-ccy{
+
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+
+  color:#344454;
+
+}
+
+.sm-clock-return-benchmark{
+
+  margin-top:8px;
+
+  font-size:10px;
+  font-weight:500;
+
+  color:#344454;
+
+}
+
+@media(max-width:600px){
+
+  .sm-clock-return-value{
+    font-size:36px;
+  }
+
+}
+
 </style>
 
 
@@ -4513,6 +4591,32 @@ body {
         height="720"
         aria-label="Market sentiment selector"
       ></canvas>
+
+<div
+  id="sm-clock-metrics"
+  class="sm-clock-metrics"
+>
+
+  <div id="sm-clock-return-label"
+       class="sm-clock-return-label">
+  </div>
+
+  <div id="sm-clock-return-value"
+       class="sm-clock-return-value">
+    —
+  </div>
+
+  <div id="sm-clock-return-ccy"
+       class="sm-clock-return-ccy">
+  </div>
+
+  <div id="sm-clock-return-benchmark"
+       class="sm-clock-return-benchmark">
+  </div>
+
+</div>
+
+
 
     </div>
 
@@ -6471,7 +6575,7 @@ const SM_BETA = {
   3:  { beta:2.10, min:1.9950, max:2.2050 },
   4:  { beta:1.75, min:1.6625, max:1.8375 },
   5:  { beta:1.40, min:1.3300, max:1.4700 },
-  6:  { beta:1.10, min:1.0450, max:1.1550 },
+  6:  { beta:1, min:1, max:1},
 
   // DEFENSIVE
 
@@ -15944,6 +16048,7 @@ function renderClockSelection(force = false){
   /* STOCK CINEMA */
 
   renderClockAllocation(modelNo);
+renderClockMetrics(modelNo);
 
 
   /* ENTRY BUTTON */
@@ -16322,9 +16427,9 @@ function getClockDisplayMetrics(modelNo){
 
       style:"percent",
 
-      minimumFractionDigits:1,
+      minimumFractionDigits:2,
 
-      maximumFractionDigits:1
+      maximumFractionDigits:2
 
     }).format(metrics.annualReturn),
 
@@ -16339,6 +16444,51 @@ function getClockDisplayMetrics(modelNo){
     }).format(eq.marketReturn)
 
   };
+
+}
+function renderClockMetrics(modelNo){
+
+  const metrics = getClockDisplayMetrics(modelNo);
+
+  const label = $("sm-clock-return-label");
+
+  const value = $("sm-clock-return-value");
+
+  const ccy = $("sm-clock-return-ccy");
+
+  const benchmark = $("sm-clock-return-benchmark");
+
+
+  if(!label || !value || !ccy || !benchmark){
+
+    return;
+
+  }
+
+
+  if(!metrics){
+
+    value.textContent = "—";
+
+    label.textContent = "";
+
+    ccy.textContent = "";
+
+    benchmark.textContent = "";
+
+    return;
+
+  }
+
+
+  label.textContent = metrics.label;
+
+  value.textContent = metrics.annualReturn;
+
+  ccy.textContent = metrics.ccy;
+
+  benchmark.textContent =
+    `MSCI World · ${metrics.marketReturn}`;
 
 }
 
