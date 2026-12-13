@@ -15459,7 +15459,597 @@ function getClockHoldingMeta(ticker){
 /* =====================================================
    STOCK CINEMA · HOLDING ROW
 ===================================================== */
+/* =====================================================
+   SENTIMENTOR · PSYCHOLOGICAL CLOCK STATE
+===================================================== */
 
+const CLOCK_STATE = {
+
+  initialized:false,
+
+  angle:180,
+
+  modelNo:null,
+
+  previousAngle:180,
+
+  dragging:false,
+
+  transitions:0,
+
+  frame:null
+
+};
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · MODEL MAPPING
+   5% CASH · 45% DEFENSIVE · 50% OFFENSIVE
+===================================================== */
+
+function resolveClockModel(angle){
+
+  if(angle < 18) return -1;
+
+  if(angle < 180){
+
+    return 7 + Math.min(
+      6,
+      Math.floor((angle - 18) / (162 / 7))
+    );
+
+  }
+
+  return 6 - Math.min(
+    6,
+    Math.floor((angle - 180) / (180 / 7))
+  );
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · SELECTION
+===================================================== */
+
+function renderClockSelection(force = false){
+
+  const modelNo =
+    resolveClockModel(CLOCK_STATE.angle);
+
+  const previous =
+    CLOCK_STATE.modelNo;
+
+
+  if(!force && modelNo === previous) return;
+
+
+  if(
+    previous !== null &&
+    previous !== -1 &&
+    modelNo !== -1 &&
+    modelNo !== previous
+  ){
+
+    CLOCK_STATE.transitions++;
+
+  }
+
+
+  CLOCK_STATE.modelNo = modelNo;
+
+
+  /* STOCK CINEMA */
+
+  renderClockAllocation(modelNo);
+
+
+  /* ENTRY BUTTON */
+
+  $("sm-clock-enter").disabled =
+    modelNo === -1 || !SM_STATE.loaded;
+
+
+  /* CONTEXTUAL TEXT */
+
+  const context = $("sm-clock-context");
+
+
+  if(modelNo === -1){
+
+    context.textContent =
+      LANG === "da"
+
+        ? "Nogle gange handler beslutningen ikke om, hvad man skal investere i, men om man overhovedet skal investere."
+
+        : "Sometimes the decision is not what to invest in, but whether to invest at all.";
+
+    return;
+
+  }
+
+
+  context.textContent =
+    CLOCK_STATE.transitions >= 10
+
+      ? LANG === "da"
+
+        ? "Har du andre virksomheder i tankerne? Sammensæt din egen portefølje med My FLEX."
+
+        : "Other companies in mind? Build your own portfolio with My FLEX."
+
+      : LANG === "da"
+
+        ? "Fem virksomheder. Ét markedssyn."
+
+        : "Five companies. One market view.";
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · GEOMETRY
+===================================================== */
+
+function clockPoint(angle,radius){
+
+  const t = angle * Math.PI / 180;
+
+  return [
+
+    180 - radius * Math.sin(t),
+
+    180 + radius * Math.cos(t)
+
+  ];
+
+}
+
+
+function clockArc(ctx,a,b,radius,color,width){
+
+  ctx.beginPath();
+
+  ctx.arc(
+
+    180,
+
+    180,
+
+    radius,
+
+    (a + 90) * Math.PI / 180,
+
+    (b + 90) * Math.PI / 180
+
+  );
+
+  ctx.strokeStyle = color;
+
+  ctx.lineWidth = width;
+
+  ctx.stroke();
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · ANIMATION
+===================================================== */
+
+function drawPsychologicalClock(time){
+
+  const canvas = $("sm-clock");
+
+
+  /* PAUSE WHEN ENTRANCE IS HIDDEN */
+
+  if($("splash").hidden){
+
+    CLOCK_STATE.frame = null;
+
+    return;
+
+  }
+
+
+  const ctx = canvas.getContext("2d");
+
+  const selected = CLOCK_STATE.modelNo;
+
+
+  ctx.setTransform(2,0,0,2,0,0);
+
+  ctx.clearRect(0,0,360,360);
+
+
+  /* ===============================================
+     CASH
+  =============================================== */
+
+  clockArc(
+
+    ctx,1,17,150,
+
+    "#87939F",
+
+    selected === -1 ? 13 : 8
+
+  );
+
+
+  /* ===============================================
+     DEFENSIVE PORTFOLIOS
+  =============================================== */
+
+  for(let i=0;i<7;i++){
+
+    const a = 18 + i * 162 / 7;
+
+    const b = a + 162 / 7;
+
+    clockArc(
+
+      ctx,a+1,b-1,150,
+
+      "#A84B43",
+
+      selected === 7+i ? 13 : 8
+
+    );
+
+  }
+
+
+  /* ===============================================
+     OFFENSIVE PORTFOLIOS
+  =============================================== */
+
+  for(let i=0;i<7;i++){
+
+    const a = 180 + i * 180 / 7;
+
+    const b = a + 180 / 7;
+
+    clockArc(
+
+      ctx,a+1,b-1,150,
+
+      "#4E79BD",
+
+      selected === 6-i ? 13 : 8
+
+    );
+
+  }
+
+
+  /* ===============================================
+     CLOCK TICKS
+  =============================================== */
+
+  for(let i=0;i<70;i++){
+
+    const a = i * 360 / 70;
+
+    const p = clockPoint(a,133);
+
+    const q = clockPoint(a,138);
+
+    ctx.beginPath();
+
+    ctx.moveTo(...p);
+
+    ctx.lineTo(...q);
+
+    ctx.strokeStyle = "#BCC8D6";
+
+    ctx.lineWidth = 1;
+
+    ctx.stroke();
+
+  }
+
+
+  /* ===============================================
+     ROTATING DOT GLOBE
+  =============================================== */
+
+  const R = 107;
+
+  const rotation = time * .00016;
+
+
+  for(let lat=-80;lat<=80;lat+=8){
+
+    const phi = lat * Math.PI / 180;
+
+    const n = Math.max(
+
+      8,
+
+      Math.round(45*Math.cos(phi))
+
+    );
+
+
+    for(let j=0;j<n;j++){
+
+      const theta =
+        j/n * Math.PI*2 + rotation;
+
+      const z =
+        Math.cos(phi)*Math.cos(theta);
+
+      if(z<0) continue;
+
+
+      const x =
+        180 + R*Math.cos(phi)*Math.sin(theta);
+
+      const y =
+        180 + R*Math.sin(phi);
+
+
+      const opacity =
+        .16 + .65*z*
+        (.85+.15*Math.sin(time*.002+j));
+
+
+      ctx.beginPath();
+
+      ctx.arc(
+
+        x,y,
+
+        1.05+1.15*z,
+
+        0,
+
+        Math.PI*2
+
+      );
+
+      ctx.fillStyle =
+        `rgba(78,121,189,${opacity})`;
+
+      ctx.fill();
+
+    }
+
+  }
+
+
+  /* ===============================================
+     SWIPE MARKER
+  =============================================== */
+
+  const p = clockPoint(
+    CLOCK_STATE.angle,
+    150
+  );
+
+
+  ctx.beginPath();
+
+  ctx.arc(...p,9,0,Math.PI*2);
+
+
+  ctx.fillStyle =
+
+    selected === -1
+
+      ? "#87939F"
+
+      : selected >= 7
+
+        ? "#A84B43"
+
+        : "#4E79BD";
+
+
+  ctx.fill();
+
+  ctx.strokeStyle = "#FFFFFF";
+
+  ctx.lineWidth = 3;
+
+  ctx.stroke();
+
+
+  /* ===============================================
+     CASH LABEL
+  =============================================== */
+
+  ctx.fillStyle = "#72849A";
+
+  ctx.font = "10px Arial";
+
+  ctx.textAlign = "center";
+
+  ctx.fillText("CASH",151,350);
+
+
+  CLOCK_STATE.frame =
+    requestAnimationFrame(drawPsychologicalClock);
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · START ANIMATION
+===================================================== */
+
+function startClockAnimation(){
+
+  if(CLOCK_STATE.frame !== null) return;
+
+  if($("splash").hidden) return;
+
+  CLOCK_STATE.frame =
+    requestAnimationFrame(drawPsychologicalClock);
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · POINTER MOVEMENT
+===================================================== */
+
+function moveClockPointer(e,first){
+
+  const canvas = $("sm-clock");
+
+  const rect = canvas.getBoundingClientRect();
+
+
+  if(!rect.width || !rect.height) return false;
+
+
+  const x =
+    (e.clientX-rect.left)*360/rect.width-180;
+
+  const y =
+    (e.clientY-rect.top)*360/rect.height-180;
+
+
+  if(first && Math.hypot(x,y)<112){
+
+    return false;
+
+  }
+
+
+  const a =
+
+    (Math.atan2(-x,y)*180/Math.PI+360)%360;
+
+
+  if(first){
+
+    CLOCK_STATE.angle = a;
+
+  }else{
+
+    let delta =
+      a - CLOCK_STATE.previousAngle;
+
+    if(delta>180) delta-=360;
+
+    if(delta< -180) delta+=360;
+
+
+    CLOCK_STATE.angle = Math.max(
+
+      0,
+
+      Math.min(
+        359.999,
+        CLOCK_STATE.angle + delta
+      )
+
+    );
+
+  }
+
+
+  CLOCK_STATE.previousAngle = a;
+
+
+  renderClockSelection();
+
+
+  return true;
+
+}
+
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · INITIALIZATION
+===================================================== */
+
+function initPsychologicalClock(){
+
+  const canvas = $("sm-clock");
+
+
+  if(!canvas) return;
+
+
+  if(!CLOCK_STATE.initialized){
+
+
+    canvas.addEventListener("pointerdown",e => {
+
+      CLOCK_STATE.dragging =
+        moveClockPointer(e,true);
+
+      if(CLOCK_STATE.dragging){
+
+        canvas.setPointerCapture(e.pointerId);
+
+      }
+
+    });
+
+
+    canvas.addEventListener("pointermove",e => {
+
+      if(CLOCK_STATE.dragging){
+
+        moveClockPointer(e,false);
+
+      }
+
+    });
+
+
+    canvas.addEventListener("pointerup",() => {
+
+      CLOCK_STATE.dragging = false;
+
+    });
+
+
+    canvas.addEventListener("pointercancel",() => {
+
+      CLOCK_STATE.dragging = false;
+
+    });
+
+
+    canvas.addEventListener("lostpointercapture",() => {
+
+      CLOCK_STATE.dragging = false;
+
+    });
+
+
+    CLOCK_STATE.initialized = true;
+
+  }
+
+
+  renderClockSelection(true);
+
+  startClockAnimation();
+
+
+  console.log(
+
+    "SENTIMENTOR · PSYCHOLOGICAL CLOCK READY",
+
+    {
+
+      modelNo:CLOCK_STATE.modelNo,
+
+      angle:CLOCK_STATE.angle
+
+    }
+
+  );
+
+}
 /* =====================================================
    STOCK CINEMA · HOLDING ROW
 ===================================================== */
@@ -15678,11 +16268,13 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
 
     }else{
 
-      $("app").hidden = true;
+  $("app").hidden = true;
 
-      $("splash").hidden = false;
+  $("splash").hidden = false;
 
-    }
+  initPsychologicalClock();
+
+}
 
 
     window.scrollTo(0,0);
