@@ -6502,6 +6502,12 @@ ltSend: "GET FREE WEALTH REPORT",
 ltSending: "GENERATING WEALTH REPORT...",
 ltSent: "Your wealth report has been sent to your email.",
 ltSendError: "Unable to send your report. Please try again.",
+clockQuestion: "How do you feel about the market?",
+clockPessimistic: "Pessimistic",
+clockOptimistic: "Optimistic",
+clockEnter: "See portfolio",
+clockWealthPlans: "Wealth Plans",
+clockMyRoom: "My Room",
 
 authMembership: "Membership",
 
@@ -6633,6 +6639,12 @@ mpActivate: "START MIN REJSE",
 mpFree: "Gratis. Ingen investeringsforpligtelse.",
 
 authEmailPlaceholder: "Din e-mailadresse",
+clockQuestion: "Hvordan ser du på markedet?",
+clockPessimistic: "Pessimistisk",
+clockOptimistic: "Optimistisk",
+clockEnter: "Se portefølje",
+clockWealthPlans: "Formueplaner",
+clockMyRoom: "MitRum",
 
 authSendCode: "Send bekræftelseskode",
 
@@ -14754,7 +14766,180 @@ for(const event of ['touchend','touchcancel']) $('st-ticker').addEventListener(e
 /* =====================================================
    SENTIMENTOR · INTELLIGENT APPLICATION INITIALIZATION
 ===================================================== */
+/* =====================================================
+   SENTIMENTOR · INSTRUMENT METADATA
+===================================================== */
 
+const INSTRUMENTS_URL =
+  "https://neptooninvest.github.io/neptoon-data/instruments_v1.json";
+
+
+const INSTRUMENT_STATE = {
+
+  loaded:false,
+
+  loading:false,
+
+  error:null,
+
+  updatedAt:null,
+
+  stocks:[],
+
+  byTicker:new Map()
+
+};
+
+
+/* =====================================================
+   LOAD STOCK METADATA
+===================================================== */
+
+async function loadInstrumentDatabase(){
+
+  if(INSTRUMENT_STATE.loaded) return true;
+
+  if(INSTRUMENT_STATE.loading) return false;
+
+  INSTRUMENT_STATE.loading = true;
+
+  INSTRUMENT_STATE.error = null;
+
+
+  try{
+
+    const res = await fetch(
+
+      INSTRUMENTS_URL,
+
+      {cache:"no-store"}
+
+    );
+
+    if(!res.ok){
+
+      throw new Error(
+        `Instrument database HTTP ${res.status}`
+      );
+
+    }
+
+
+    const data = await res.json();
+
+
+    if(!Array.isArray(data.groups)){
+
+      throw new Error(
+        "Invalid instrument database"
+      );
+
+    }
+
+
+    /* ===============================================
+       FLATTEN STOCK UNIVERSE ONLY
+    =============================================== */
+
+    const stocks = data.groups
+
+      .filter(g => Number(g.classNo) === 100)
+
+      .flatMap(g => g.instruments || [])
+
+      .filter(i => i.tickerExchange);
+
+
+    if(!stocks.length){
+
+      throw new Error(
+        "Stock universe unavailable"
+      );
+
+    }
+
+
+    /* ===============================================
+       BUILD TICKER LOOKUP
+    =============================================== */
+
+    INSTRUMENT_STATE.stocks = stocks;
+
+    INSTRUMENT_STATE.byTicker = new Map(
+
+      stocks.map(i => [
+
+        i.tickerExchange,
+
+        i
+
+      ])
+
+    );
+
+
+    INSTRUMENT_STATE.updatedAt =
+      data.updatedAt || null;
+
+    INSTRUMENT_STATE.loaded = true;
+
+
+    console.log(
+
+      "SENTIMENTOR · INSTRUMENT DATABASE",
+
+      {
+
+        loaded:true,
+
+        stocks:stocks.length,
+
+        tickers:INSTRUMENT_STATE.byTicker.size,
+
+        updatedAt:INSTRUMENT_STATE.updatedAt
+
+      }
+
+    );
+
+
+    return true;
+
+
+  }catch(error){
+
+    INSTRUMENT_STATE.error = error.message;
+
+    console.warn(
+
+      "SENTIMENTOR · INSTRUMENT METADATA UNAVAILABLE",
+
+      error.message
+
+    );
+
+    return false;
+
+
+  }finally{
+
+    INSTRUMENT_STATE.loading = false;
+
+  }
+
+}
+
+
+/* =====================================================
+   INSTRUMENT METADATA LOOKUP
+===================================================== */
+
+function getInstrumentMetadata(ticker){
+
+  return INSTRUMENT_STATE.byTicker.get(ticker)
+    || null;
+
+}
 /* =====================================================
    SENTIMENTOR · APPLICATION INITIALIZATION
 ===================================================== */
@@ -14794,22 +14979,24 @@ async function init(){
        INITIALIZE BOTH ENGINES IN PARALLEL
     =============================================== */
 
-    const [ok, authOK] = await Promise.all([
+const [ok, authOK, instrumentsOK] = await Promise.all([
 
-      loadSentiMentorData(),
+  loadSentiMentorData(),
 
-      initAuth().catch(error => {
+  initAuth().catch(error => {
 
-        console.warn(
-          "SENTIMENTOR · AUTH UNAVAILABLE",
-          error.message
-        );
+    console.warn(
+      "SENTIMENTOR · AUTH UNAVAILABLE",
+      error.message
+    );
 
-        return false;
+    return false;
 
-      })
+  }),
 
-    ]);
+  loadInstrumentDatabase()
+
+]);
 
 
     /* ===============================================
@@ -15009,6 +15196,7 @@ window.addEventListener(
 ===================================================== */
 loadLTPortfolios();
 bindLTWealthPlanEmail();
+	
 init();
 
 
