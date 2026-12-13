@@ -4146,6 +4146,71 @@ body {
 
 }
 
+/* =====================================================
+   STOCK CINEMA · HOLDING ROWS
+===================================================== */
+
+.sm-clock-holding{
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr) 36px;
+  align-items:center;
+  gap:9px;
+  height:34px;
+  padding:0 10px;
+  box-sizing:border-box;
+  border-bottom:1px solid #E8ECF0;
+  text-align:left;
+}
+
+.sm-clock-holding:last-child{
+  border-bottom:0;
+}
+
+.sm-clock-holding-icon{
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  background:#EDF1F6;
+  color:#72849A;
+}
+
+.sm-clock-holding-icon svg{
+  width:16px;
+  height:16px;
+  display:block;
+}
+
+.sm-clock-holding-info{
+  min-width:0;
+}
+
+.sm-clock-holding-name{
+  font-size:11px;
+  font-weight:400;
+  line-height:15px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.sm-clock-holding-meta{
+  font-size:9px;
+  font-weight:400;
+  line-height:12px;
+  color:#72849A;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.sm-clock-holding-weight{
+  font-size:11px;
+  font-weight:400;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
 </style>
 
 
@@ -14349,6 +14414,171 @@ $("auth-email").value = "";
 
 }
 
+/* =====================================================
+   STOCK CINEMA · SECTOR ICONS
+===================================================== */
+
+function clockSectorIcon(ticker){
+
+  const instrument =
+    getInstrumentMetadata(ticker);
+
+
+  /* NORMALIZE SECTOR */
+
+  const sector = String(
+    instrument?.sector_eng ||
+    instrument?.sector ||
+    ""
+  )
+
+    .toLowerCase()
+
+    .normalize("NFD")
+
+    .replace(/[\u0300-\u036f]/g,"")
+
+    .replace(/[^a-z0-9]/g,"");
+
+
+  let path;
+
+
+  /* GROWTH AND INNOVATION */
+
+  if(/growth|innovation|highbeta|vaekst/.test(sector)){
+
+    path = `
+      <path d="M12 15l-3-3
+        C12 5 17 3 21 3
+        c0 4-2 9-9 12Z"/>
+      <path d="M9 12H5l-3 4 6 1"/>
+      <path d="M12 15v4l-4 3-1-6"/>
+      <circle cx="16" cy="8" r="2"/>
+      <path d="M5 19l-2 2"/>
+    `;
+
+  }
+
+
+  /* FINANCIALS */
+
+  else if(/financ|finans|bank|insurance/.test(sector)){
+
+    path = `
+      <path d="M3 9l9-5 9 5H3Z"/>
+      <path d="M5 11v7"/>
+      <path d="M10 11v7"/>
+      <path d="M14 11v7"/>
+      <path d="M19 11v7"/>
+      <path d="M3 21h18"/>
+    `;
+
+  }
+
+
+  /* INDUSTRIALS */
+
+  else if(/industr|manufactur/.test(sector)){
+
+    path = `
+      <path d="M3 21V10l6 4V9l6 4V4h5v17Z"/>
+      <path d="M7 17h2"/>
+      <path d="M12 17h2"/>
+      <path d="M17 17h1"/>
+    `;
+
+  }
+
+
+  /* HEALTHCARE */
+
+  else if(/health|medical|pharma|sundhed/.test(sector)){
+
+    path = `
+      <path d="M12 21
+        C9 18 3 14 3 8
+        a5 5 0 0 1 9-3
+        a5 5 0 0 1 9 3
+        c0 6-6 10-9 13Z"/>
+      <path d="M3 12h5l2-4 3 8 2-4h6"/>
+    `;
+
+  }
+
+
+  /* TECHNOLOGY */
+
+  else if(/tech|teknolog|software|semiconductor/.test(sector)){
+
+    path = `
+      <rect x="6" y="6" width="12" height="12"/>
+      <rect x="9" y="9" width="6" height="6"/>
+      <path d="M9 2v4M15 2v4"/>
+      <path d="M9 18v4M15 18v4"/>
+      <path d="M2 9h4M2 15h4"/>
+      <path d="M18 9h4M18 15h4"/>
+    `;
+
+  }
+
+
+  /* CONSUMER DISCRETIONARY */
+
+  else if(/discretion|cyclical|cyklisk/.test(sector)){
+
+    path = `
+      <path d="M5 7h14l2 14H3Z"/>
+      <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+    `;
+
+  }
+
+
+  /* CONSUMER STAPLES */
+
+  else if(/staple|defensive|dagligvar|noncyclic/.test(sector)){
+
+    path = `
+      <path d="M2 3h3l3 13h11l3-10H6"/>
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="18" cy="21" r="1"/>
+    `;
+
+  }
+
+
+  /* OTHER · FALLBACK */
+
+  else{
+
+    path = `
+      <path d="M12 3 3 8l9 5 9-5Z"/>
+      <path d="M3 12l9 5 9-5"/>
+      <path d="M3 16l9 5 9-5"/>
+    `;
+
+  }
+
+
+  return `
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      ${path}
+    </svg>
+
+  `;
+
+}
+
 
 /* =====================================================
    JOURNEY ACTIVATION · INLINE STATUS
@@ -14929,7 +15159,95 @@ async function loadInstrumentDatabase(){
 
 }
 
+/* =====================================================
+   STOCK CINEMA · HOLDING SUBMETA
+===================================================== */
 
+function getClockHoldingMeta(ticker){
+
+  const instrument =
+    getInstrumentMetadata(ticker);
+
+  if(!instrument) return "—";
+
+  const sector =
+    LANG === "da"
+      ? instrument.sector
+      : instrument.sector_eng;
+
+  return [
+
+    sector,
+
+    instrument.ccy
+
+  ].filter(Boolean).join(" · ") || "—";
+
+}
+
+/* =====================================================
+   STOCK CINEMA · HOLDING ROW
+===================================================== */
+
+/* =====================================================
+   STOCK CINEMA · HOLDING ROW
+===================================================== */
+
+function clockHoldingHTML(h){
+
+  const meta =
+    getClockHoldingMeta(h.tickerExchange);
+
+  const weight =
+    h.weight == null
+      ? NaN
+      : Number(h.weight) * 100;
+
+
+  return `
+
+    <div class="sm-clock-holding">
+
+      <div class="sm-clock-holding-icon">
+
+        ${clockSectorIcon(h.tickerExchange)}
+
+      </div>
+
+
+      <div class="sm-clock-holding-info">
+
+        <div class="sm-clock-holding-name">
+
+          ${esc(h.instrumentName)}
+
+        </div>
+
+        <div class="sm-clock-holding-meta">
+
+          ${esc(meta)}
+
+        </div>
+
+      </div>
+
+
+      <div class="sm-clock-holding-weight">
+
+        ${Number.isFinite(weight)
+          ? `${weight.toLocaleString(
+              LANG === "da" ? "da-DK" : "en-GB",
+              {maximumFractionDigits:2}
+            )}%`
+          : "—"}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
 /* =====================================================
    INSTRUMENT METADATA LOOKUP
 ===================================================== */
