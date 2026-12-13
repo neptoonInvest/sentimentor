@@ -4598,6 +4598,460 @@ body {
 
 }
 
+/* =====================================================
+   GLOBAL MODAL · HOW IT WORKS
+===================================================== */
+
+.sm-how-modal{
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:1000;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+
+  background:rgba(25,38,52,.48);
+
+  box-sizing:border-box;
+
+}
+
+.sm-how-modal[hidden]{
+
+  display:none !important;
+
+}
+
+
+/* PANEL */
+
+.sm-how-panel{
+
+  width:100%;
+
+  max-width:440px;
+
+  max-height:calc(100dvh - 40px);
+
+  overflow-y:auto;
+
+  overscroll-behavior:contain;
+
+  background:#FFFFFF;
+
+  border:1px solid #D6DCE3;
+
+  border-radius:0;
+
+  padding:22px;
+
+  box-sizing:border-box;
+
+  color:#263442;
+
+  text-align:left;
+
+}
+
+
+/* HEADER */
+
+.sm-how-header{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding-bottom:16px;
+
+  border-bottom:1px solid #E1E6EC;
+
+}
+
+.sm-how-brand{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+.sm-how-logo{
+
+  width:30px;
+
+  height:30px;
+
+  flex-shrink:0;
+
+}
+
+.sm-how-brand small{
+
+  display:block;
+
+  font-size:9px;
+
+  font-weight:400;
+
+  letter-spacing:1.5px;
+
+  color:#728195;
+
+}
+
+.sm-how-brand strong{
+
+  display:block;
+
+  margin-top:3px;
+
+  font-size:20px;
+
+  font-weight:400;
+
+  line-height:1.2;
+
+  color:#263442;
+
+}
+
+
+/* CLOSE */
+
+.sm-how-close{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:30px;
+
+  height:30px;
+
+  padding:0;
+
+  background:transparent;
+
+  border:0;
+
+  border-radius:0;
+
+  color:#728195;
+
+  font-size:25px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
+
+.sm-how-close:hover{
+
+  background:#EDF1F6;
+
+  color:#263442;
+
+}
+
+
+/* INTRODUCTION */
+
+.sm-how-intro{
+
+  padding:18px 0 8px;
+
+}
+
+.sm-how-intro h2{
+
+  margin:0 0 6px;
+
+  font-size:18px;
+
+  font-weight:400;
+
+  line-height:1.3;
+
+  color:#263442;
+
+}
+
+.sm-how-intro p{
+
+  margin:0;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  line-height:1.6;
+
+  color:#728195;
+
+}
+
+
+/* CONTENT */
+
+.sm-how-content{
+
+  display:flex;
+
+  flex-direction:column;
+
+}
+
+.sm-how-step{
+
+  display:grid;
+
+  grid-template-columns:38px minmax(0,1fr);
+
+  align-items:start;
+
+  gap:12px;
+
+  padding:15px 0;
+
+  border-bottom:1px solid #E1E6EC;
+
+}
+
+
+/* STEP ICONS */
+
+.sm-how-icon{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:38px;
+
+  height:38px;
+
+  background:#EDF1F6;
+
+  color:#4E79BD;
+
+  border-radius:0;
+
+}
+
+.sm-how-icon svg{
+
+  width:21px;
+
+  height:21px;
+
+}
+
+
+/* STEP TEXT */
+
+.sm-how-text h3{
+
+  margin:0 0 5px;
+
+  font-size:12px;
+
+  font-weight:500;
+
+  line-height:1.4;
+
+  color:#263442;
+
+}
+
+.sm-how-text p{
+
+  margin:0;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  line-height:1.6;
+
+  color:#627184;
+
+}
+
+
+/* FOOTNOTE */
+
+.sm-how-footnote{
+
+  padding:15px 8px;
+
+  text-align:center;
+
+}
+
+.sm-how-footnote p{
+
+  margin:0;
+
+  font-size:10px;
+
+  font-weight:400;
+
+  line-height:1.6;
+
+  color:#87939F;
+
+}
+
+
+/* ACTION */
+
+.sm-how-action{
+
+  display:flex;
+
+  justify-content:center;
+
+}
+
+.sm-how-action button{
+
+  width:100%;
+
+  min-height:36px;
+
+  padding:9px 16px;
+
+  background:#4E79BD;
+
+  color:#FFFFFF;
+
+  border:1px solid #4E79BD;
+
+  border-radius:0;
+
+  font-family:inherit;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
+
+.sm-how-action button:hover{
+
+  background:#426CA9;
+
+  border-color:#426CA9;
+
+}
+
+.sm-how-panel button:focus-visible{
+
+  outline:2px solid #4E79BD;
+
+  outline-offset:3px;
+
+}
+
+
+/* =====================================================
+   HOW IT WORKS · MOBILE
+===================================================== */
+
+@media (max-width:600px){
+
+  .sm-how-modal{
+
+    padding:12px;
+
+  }
+
+  .sm-how-panel{
+
+    max-height:calc(100dvh - 24px);
+
+    padding:18px;
+
+  }
+
+  .sm-how-header{
+
+    padding-bottom:12px;
+
+  }
+
+  .sm-how-brand strong{
+
+    font-size:18px;
+
+  }
+
+  .sm-how-intro{
+
+    padding:14px 0 6px;
+
+  }
+
+  .sm-how-intro h2{
+
+    font-size:16px;
+
+  }
+
+  .sm-how-step{
+
+    grid-template-columns:34px minmax(0,1fr);
+
+    gap:10px;
+
+    padding:12px 0;
+
+  }
+
+  .sm-how-icon{
+
+    width:34px;
+
+    height:34px;
+
+  }
+
+  .sm-how-icon svg{
+
+    width:19px;
+
+    height:19px;
+
+  }
+
+  .sm-how-footnote{
+
+    padding:12px 4px;
+
+  }
+
+}
+
 </style>
 
 
@@ -6499,7 +6953,7 @@ body {
         <a
           href="#how-it-works"
           id="footer-how-it-works"
-          data-go="how-it-works"
+ 
           data-lang="footerHowItWorks"
         >
           How it works
@@ -6534,6 +6988,281 @@ body {
   </div>
 
 </footer>
+
+<!-- ==================================================
+     GLOBAL MODAL · HOW IT WORKS
+=================================================== -->
+
+<div
+  id="sm-how-modal"
+  class="sm-how-modal"
+  hidden
+>
+
+  <div
+    class="sm-how-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sm-how-title"
+  >
+
+    <!-- HEADER -->
+
+    <div class="sm-how-header">
+
+      <div class="sm-how-brand">
+
+        <svg
+          class="sm-how-logo"
+          viewBox="0 0 40 40"
+          aria-hidden="true"
+        >
+          <circle
+            cx="20" cy="20" r="10"
+            fill="#4E79BD"
+          />
+
+          <ellipse
+            cx="20" cy="20"
+            rx="18" ry="7"
+            transform="rotate(-35 20 20)"
+            fill="none"
+            stroke="#4E79BD"
+            stroke-width="1.2"
+          />
+
+          <circle
+            cx="34.7" cy="9.7" r="2.8"
+            fill="#4E79BD"
+          />
+        </svg>
+
+        <div>
+          <small>NEPTOON WEALTH</small>
+          <strong>SentiMentor</strong>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        id="sm-how-close"
+        class="sm-how-close"
+        aria-label="Close"
+        data-lang-aria-label="howClose"
+      >
+        &#215;
+      </button>
+
+    </div>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="sm-how-intro">
+
+      <h2
+        id="sm-how-title"
+        data-lang="howTitle"
+      >
+        How it works
+      </h2>
+
+      <p data-lang="howIntro">
+        From your view of the market to your
+        personal investment ideas.
+      </p>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="sm-how-content">
+
+
+      <!-- 01 · MARKET POSITION -->
+
+      <div class="sm-how-step">
+
+        <div class="sm-how-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/>
+          </svg>
+
+        </div>
+
+        <div class="sm-how-text">
+
+          <h3 data-lang="howStep1Title">
+            01 · Your view of the market
+          </h3>
+
+          <p data-lang="howStep1Text">
+            Turn the Risk & Return Clock to reflect
+            your market expectations. See the
+            corresponding portfolio, companies
+            and annual return scenario.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- 02 · INSPIRATION -->
+
+      <div class="sm-how-step">
+
+        <div class="sm-how-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <path d="M12 3L3 8l9 5 9-5-9-5z"/>
+            <path d="M3 12l9 5 9-5"/>
+            <path d="M3 16l9 5 9-5"/>
+          </svg>
+
+        </div>
+
+        <div class="sm-how-text">
+
+          <h3 data-lang="howStep2Title">
+            02 · Investment inspiration
+          </h3>
+
+          <p data-lang="howStep2Text">
+            Discover different investment themes
+            and companies, compare portfolio
+            performance and access free
+            long-term Wealth Plans.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- 03 · MY FLEX -->
+
+      <div class="sm-how-step">
+
+        <div class="sm-how-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+            <circle cx="8" cy="6" r="2" fill="white"/>
+            <circle cx="16" cy="12" r="2" fill="white"/>
+            <circle cx="10" cy="18" r="2" fill="white"/>
+          </svg>
+
+        </div>
+
+        <div class="sm-how-text">
+
+          <h3 data-lang="howStep3Title">
+            03 · Make it your own
+          </h3>
+
+          <p data-lang="howStep3Text">
+            Use My FLEX to build your own
+            portfolio or personalise an existing
+            investment idea with companies
+            of your choice.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- 04 · MY ROOM -->
+
+      <div class="sm-how-step">
+
+        <div class="sm-how-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+
+        </div>
+
+        <div class="sm-how-text">
+
+          <h3 data-lang="howStep4Title">
+            04 · Set a target
+          </h3>
+
+          <p data-lang="howStep4Text">
+            Set a personal return target and
+            follow your portfolio in My Room.
+            Receive an email notification when
+            your target is reached.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- FOOTNOTE -->
+
+    <div class="sm-how-footnote">
+
+      <p data-lang="howFootnote">
+        Free to use. No real money involved.
+        No investment obligation.
+      </p>
+
+    </div>
+
+
+    <!-- ACTION -->
+
+    <div class="sm-how-action">
+
+      <button
+        type="button"
+        id="sm-how-back"
+        data-lang="howBack"
+      >
+        Back to SentiMentor
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 
 
 </div>
@@ -7051,7 +7780,7 @@ ltSend: "GET FREE WEALTH REPORT",
 ltSending: "GENERATING WEALTH REPORT...",
 ltSent: "Your wealth report has been sent to your email.",
 ltSendError: "Unable to send your report. Please try again.",
-clockQuestion: "How do you feel about the market?",
+clockQuestion: "How do you feel about the stock market?",
 clockPessimistic: "Pessimistic",
 clockOptimistic: "Optimistic",
 clockEnter: "See portfolio",
@@ -7081,6 +7810,15 @@ authLoginSub: "Log in to access your portfolios in My Room.",
 /* STATUS MESSAGES */
 
 authSending: "Sending verification code…",
+footerTagline: "Financial modelling & investment analytics",
+
+footerDisclaimer: "SentiMentor is a free educational and analytical tool. Portfolio models, indicative valuations, expected returns and risk estimates are illustrative. Historical performance does not predict future returns. Market data and notifications may be delayed. The information does not constitute personal investment advice.",
+
+footerHowItWorks: "How it works",
+
+footerDisclaimers: "Disclaimers",
+
+footerMethodology: "Investment Methodology",
 clockMethodFootnote:
   "Return scenarios are based on Neptoon's equilibrium model with synthetic variation in portfolio market sensitivity.",
 
@@ -7099,6 +7837,7 @@ authSendError: "Unable to send verification code. Please try again.",
 authVerifyError: "The code is incorrect or has expired.",
 
 authLogoutError: "Unable to sign out. Please try again.",
+
 
 authUnavailable: "Membership service is temporarily unavailable.",
 
@@ -7143,6 +7882,15 @@ authVerified: "Your email address has been verified.",
 authVisitor: "Gæst",
 authMember: "Medlem",
 authAccount: "Min konto",
+footerTagline: "Finansiel modellering og investeringsanalyse",
+
+footerDisclaimer: "SentiMentor er et gratis lærings- og analyseværktøj. Porteføljemodeller, indikative værdiansættelser, forventede afkast og risikoestimater er illustrative. Historiske afkast er ikke en indikator for fremtidige afkast. Markedsdata og notifikationer kan være forsinkede. Informationen udgør ikke personlig investeringsrådgivning.",
+
+footerHowItWorks: "Sådan fungerer det",
+
+footerDisclaimers: "Ansvarsfraskrivelser",
+
+footerMethodology: "Investeringsmetode",
 
 
     /* -------------------------------------------------
@@ -7192,7 +7940,7 @@ mpActivate: "START MIN REJSE",
 mpFree: "Gratis. Ingen investeringsforpligtelse.",
 
 authEmailPlaceholder: "Din e-mailadresse",
-clockQuestion: "Hvordan ser du på markedet?",
+clockQuestion: "Hvordan ser du på aktiemarkedet?",
 clockPessimistic: "Pessimistisk",
 clockOptimistic: "Optimistisk",
 clockEnter: "Se portefølje",
@@ -7331,7 +8079,7 @@ mrReport: "Porteføljerapport",
 
 mrLaunch: "Start en ny rejse",
 
-mrEmptyTitle: "Din næste rejse starter her.",
+mrEmptyTitle: "Tilføj porteføljer til overvågning.",
 
 mrEmptySub: "Vælg en portefølje og sæt dit personlige NAV-mål for at starte overvågningen.",
 
@@ -13516,6 +14264,153 @@ function metricHTML(label,q){return `<div class="panel"><small>${tr(label)}</sma
    MARKET PULSE · TOP / BOTTOM MOVERS
 ===================================================== */
 
+/* =====================================================
+   GLOBAL MODAL · HOW IT WORKS CONTROLLER
+===================================================== */
+
+function bindHowItWorks(){
+
+  const modal = document.getElementById("sm-how-modal");
+
+  const trigger = document.getElementById("footer-how-it-works");
+
+  const closeBtn = document.getElementById("sm-how-close");
+
+  const backBtn = document.getElementById("sm-how-back");
+
+  if(!modal || !trigger || !closeBtn || !backBtn) return;
+
+  if(modal.dataset.bound === "true") return;
+
+  modal.dataset.bound = "true";
+
+
+  let previousFocus = null;
+
+  let previousOverflow = "";
+
+
+  /* OPEN */
+
+  function openModal(){
+
+    if(!modal.hidden) return;
+
+    previousFocus = document.activeElement;
+
+    previousOverflow = document.body.style.overflow;
+
+    applyLang();
+
+    modal.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    const panel = modal.querySelector(".sm-how-panel");
+
+    if(panel) panel.scrollTop = 0;
+
+    closeBtn.focus({ preventScroll:true });
+
+  }
+
+
+  /* CLOSE */
+
+  function closeModal(){
+
+    if(modal.hidden) return;
+
+    modal.hidden = true;
+
+    document.body.style.overflow = previousOverflow;
+
+    if(previousFocus?.isConnected){
+
+      previousFocus.focus({ preventScroll:true });
+
+    }
+
+    previousFocus = null;
+
+  }
+
+
+  /* FOOTER LINK */
+
+  trigger.addEventListener("click", e => {
+
+    e.preventDefault();
+
+    openModal();
+
+  });
+
+
+  /* CLOSE BUTTONS */
+
+  closeBtn.addEventListener("click", closeModal);
+
+  backBtn.addEventListener("click", closeModal);
+
+
+  /* BACKDROP */
+
+  modal.addEventListener("click", e => {
+
+    if(e.target === modal){
+
+      closeModal();
+
+    }
+
+  });
+
+
+  /* KEYBOARD */
+
+  document.addEventListener("keydown", e => {
+
+    if(modal.hidden) return;
+
+    if(e.key === "Escape"){
+
+      e.preventDefault();
+
+      closeModal();
+
+      return;
+
+    }
+
+
+    /* KEEP FOCUS INSIDE MODAL */
+
+    if(e.key === "Tab"){
+
+      if(e.shiftKey && document.activeElement === closeBtn){
+
+        e.preventDefault();
+
+        backBtn.focus();
+
+      }else if(!e.shiftKey && document.activeElement === backBtn){
+
+        e.preventDefault();
+
+        closeBtn.focus();
+
+      }
+
+    }
+
+  });
+
+
+  console.log("HOW IT WORKS · Controller ready");
+
+}
+
 function renderPulse(){
 
   const da = LANG === "da";
@@ -17148,9 +18043,11 @@ window.addEventListener(
 ===================================================== */
 loadLTPortfolios();
 bindLTWealthPlanEmail();
+
 	
 init();
 
+bindHowItWorks();
 
 
 </script>
