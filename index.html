@@ -15334,7 +15334,8 @@ const INSTRUMENT_STATE = {
 
   stocks:[],
 
-  byTicker:new Map()
+  byTicker:new Map(),
+all: [],
 
 };
 
@@ -15386,7 +15387,18 @@ async function loadInstrumentDatabase(){
 
 
     /* ===============================================
-       FLATTEN STOCK UNIVERSE ONLY
+       FLATTEN COMPLETE INSTRUMENT UNIVERSE
+    =============================================== */
+
+    const all = data.groups
+
+      .flatMap(g => g.instruments || [])
+
+      .filter(i => i.tickerExchange);
+
+
+    /* ===============================================
+       FLATTEN STOCK UNIVERSE
     =============================================== */
 
     const stocks = data.groups
@@ -15408,14 +15420,16 @@ async function loadInstrumentDatabase(){
 
 
     /* ===============================================
-       BUILD TICKER LOOKUP
+       BUILD COMPLETE TICKER LOOKUP
     =============================================== */
+
+    INSTRUMENT_STATE.all = all;
 
     INSTRUMENT_STATE.stocks = stocks;
 
     INSTRUMENT_STATE.byTicker = new Map(
 
-      stocks.map(i => [
+      all.map(i => [
 
         i.tickerExchange,
 
@@ -15439,6 +15453,8 @@ async function loadInstrumentDatabase(){
       {
 
         loaded:true,
+
+        instruments:all.length,
 
         stocks:stocks.length,
 
@@ -15476,6 +15492,7 @@ async function loadInstrumentDatabase(){
   }
 
 }
+
 
 /* =====================================================
    STOCK CINEMA · HOLDING SUBMETA
