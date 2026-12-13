@@ -4320,6 +4320,114 @@ body {
   color:#72849A;
 }
 
+/* =====================================================
+   ANNUAL RISK & RETURN CLOCK · CENTRAL METRICS
+===================================================== */
+
+.sm-clock-container{
+  position:relative;
+}
+
+.sm-clock-metrics{
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:60%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:4px;
+
+  text-align:center;
+  pointer-events:none;
+
+  z-index:2;
+}
+
+.sm-clock-return-label{
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:0.8px;
+
+  color:#65758B;
+}
+
+.sm-clock-return-value{
+  font-size:42px;
+  font-weight:400;
+  line-height:1.1;
+
+  font-variant-numeric:tabular-nums;
+
+  color:#4E79BD;
+}
+
+.sm-clock-return-ccy{
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1.5px;
+
+  color:#65758B;
+}
+
+.sm-clock-return-benchmark{
+  margin-top:8px;
+
+  font-size:10px;
+  font-weight:400;
+
+  color:#65758B;
+}
+
+
+/* STATE COLORS */
+
+.sm-clock-metrics[data-state="defensive"]
+.sm-clock-return-value{
+  color:#A84B43;
+}
+
+.sm-clock-metrics[data-state="offensive"]
+.sm-clock-return-value{
+  color:#4E79BD;
+}
+
+.sm-clock-metrics[data-state="cash"]
+.sm-clock-return-value{
+  color:#87939F;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .sm-clock-return-value{
+    font-size:36px;
+  }
+
+  .sm-clock-return-label{
+    font-size:8px;
+    letter-spacing:0.5px;
+  }
+
+  .sm-clock-return-ccy{
+    font-size:9px;
+  }
+
+  .sm-clock-return-benchmark{
+    font-size:9px;
+    margin-top:6px;
+  }
+
+}
+
 </style>
 
 
@@ -16139,6 +16247,52 @@ function drawPsychologicalClock(time){
 /* =====================================================
    PSYCHOLOGICAL CLOCK · START ANIMATION
 ===================================================== */
+
+function getClockDisplayMetrics(modelNo){
+
+  const metrics = getClockPortfolioMetrics(modelNo);
+
+  const eq = getClockEquilibrium();
+
+  if(!metrics || !eq) return null;
+
+
+  const isDA = LANG === "da";
+
+  const locale = isDA ? "da-DK" : "en-GB";
+
+
+  return {
+
+    label: isDA
+      ? "ÅRLIGT AFKASTSCENARIE"
+      : "ANNUAL RETURN SCENARIO",
+
+    ccy: isDA ? "DKK" : "EUR",
+
+    annualReturn: new Intl.NumberFormat(locale, {
+
+      style:"percent",
+
+      minimumFractionDigits:1,
+
+      maximumFractionDigits:1
+
+    }).format(metrics.annualReturn),
+
+    marketReturn: new Intl.NumberFormat(locale, {
+
+      style:"percent",
+
+      minimumFractionDigits:2,
+
+      maximumFractionDigits:2
+
+    }).format(eq.marketReturn)
+
+  };
+
+}
 
 function startClockAnimation(){
 
