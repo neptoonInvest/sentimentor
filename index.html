@@ -13401,17 +13401,47 @@ if(UI.page === 5) renderMyRoom();
 
 function go(page){
 
+  $("splash").hidden = true;
+
+  $("app").hidden = false;
+
+
   UI.page = page;
 
   render();
 
   window.scrollTo(0,0);
 
+
   if(page === 5){
 
     refreshMyRoom();
 
   }
+
+}
+
+/* =====================================================
+   RETURN TO PSYCHOLOGICAL CLOCK
+===================================================== */
+
+function openPsychologicalClock(){
+
+  $("app").hidden = true;
+
+  $("splash").hidden = false;
+
+
+  $("splash").scrollTop = 0;
+
+  window.scrollTo(0,0);
+
+
+  applyLang();
+
+  initPsychologicalClock();
+
+}
 
 }
 
@@ -15226,7 +15256,7 @@ function renderClockAllocation(modelNo){
 
     <div class="sm-clock-headline">
 
-      ${esc(getSTModelName(modelNo))}
+   ${esc(p.modelLabel || getSTModelName(modelNo))}
 
     </div>
 
@@ -15569,7 +15599,25 @@ function renderClockSelection(force = false){
   }
 
 
+  /* ===============================================
+     ECONOMIC NARRATIVE
+  =============================================== */
+
+  const p = portfolio(modelNo);
+
+  const narrative =
+
+    LANG === "da"
+
+      ? p?.descriptionLong_da ||
+        p?.descriptionLong
+
+      : p?.descriptionLong ||
+        p?.descriptionLong_da;
+
+
   context.textContent =
+
     CLOCK_STATE.transitions >= 10
 
       ? LANG === "da"
@@ -15578,11 +15626,7 @@ function renderClockSelection(force = false){
 
         : "Other companies in mind? Build your own portfolio with My FLEX."
 
-      : LANG === "da"
-
-        ? "Fem virksomheder. Ét markedssyn."
-
-        : "Five companies. One market view.";
+      : narrative || "";
 
 }
 
@@ -16026,6 +16070,78 @@ function initPsychologicalClock(){
 
 
     CLOCK_STATE.initialized = true;
+
+    /* ===============================================
+       SELECTED PORTFOLIO GATE
+    =============================================== */
+
+    $("sm-clock-enter").onclick = () => {
+
+      const id = CLOCK_STATE.modelNo;
+
+      if(id === null || id === -1) return;
+
+      if(!SM_STATE.loaded) return;
+
+
+      /* SELECT CORRECT MARKET SIDE */
+
+      UI.side = id < 7 ? "up" : "down";
+
+
+      /* EXPAND SELECTED PORTFOLIO */
+
+      UI.open = id;
+
+
+      /* OPEN EXISTING APPLICATION */
+
+      go(1);
+
+
+      /* POSITION SELECTED PORTFOLIO */
+
+      requestAnimationFrame(() => {
+
+        document
+
+          .querySelector(`[data-story="${id}"]`)
+
+          ?.scrollIntoView({
+
+            block:"start"
+
+          });
+
+      });
+
+    };
+
+
+    /* ===============================================
+       ALTERNATIVE ENTRANCE GATES
+    =============================================== */
+
+    $("sm-clock-wealth").onclick = () => {
+
+      go(2);
+
+    };
+
+
+    $("sm-clock-flex").onclick = () => {
+
+      go(4);
+
+    };
+
+
+    $("sm-clock-myroom").onclick = () => {
+
+      go(5);
+
+    };
+
 
   }
 
