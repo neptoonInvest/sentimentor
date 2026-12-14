@@ -8698,6 +8698,8 @@ authVerifying: "Verifying code…",
 
 authLoggingOut: "Signing out…",
 
+clockMarketOutlook: "Market outlook",
+
 authCodeSent: "A new verification code has been sent.",
 
 authInvalidEmail: "Please enter a valid email address.",
@@ -8876,6 +8878,8 @@ authVerifying: "Bekræfter kode…",
 authLoggingOut: "Logger ud…",
 
 authCodeSent: "En ny bekræftelseskode er sendt.",
+
+clockMarketOutlook: "Markedsudsigt",
 
 authInvalidEmail: "Indtast en gyldig e-mailadresse.",
 
@@ -12092,7 +12096,164 @@ async function refreshMyRoom(){
 /* =====================================================
    MY ROOM · JOURNEY DETAILS
 ===================================================== */
+/* =====================================================
+   WHEEL 1 · MARKET OUTLOOK · DRAW
+===================================================== */
 
+function drawMarketClock(){
+
+  const canvas = $("sm-market-clock");
+
+  if(!canvas || $("splash").hidden) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const eq = getClockEquilibrium();
+
+  const min = eq
+    ? eq.riskFreeRate + 0.0025
+    : 0.03;
+
+  const max = 0.20;
+
+  const marketReturn = eq
+    ? eq.marketReturn
+    : null;
+
+
+  ctx.setTransform(2,0,0,2,0,0);
+
+  ctx.clearRect(0,0,140,140);
+
+
+  /* OUTER GRAPHITE CIRCLE */
+
+  ctx.beginPath();
+
+  ctx.arc(70,70,60,0,Math.PI*2);
+
+  ctx.strokeStyle = "#46515C";
+
+  ctx.lineWidth = 4;
+
+  ctx.stroke();
+
+
+  /* PRECISION TICKS */
+
+  ctx.beginPath();
+
+  for(let i=0;i<68;i++){
+
+    const a = i / 68 * Math.PI * 2;
+
+    const r = i % 4 === 0 ? 46 : 50;
+
+    ctx.moveTo(
+
+      70 + r * Math.sin(a),
+
+      70 - r * Math.cos(a)
+
+    );
+
+    ctx.lineTo(
+
+      70 + 54 * Math.sin(a),
+
+      70 - 54 * Math.cos(a)
+
+    );
+
+  }
+
+  ctx.strokeStyle = "#87939F";
+
+  ctx.lineWidth = 0.8;
+
+  ctx.stroke();
+
+
+  /* TOP SEAM */
+
+  ctx.beginPath();
+
+  ctx.moveTo(70,5);
+
+  ctx.lineTo(70,15);
+
+  ctx.strokeStyle = "#F4F7FA";
+
+  ctx.lineWidth = 3;
+
+  ctx.stroke();
+
+
+  /* MARKET DATA NOT YET AVAILABLE */
+
+  if(marketReturn === null || min >= max) return;
+
+
+  /* MARKET MARKER */
+
+  const fraction = Math.max(
+
+    0,
+
+    Math.min(1,(marketReturn-min)/(max-min))
+
+  );
+
+  const a = fraction * Math.PI * 2;
+
+  ctx.beginPath();
+
+  ctx.arc(
+
+    70 + 60 * Math.sin(a),
+
+    70 - 60 * Math.cos(a),
+
+    6,
+
+    0,
+
+    Math.PI * 2
+
+  );
+
+  ctx.fillStyle = "#46515C";
+
+  ctx.fill();
+
+  ctx.strokeStyle = "#FFFFFF";
+
+  ctx.lineWidth = 2;
+
+  ctx.stroke();
+
+
+  /* CENTRAL MARKET RETURN */
+
+  $("sm-market-return-value").textContent =
+
+    new Intl.NumberFormat(
+
+      LANG === "da" ? "da-DK" : "en-GB",
+
+      {
+
+        style:"percent",
+
+        minimumFractionDigits:2,
+
+        maximumFractionDigits:2
+
+      }
+
+    ).format(marketReturn);
+
+}
 /* =====================================================
    MY ROOM · JOURNEY DETAILS
 ===================================================== */
@@ -18424,6 +18585,8 @@ function renderClockMetrics(modelNo){
 }
 
 function startClockAnimation(){
+
+  drawMarketClock();
 
   drawPsychologicalClock();
 
