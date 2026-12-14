@@ -5740,7 +5740,41 @@ body {
 
 
 
+<!-- ==================================================
+     SENTIMENTOR · PWA CONFIGURATION
+=================================================== -->
 
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#F4F7FA">
+
+<link
+  rel="icon"
+  type="image/png"
+  href="./icons/icon-192.png"
+>
+
+<!-- APPLE · STANDALONE APPLICATION -->
+
+<link
+  rel="apple-touch-icon"
+  href="./icons/apple-touch-icon.png"
+>
+
+<meta
+  name="apple-mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="default"
+>
+
+<meta
+  name="apple-mobile-web-app-title"
+  content="SentiMentor"
+>
 
 </head><body>
 
@@ -19618,5 +19652,46 @@ init();
 
 
 </script>
+
+<!-- ==================================================
+     SENTIMENTOR · SERVICE WORKER REGISTRATION
+=================================================== -->
+
+<script>
+
+  if("serviceWorker" in navigator){
+
+    window.addEventListener("load",()=>{
+
+      navigator.serviceWorker
+
+        .register("./sw.js")
+
+        .then(registration=>{
+
+          console.log(
+            "SENTIMENTOR · PWA READY",
+            registration.scope
+          );
+
+        })
+
+        .catch(error=>{
+
+          console.warn(
+            "SENTIMENTOR · PWA ERROR",
+            error
+          );
+
+        });
+
+    });
+
+  }
+
+</script>
+
+
+
 </body>
 </html>
