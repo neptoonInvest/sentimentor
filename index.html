@@ -8500,7 +8500,7 @@ mpBasketSubtitle: "Select up to 7 stocks and get free monitoring.",
 
     mpJourney: 'A · Your portfolio journey',
 mpActivate: "START MONITORING",
-mpEmailConfirmation: "You will receive a confirmation by email.",
+mpEmailConfirmation: "You will receive an email confirmation. If an error occurs, wait 5 seconds and try again.",
 
     mpBase: 'Base 100 · EUR',
 
@@ -8892,7 +8892,7 @@ authSendError: "Koden kunne ikke sendes. Prøv igen.",
 authVerifyError: "Koden er forkert eller udløbet.",
 
 mpActivate: "START OVERVÅGNING",
-mpEmailConfirmation: "Du modtager en bekræftelse på din e-mail.",
+mpEmailConfirmation: "Du modtager en bekræftelse på din e-mail. Ved fejl, vent 5 sekunder og prøv igen.",
 
 authLogoutError: "Du kunne ikke logges ud. Prøv igen.",
 
@@ -9979,13 +9979,7 @@ function targetHTML(id, h){
 
 
 
-        <p class="muted">
 
-          ${LANG === "da"
-            ? "Gem portefølje og kursmål i MitRum."
-            : "Save your portfolio and personal NAV target in My Room."}
-
-        </p>
 
 
         <button
@@ -14428,15 +14422,15 @@ function bindTarget(id, h, b = [], context = null){
       updateActivationButton();
 
 
-      showStatus(
+showStatus(
 
-        LANG === "da"
+  LANG === "da"
 
-          ? "Starter overvågning..."
+    ? "Starter overvågning... Ved fejl, vent 5 sekunder og prøv igen."
 
-          : "Starting monitoring..."
+    : "Starting monitoring... If an error occurs, wait 5 seconds and try again."
 
-      );
+);
 
 
       try{
