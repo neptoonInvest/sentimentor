@@ -3,6 +3,17 @@
 <style>
 :root{--bg:#E5E9EE;--paper:#FAFBFC;--ink:#25364B;--muted:#7B8795;--blue:#4E79BD;--green:#47855C;--red:#A84B43;--line:#CCD3DB}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,input,select{font:inherit;border-radius:0}button{cursor:pointer;color:inherit;border:0;background:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}header,main{max-width:760px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--line)}.brand{text-align:left;padding:0}.brand small{letter-spacing:.18em;font-size:10px}.brand strong{display:block;font:32px Georgia,serif;font-weight:400}main{padding:16px 12px 100px}h1,h2,h3,p{margin:0}h1{font:30px Georgia,serif}h2{font:23px Georgia,serif}h3{font-size:15px;font-weight:500}.center{text-align:center}.muted,small{color:var(--muted)}.kicker{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.hero{margin:8px 0 20px}.hero p{margin-top:7px}.grid2,.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moods{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{padding:0;text-align:left;background:var(--paper);border-bottom:3px solid transparent}.cover.active{border-color:var(--blue)}.cover-art{height:clamp(110px,25vw,220px);display:block;width:100%;object-fit:cover}.cover-copy{padding:10px}.cover-copy b{font:24px Georgia,serif;display:block}.panel,.story{background:var(--paper);margin:8px 0;padding:14px}.story{padding:0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.right{text-align:right;font-variant-numeric:tabular-nums}.story-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px}.story-head .right{min-width:80px}.sub{display:block;font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.attention{color:var(--blue)}.detail{padding:0 12px 14px}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.holding{padding:7px 0;border-bottom:1px solid var(--bg)}.weight{width:48px;text-align:right}.bar{width:55px;height:4px;background:var(--bg)}.bar i{display:block;height:100%;background:var(--blue)}canvas{width:100%;height:185px;display:block;touch-action:pan-y}.chart-readout{font-size:13px;margin:6px 0}.target{width:100%;accent-color:var(--blue)}.email{width:100%;padding:10px;border:1px solid var(--line);background:white;margin:8px 0}.primary{background:var(--blue);color:white;padding:11px;width:100%;margin-top:10px}.mood{padding:12px 1px;border-bottom:3px solid var(--line);font-size:10px}.mood svg{display:block;margin:0 auto 7px;width:30px;height:30px}.mood.active{background:var(--paper);border-color:var(--mood)}.mood-quote{padding:16px 0}.mood-quote h2{margin-bottom:5px}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}.nav button{width:min(33.33%,250px);padding:10px 0;font-size:11px;color:var(--muted)}.nav button.active{color:var(--blue)}.nav svg{display:block;width:22px;height:22px;margin:0 auto 4px}.meter{height:8px;background:var(--bg);position:relative;flex:1}.meter:after{content:'';position:absolute;left:50%;height:100%;border-left:1px solid var(--muted)}.meter i{position:absolute;height:100%}.pulse-row{padding:9px 0;border-bottom:1px solid var(--bg)}.metric{font-size:25px;font-weight:400}.error{color:var(--red);padding:12px}.dots button{padding:4px 10px}.notice{font-size:11px;color:var(--muted);margin-top:8px} @media(min-width:650px){main{padding:24px 20px 100px}.panel{padding:20px}canvas{height:220px}}
 
+:root{
+  --bg:#F4F7FA;
+  --paper:#FAFBFC;
+  --ink:#25364B;
+  --muted:#7B8795;
+  --blue:#4E79BD;
+  --green:#47855C;
+  --red:#A84B43;
+  --line:#CCD3DB;
+}
+
 
 /* =====================================================
    SENTIMENTOR · WELCOME TICKER
@@ -2664,13 +2675,20 @@ button[data-mr-filter="reached"]:not(.active){
 
 /* Active portfolio header */
 
-#stories button.story-head[aria-expanded="true"] {
-  background: #DCE7F5 !important;
-  box-shadow: inset 3px 0 0 #4E79BD !important;
+#stories button.story-head[aria-expanded="true"],
+#stories button.story-head.clock-selected{
+
+  background:#DCE7F5 !important;
+
+  box-shadow:inset 3px 0 0 #4E79BD !important;
+
 }
 
-#stories button.story-head[aria-expanded="true"] h3 {
-  color: #4E79BD !important;
+#stories button.story-head[aria-expanded="true"] h3,
+#stories button.story-head.clock-selected h3{
+
+  color:#4E79BD !important;
+
 }
 
 
@@ -5049,6 +5067,60 @@ body {
     padding:12px 4px;
 
   }
+
+}
+
+/* =====================================================
+   CLOCK · CENTRAL RETURN TYPOGRAPHY
+===================================================== */
+
+.sm-clock-return-label{
+
+  font-size:11px;
+
+  font-weight:500;
+
+  letter-spacing:.4px;
+
+  color:#000000;
+
+}
+
+.sm-clock-return-value{
+
+  font-size:32px;
+
+  font-weight:500;
+
+  line-height:1.2;
+
+  font-variant-numeric:tabular-nums;
+
+  color:#000000;
+
+}
+
+.sm-clock-return-ccy{
+
+  font-size:12px;
+
+  font-weight:500;
+
+  letter-spacing:1px;
+
+  color:#000000;
+
+}
+
+.sm-clock-return-benchmark{
+
+  margin-top:8px;
+
+  font-size:12px;
+
+  font-weight:500;
+
+  color:#000000;
 
 }
 
@@ -8304,7 +8376,25 @@ const ICONS={home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',compass:'<circle 
 
 const icon=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
 const MOODS=[['hyper','#B77B45',14],['confident','#4E79BD',17],['cautious','#8296B1',20],['afraid','#47855C',23]];
-const UI={page:1,side:'up',open:null,mood:1,idea:0,removed:[],keep:false,period:'today',all:false,company:null,targets:{}};
+
+
+const UI = {
+  page:1,
+  side:'up',
+  open:null,
+  clockSelected:null,
+  mood:1,
+  idea:0,
+  removed:[],
+  keep:false,
+  period:'today',
+  all:false,
+  company:null,
+  targets:{}
+};
+
+
+
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString(LANG==='da'?'da-DK':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const pct=n=>Number.isFinite(n)?`${n>0?'+':''}${fmt(n*100)}%`:'—', cls=n=>n>0?'positive':n<0?'negative':'';
 const portfolio=id=>SM_STATE.portfolios.find(p=>Number(p.modelNo)===Number(id));
@@ -13755,212 +13845,7 @@ function getLTWealthPlanBasket(){
     .sort((a,b) => Number(a.modelNo) - Number(b.modelNo));
 
 }
-
-function renderWelcome(){
-
-  const ids = Array.from(
-    {length:7},
-    (_,i) => i + (UI.side === 'up' ? 0 : 7)
-  );
-
-  $('side-title').textContent =
-    t(UI.side === 'up' ? 'stAggressive' : 'stDefensive');
-
-
-  document.querySelectorAll('[data-side]').forEach(e => {
-
-    e.classList.toggle(
-      'active',
-      e.dataset.side === UI.side
-    );
-
-    e.setAttribute(
-      'aria-pressed',
-      String(e.dataset.side === UI.side)
-    );
-
-  });
-
-
-  const rank = ids
-
-    .map(id => [
-      id,
-      periodReturn(history(id),'week')
-    ])
-
-    .filter(x => Number.isFinite(x[1]))
-
-    .sort((a,b) => b[1] - a[1]);
-
-
-  $('stories').innerHTML = ids.map(id => {
-
-    const p = portfolio(id);
-    const r = current(id);
-    const open = UI.open === id;
-
-    if(!p) return '';
-
-
-    return `
-
-      <article class="story">
-
-        <!-- PORTFOLIO HEADER -->
-
-        <button
-          class="story-head"
-          data-story="${id}"
-          aria-expanded="${open}"
-        >
-
-          <div class="grow">
-
-            <h3 class="st-model-name">
-              ${esc(getSTModelName(id))}
-            </h3>
-
-            <small class="st-model-meta">
-              ${esc(name(p))}
-            </small>
-
-            ${rank[0]?.[0] === id ? `
-              <small class="sub attention">
-                ${esc(t('attention'))}
-              </small>
-            ` : ''}
-
-          </div>
-
-
-          ${stSensitivityHTML(id)}
-
-          <div class="right">
-
-            ${fmt(r?.navEUR)}
-
-            <small class="sub ${cls(r?.retDailyAdjClose_EUR)}">
-              ${pct(r?.retDailyAdjClose_EUR)}
-            </small>
-
-          </div>
-
-          <span>${open ? '⌃' : '⌄'}</span>
-
-        </button>
-
-
-        ${open ? `
-
-          <div class="detail">
-
-
-            <!-- A · COMPANIES -->
-
-            <div class="section">
-
-              <div class="row between">
-
-                <span class="kicker">
-                  ${tr('companies')}
-                </span>
-
-                <small>
-                  ${tr('weight')}
-                </small>
-
-              </div>
-
-             ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
-
-${reserveBenchHTML(p)}
-
-            </div>
-
-
-            <!-- B · JOURNEY -->
-
-            <div class="section">
-
-              <div class="kicker">
-                ${tr('journey')}
-              </div>
-
-              ${chartHTML('m' + id)}
-
-            </div>
-
-
-            <!-- C · PERSONAL TARGET -->
-
-            ${targetHTML('m' + id, history(id))}
-
-
-          </div>
-
-        ` : ''}
-
-      </article>
-
-    `;
-
-  }).join('');
-
-
-
-  /* =====================================================
-     BIND PERSONAL TARGET
-  ===================================================== */
-
-  if(UI.open !== null){
-
-    const modelNo = UI.open;
-
-    const p = portfolio(modelNo);
-
-    if(p){
-
-      bindTarget(
-
-        "m" + modelNo,
-
-        history(modelNo),
-
-        [],
-
-        {
-
-          portfolioName: getSTModelName(modelNo),
-
-          source: "welcome",
-
-          modelNo,
-
-          holdings: p.arrayHoldings.map(h => ({
-
-            tickerExchange: h.tickerExchange,
-
-            weight: h.weight
-
-          }))
-
-        }
-
-      );
-
-    }
-
-  }
-
-
-  /* =====================================================
-     LONG-TERM PORTFOLIOS
-  ===================================================== */
-
-  renderLTPortfolios();
-
-}
+	
 
 
 /* =====================================================
@@ -14842,6 +14727,214 @@ function go(page){
     refreshMyRoom();
 
   }
+
+}
+
+function renderWelcome(){
+
+  const ids = Array.from(
+    {length:7},
+    (_,i) => i + (UI.side === 'up' ? 0 : 7)
+  );
+
+  $('side-title').textContent =
+    t(UI.side === 'up' ? 'stAggressive' : 'stDefensive');
+
+
+  document.querySelectorAll('[data-side]').forEach(e => {
+
+    e.classList.toggle(
+      'active',
+      e.dataset.side === UI.side
+    );
+
+    e.setAttribute(
+      'aria-pressed',
+      String(e.dataset.side === UI.side)
+    );
+
+  });
+
+
+  const rank = ids
+
+    .map(id => [
+      id,
+      periodReturn(history(id),'week')
+    ])
+
+    .filter(x => Number.isFinite(x[1]))
+
+    .sort((a,b) => b[1] - a[1]);
+
+
+  $('stories').innerHTML = ids.map(id => {
+
+    const p = portfolio(id);
+    const r = current(id);
+
+const open = UI.open === id;
+
+const selected = UI.clockSelected === id;
+
+    if(!p) return '';
+
+
+    return `
+
+      <article class="story">
+
+        <!-- PORTFOLIO HEADER -->
+
+<button
+  class="story-head ${selected ? 'clock-selected' : ''}"
+  data-story="${id}"
+  aria-expanded="${open}"
+>
+          <div class="grow">
+
+            <h3 class="st-model-name">
+              ${esc(getSTModelName(id))}
+            </h3>
+
+            <small class="st-model-meta">
+              ${esc(name(p))}
+            </small>
+
+            ${rank[0]?.[0] === id ? `
+              <small class="sub attention">
+                ${esc(t('attention'))}
+              </small>
+            ` : ''}
+
+          </div>
+
+
+          ${stSensitivityHTML(id)}
+
+          <div class="right">
+
+            ${fmt(r?.navEUR)}
+
+            <small class="sub ${cls(r?.retDailyAdjClose_EUR)}">
+              ${pct(r?.retDailyAdjClose_EUR)}
+            </small>
+
+          </div>
+
+          <span>${open ? '⌃' : '⌄'}</span>
+
+        </button>
+
+
+        ${open ? `
+
+          <div class="detail">
+
+
+            <!-- A · COMPANIES -->
+
+            <div class="section">
+
+              <div class="row between">
+
+                <span class="kicker">
+                  ${tr('companies')}
+                </span>
+
+                <small>
+                  ${tr('weight')}
+                </small>
+
+              </div>
+
+             ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
+
+${reserveBenchHTML(p)}
+
+            </div>
+
+
+            <!-- B · JOURNEY -->
+
+            <div class="section">
+
+              <div class="kicker">
+                ${tr('journey')}
+              </div>
+
+              ${chartHTML('m' + id)}
+
+            </div>
+
+
+            <!-- C · PERSONAL TARGET -->
+
+            ${targetHTML('m' + id, history(id))}
+
+
+          </div>
+
+        ` : ''}
+
+      </article>
+
+    `;
+
+  }).join('');
+
+
+
+  /* =====================================================
+     BIND PERSONAL TARGET
+  ===================================================== */
+
+  if(UI.open !== null){
+
+    const modelNo = UI.open;
+
+    const p = portfolio(modelNo);
+
+    if(p){
+
+      bindTarget(
+
+        "m" + modelNo,
+
+        history(modelNo),
+
+        [],
+
+        {
+
+          portfolioName: getSTModelName(modelNo),
+
+          source: "welcome",
+
+          modelNo,
+
+          holdings: p.arrayHoldings.map(h => ({
+
+            tickerExchange: h.tickerExchange,
+
+            weight: h.weight
+
+          }))
+
+        }
+
+      );
+
+    }
+
+  }
+
+
+  /* =====================================================
+     LONG-TERM PORTFOLIOS
+  ===================================================== */
+
+  renderLTPortfolios();
 
 }
 
@@ -17140,6 +17233,13 @@ function clockArc(ctx,a,b,radius,color,width){
    PSYCHOLOGICAL CLOCK · ANIMATION
 ===================================================== */
 
+let CLOCK_LAST_FRAME = null;
+
+const CLOCK_FRAME_INTERVAL = 1000 / 30;
+
+
+
+
 function drawPsychologicalClock(time){
 
   const canvas = $("sm-clock");
@@ -17147,16 +17247,41 @@ function drawPsychologicalClock(time){
 
   /* PAUSE WHEN ENTRANCE IS HIDDEN */
 
-  if($("splash").hidden){
+  if(!canvas || $("splash").hidden){
 
     CLOCK_STATE.frame = null;
+
+    CLOCK_LAST_FRAME = null;
 
     return;
 
   }
 
 
+  /* ===============================================
+     ANIMATION · LIMIT TO 30 FPS
+  =============================================== */
+
+  if(CLOCK_LAST_FRAME !== null){
+
+    const elapsed = time - CLOCK_LAST_FRAME;
+
+    if(elapsed < CLOCK_FRAME_INTERVAL - 1){
+
+      CLOCK_STATE.frame =
+        requestAnimationFrame(drawPsychologicalClock);
+
+      return;
+
+    }
+
+  }
+
+  CLOCK_LAST_FRAME = time;
+
+
   const ctx = canvas.getContext("2d");
+
 
   const selected = CLOCK_STATE.modelNo;
 
@@ -17636,34 +17761,16 @@ function initPsychologicalClock(){
 
       /* SELECT CORRECT MARKET SIDE */
 
-      UI.side = id < 7 ? "up" : "down";
+UI.side = id < 7 ? "up" : "down";
+
+UI.open = null;
+
+UI.clockSelected = id;
+
+go(1);
 
 
-      /* EXPAND SELECTED PORTFOLIO */
 
-      UI.open = id;
-
-
-      /* OPEN EXISTING APPLICATION */
-
-      go(1);
-
-
-      /* POSITION SELECTED PORTFOLIO */
-
-      requestAnimationFrame(() => {
-
-        document
-
-          .querySelector(`[data-story="${id}"]`)
-
-          ?.scrollIntoView({
-
-            block:"start"
-
-          });
-
-      });
 
     };
 
@@ -17785,11 +17892,27 @@ function getInstrumentMetadata(ticker){
     || null;
 
 }
+
 /* =====================================================
    SENTIMENTOR · APPLICATION INITIALIZATION
 ===================================================== */
 
 async function init(){
+
+  const startedAt = Date.now();
+
+  const initMark = label => {
+
+    console.log(
+
+      "INIT TIMING · " + label,
+
+      Date.now() - startedAt + " ms"
+
+    );
+
+  };
+
 
   applyLang();
 
@@ -17798,8 +17921,6 @@ async function init(){
   $("loading").hidden = false;
 
   $("loading").textContent = t("loading");
-
-  $("sm-clock-enter").disabled = true;
 
 
   /* =================================================
@@ -17814,34 +17935,84 @@ async function init(){
     params.get("page") === "myroom";
 
 
-  const startedAt = Date.now();
+  /* =================================================
+     LOCK ENTRANCE GATES DURING INITIALIZATION
+  ================================================= */
+
+  const gateIds = [
+
+    "sm-clock-enter",
+
+    "sm-clock-wealth",
+
+    "sm-clock-flex",
+
+    "sm-clock-myroom"
+
+  ];
+
+  gateIds.forEach(id => {
+
+    $(id).disabled = true;
+
+  });
 
 
   try{
 
 
     /* ===============================================
-       INITIALIZE BOTH ENGINES IN PARALLEL
+       IMMEDIATE VISUAL ENTRANCE
     =============================================== */
 
-const [ok, authOK, instrumentsOK] = await Promise.all([
+    $("app").hidden = true;
 
-  loadSentiMentorData(),
+    $("splash").hidden = false;
 
-  initAuth().catch(error => {
 
-    console.warn(
-      "SENTIMENTOR · AUTH UNAVAILABLE",
-      error.message
-    );
+    if(!directMyRoom){
 
-    return false;
+      CLOCK_STATE.modelNo =
+        resolveClockModel(CLOCK_STATE.angle);
 
-  }),
+      startClockAnimation();
 
-  loadInstrumentDatabase()
+      initMark("Globe animation started");
 
-]);
+    }
+
+
+    /* ===============================================
+       INITIALIZE DATABASES AND AUTHENTICATION
+    =============================================== */
+
+    const [ok, authOK, instrumentsOK, ltOK] =
+      await Promise.all([
+
+        loadSentiMentorData(),
+
+        initAuth().catch(error => {
+
+          console.warn(
+
+            "SENTIMENTOR · AUTH UNAVAILABLE",
+
+            error.message
+
+          );
+
+          return false;
+
+        }),
+
+        loadInstrumentDatabase(),
+
+        loadLTPortfolios()
+
+      ]);
+
+
+    initMark("Core data ready");
 
 
     /* ===============================================
@@ -17851,17 +18022,40 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
     if(!ok){
 
       throw new Error(
+
         SM_STATE.error || "Engine unavailable"
+
       );
 
     }
 
 
     /* ===============================================
-       INITIALIZE MY PORTFOLIO
+       POPULATE CLOCK FINANCIAL INFORMATION
+    =============================================== */
+
+    if(!directMyRoom){
+
+      initPsychologicalClock();
+
+      gateIds.forEach(id => {
+
+        $(id).disabled = true;
+
+      });
+
+      initMark("Clock populated");
+
+    }
+
+
+    /* ===============================================
+       INITIALIZE MY FLEX
     =============================================== */
 
     await initMyPortfolio();
+
+    initMark("My FLEX ready");
 
     bindAuthPanel();
 
@@ -17897,20 +18091,16 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
     }
 
 
+    initMark("Member preload ready");
+
+
     /* ===============================================
        DEFAULT APPLICATION PAGE
     =============================================== */
 
     UI.page = directMyRoom ? 5 : 1;
 
-
-    /* ===============================================
-       RENDER EXISTING APPLICATION
-    =============================================== */
-
     renderMarketStatus();
-
-    render();
 
 
     /* ===============================================
@@ -17932,29 +18122,42 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
 
       $("splash").hidden = true;
 
+      render();
+
+      initMark("My Room rendered");
+
+      if(!isMember()){
+
+        openAuthPanel();
+
+      }
+
     }else{
 
-  $("app").hidden = true;
+      $("app").hidden = true;
 
-  $("splash").hidden = false;
+      $("splash").hidden = false;
 
-  initPsychologicalClock();
 
-}
+      /* ENABLE ALTERNATIVE GATES */
+
+      $("sm-clock-wealth").disabled = false;
+
+      $("sm-clock-flex").disabled = false;
+
+      $("sm-clock-myroom").disabled = false;
+
+
+      /* REFRESH SELECTED PORTFOLIO */
+
+      renderClockSelection(true);
+
+      initMark("Entrance ready");
+
+    }
 
 
     window.scrollTo(0,0);
-
-
-    /* ===============================================
-       EMAIL LINK · AUTHENTICATION REQUIRED
-    =============================================== */
-
-    if(directMyRoom && !isMember()){
-
-      openAuthPanel();
-
-    }
 
 
     /* ===============================================
@@ -17968,6 +18171,10 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
       {
 
         authReady:authOK,
+
+        instrumentsReady:instrumentsOK,
+
+        equilibriumReady:!!getClockEquilibrium(),
 
         isMember:isMember(),
 
@@ -17996,13 +18203,23 @@ const [ok, authOK, instrumentsOK] = await Promise.all([
 
     $("retry").hidden = false;
 
-    $("sm-clock-enter").disabled = true;
+    gateIds.forEach(id => {
+
+      $(id).disabled = true;
+
+    });
+
+    console.error(
+
+      "SENTIMENTOR · INIT FAILED",
+
+      e
+
+    );
 
   }
 
 }
-
-
 /* =====================================================
    APPLICATION BINDINGS
 ===================================================== */
@@ -18041,13 +18258,11 @@ window.addEventListener(
 /* =====================================================
    START SENTIMENTOR
 ===================================================== */
-loadLTPortfolios();
 bindLTWealthPlanEmail();
 
-	
-init();
-
 bindHowItWorks();
+
+init();
 
 
 </script>
