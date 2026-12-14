@@ -5389,6 +5389,78 @@ body {
 
 }
 
+/* =====================================================
+   GLOBAL HEADER · CLOCK & LANGUAGE
+===================================================== */
+
+.header-clock,
+#language.language-flag{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:30px;
+
+  height:30px;
+
+  padding:0;
+
+  border:0;
+
+  border-radius:0;
+
+  background:transparent;
+
+  flex-shrink:0;
+
+  cursor:pointer;
+
+}
+
+
+/* MINIATURE CLOCK */
+
+.header-clock svg{
+
+  display:block;
+
+  width:28px;
+
+  height:28px;
+
+}
+
+
+/* NATIONAL FLAG */
+
+#language.language-flag svg{
+
+  display:block;
+
+  width:23px;
+
+  height:17px;
+
+}
+
+#language.language-flag svg[hidden]{
+
+  display:none !important;
+
+}
+
+
+/* HOVER */
+
+.header-clock:hover,
+#language.language-flag:hover{
+
+  background:#E5EBF2;
+
+}
 </style>
 
 
@@ -5679,6 +5751,99 @@ body {
 
       <div class="row header-controls">
 
+<!-- RISK & RETURN CLOCK -->
+
+<button
+  type="button"
+  id="header-clock"
+  class="header-clock"
+  aria-label="Risk & Return Clock"
+  data-lang-aria-label="headerClockLabel"
+>
+
+  <svg
+    viewBox="0 0 40 40"
+    aria-hidden="true"
+  >
+
+    <defs>
+
+      <pattern
+        id="header-globe-dots"
+        width="3"
+        height="3"
+        patternUnits="userSpaceOnUse"
+      >
+
+        <circle
+          cx="1.5"
+          cy="1.5"
+          r=".65"
+          fill="#4E79BD"
+          opacity=".55"
+        />
+
+      </pattern>
+
+    </defs>
+
+
+    <!-- OFFENSIVE SIDE -->
+
+    <path
+      d="M20 4 A16 16 0 0 1 20 36"
+      fill="none"
+      stroke="#4E79BD"
+      stroke-width="3"
+      stroke-dasharray="6.3 0.88"
+    />
+
+
+    <!-- DEFENSIVE SIDE -->
+
+    <path
+      d="M20 4 A16 16 0 0 0 15.05 35.22"
+      fill="none"
+      stroke="#A84B43"
+      stroke-width="3"
+      stroke-dasharray="5.6 0.86"
+    />
+
+
+    <!-- CASH -->
+
+    <path
+      d="M15.05 35.22 A16 16 0 0 0 20 36"
+      fill="none"
+      stroke="#87939F"
+      stroke-width="3"
+    />
+
+
+    <!-- DOTTED GLOBE -->
+
+    <circle
+      cx="20"
+      cy="20"
+      r="11"
+      fill="url(#header-globe-dots)"
+    />
+
+
+    <!-- NORTH MARKER -->
+
+    <circle
+      cx="20"
+      cy="4"
+      r="3.2"
+      fill="#4E79BD"
+      stroke="#FFFFFF"
+      stroke-width="1.2"
+    />
+
+  </svg>
+
+</button>
 
         <!-- MEMBERSHIP -->
 
@@ -5718,13 +5883,31 @@ body {
 
         <!-- LANGUAGE -->
 
-        <button
-          id="language"
-          aria-label="Language"
-          data-lang-aria-label="languageLabel"
-        >
-          DA
-        </button>
+<!-- LANGUAGE -->
+
+<button
+  type="button"
+  id="language"
+  class="language-flag"
+  data-lang-aria-label="languageLabel"
+>
+
+  <img
+    data-flag="da"
+    src="https://static.wixstatic.com/media/ebacf4_b9f4191365ce4a0d8daef9d273c39c64~mv2.png"
+    alt="Dansk"
+  />
+
+  <img
+    data-flag="en"
+    src="https://static.wixstatic.com/media/ebacf4_b5e2d57d4d14473eb663e6e44e9292de~mv2.png"
+    alt="English"
+    hidden
+  />
+
+</button>
+
+
 
       </div>
 
@@ -8698,7 +8881,49 @@ const description=p=>LANG==='da'?(p.descriptionLong_da||p.descriptionLong):p.des
 const history=id=>getNAVHistory('model',id), current=id=>getCurrentNAV('model',id);
 
 
-function applyLang(){document.documentElement.lang=LANG;$('language').textContent=LANG==='da'?'EN':'DA';document.querySelectorAll('[data-lang]').forEach(e=>e.textContent=t(e.dataset.lang));document.querySelectorAll('[data-lang-placeholder]').forEach(e=>e.placeholder=t(e.dataset.langPlaceholder));document.querySelectorAll('[data-lang-aria-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.langAriaLabel)));$('language').setAttribute('aria-label',t('language'));}
+function applyLang(){
+
+  document.documentElement.lang = LANG;
+
+
+  /* LANGUAGE FLAG */
+
+  renderLanguageFlag();
+
+
+  /* TRANSLATE TEXT */
+
+  document.querySelectorAll('[data-lang]').forEach(e => {
+
+    e.textContent = t(e.dataset.lang);
+
+  });
+
+
+  /* TRANSLATE PLACEHOLDERS */
+
+  document.querySelectorAll('[data-lang-placeholder]').forEach(e => {
+
+    e.placeholder = t(e.dataset.langPlaceholder);
+
+  });
+
+
+  /* TRANSLATE ACCESSIBILITY LABELS */
+
+  document.querySelectorAll('[data-lang-aria-label]').forEach(e => {
+
+    e.setAttribute(
+      'aria-label',
+      t(e.dataset.langAriaLabel)
+    );
+
+  });
+
+}
+
+
+
 function periodReturn(h,period){if(!h.length)return null;const last=h.at(-1);if(period==='today')return last.retDailyAdjClose_EUR;const cutoff=new Date(last.date+'T00:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-(period==='week'?7:30));const key=cutoff.toISOString().slice(0,10);const first=h.findLast(r=>r.date<=key);return first?last.navEUR/first.navEUR-1:null;}
 
 
@@ -15318,7 +15543,11 @@ function openPsychologicalClock(){
 
 }
 
+$("header-clock").onclick = () => {
 
+  openPsychologicalClock();
+
+};
 
 
 /* =====================================================
@@ -15567,7 +15796,21 @@ $("language").onclick = () => {
 
   render();
 
+  renderLanguageFlag();
+
 };
+
+function renderLanguageFlag(){
+
+  $("language")
+    .querySelectorAll("[data-flag]")
+    .forEach(flag => {
+
+      flag.hidden = flag.dataset.flag !== LANG;
+
+    });
+
+}
 
 
 /* =====================================================
