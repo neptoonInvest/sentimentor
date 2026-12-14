@@ -8244,6 +8244,8 @@ const MR_STATE = {
 
 };
 
+
+
 /* =====================================================
    ANNUAL RISK & RETURN CLOCK · BETA CALIBRATION
 ===================================================== */
@@ -9304,6 +9306,100 @@ function holdingHTML(h,extra=''){
   `;
 
 }
+
+
+/* =====================================================
+   WHEEL 1 · MARKET OUTLOOK STATE
+===================================================== */
+
+const MARKET_OUTLOOK_STATE = {
+
+  marketReturn:null,
+
+  step:0.0025,
+
+  max:0.20,
+
+  angle:0,
+
+  previousAngle:0,
+
+  dragging:false,
+
+  initialized:false,
+
+  pointerId:null
+
+};
+
+
+/* =====================================================
+   WHEEL 1 · DYNAMIC MARKET RANGE
+===================================================== */
+
+function getMarketOutlookRange(){
+
+  const eq = getClockEquilibrium();
+
+  if(!eq) return null;
+
+  const min =
+    eq.riskFreeRate + MARKET_OUTLOOK_STATE.step;
+
+  const max =
+    MARKET_OUTLOOK_STATE.max;
+
+  if(min >= max) return null;
+
+  return {
+
+    min,
+
+    max,
+
+    step:MARKET_OUTLOOK_STATE.step,
+
+    riskFreeRate:eq.riskFreeRate,
+
+    equilibriumReturn:eq.marketReturn
+
+  };
+
+}
+
+
+/* =====================================================
+   WHEEL 1 · CURRENT MARKET ASSUMPTION
+===================================================== */
+
+function getMarketOutlookReturn(){
+
+  const range = getMarketOutlookRange();
+
+  if(!range) return null;
+
+  if(MARKET_OUTLOOK_STATE.marketReturn === null){
+
+    MARKET_OUTLOOK_STATE.marketReturn =
+
+      Math.max(
+
+        range.min,
+
+        Math.min(
+          range.max,
+          range.equilibriumReturn
+        )
+
+      );
+
+  }
+
+  return MARKET_OUTLOOK_STATE.marketReturn;
+
+}
+
+
 function chartHTML(id){return `<div class="row between chart-readout" id="read-${id}"></div><canvas id="chart-${id}" aria-label="NAV history"></canvas><div class="row between"><small>${tr('base')}</small><small>${tr('accumulated')}</small></div>`;}
 
 function drawChart(
@@ -12116,10 +12212,8 @@ function drawMarketClock(){
 
   const max = 0.20;
 
-  const marketReturn = eq
-    ? eq.marketReturn
-    : null;
-
+const marketReturn =
+  getMarketOutlookReturn();
 
   ctx.setTransform(2,0,0,2,0,0);
 
@@ -12972,6 +13066,7 @@ function drawClockBeta(modelNo){
 
 }
 
+
 function getClockReturn(beta){
 
   const eq = getClockEquilibrium();
@@ -12983,14 +13078,42 @@ function getClockReturn(beta){
   }
 
 
-  const deltaBeta = beta - 1;
+  /* CASH · BANK DEPOSIT */
+
+  if(beta === 0){
+
+    return eq.riskFreeRate - 0.01;
+
+  }
 
 
-  return eq.marketReturn +
+  /* WHEEL 1 · MARKET ASSUMPTION */
 
-    deltaBeta * eq.equityPremium;
+  const marketReturn =
+    getMarketOutlookReturn();
+
+  if(!Number.isFinite(marketReturn)){
+
+    return null;
+
+  }
+
+
+  /* DYNAMIC EQUITY RISK PREMIUM */
+
+  const equityPremium =
+    marketReturn - eq.riskFreeRate;
+
+
+  /* CAPM · ANNUAL RETURN SCENARIO */
+
+  return eq.riskFreeRate +
+
+    beta * equityPremium;
 
 }
+
+
 
 function getClockPortfolioMetrics(modelNo){
 
@@ -18497,9 +18620,13 @@ function getClockDisplayMetrics(modelNo){
 
   const metrics = getClockPortfolioMetrics(modelNo);
 
-  const eq = getClockEquilibrium();
+  const marketReturn = getMarketOutlookReturn();
 
-  if(!metrics || !eq) return null;
+  if(!metrics || !Number.isFinite(marketReturn)){
+
+    return null;
+
+  }
 
 
   const isDA = LANG === "da";
@@ -18533,11 +18660,12 @@ function getClockDisplayMetrics(modelNo){
 
       maximumFractionDigits:2
 
-    }).format(eq.marketReturn)
+    }).format(marketReturn)
 
   };
 
 }
+
 function renderClockMetrics(modelNo){
 
   const metrics = getClockDisplayMetrics(modelNo);
