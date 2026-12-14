@@ -8513,7 +8513,7 @@ mpActivate: "START MIN REJSE",
 mpFree: "Gratis. Ingen investeringsforpligtelse.",
 
 authEmailPlaceholder: "Din e-mailadresse",
-clockQuestion: "Hvordan ser du på aktiemarkedet?",
+clockQuestion: "Hvordan ser du på aktiemarkedet kortsigtet? - Vælg markedsafkast, risikoprofil og se forventede årlige afkast I DKK",
 clockPessimistic: "Pessimistisk",
 clockOptimistic: "Optimistisk",
 clockEnter: "Se portefølje",
@@ -17746,6 +17746,7 @@ function renderClockSelection(force = false){
 
 
   CLOCK_STATE.modelNo = modelNo;
+drawPsychologicalClock();
 
 
   /* STOCK CINEMA */
@@ -17861,55 +17862,14 @@ function clockArc(ctx,a,b,radius,color,width){
    PSYCHOLOGICAL CLOCK · ANIMATION
 ===================================================== */
 
-let CLOCK_LAST_FRAME = null;
-
-const CLOCK_FRAME_INTERVAL = 1000 / 30;
 
 
 
-
-function drawPsychologicalClock(time){
+function drawPsychologicalClock(){
 
   const canvas = $("sm-clock");
 
-
-  /* PAUSE WHEN ENTRANCE IS HIDDEN */
-
-  if(!canvas || $("splash").hidden){
-
-    CLOCK_STATE.frame = null;
-
-    CLOCK_LAST_FRAME = null;
-
-    return;
-
-  }
-
-
-  /* ===============================================
-     ANIMATION · LIMIT TO 30 FPS
-  =============================================== */
-
-  if(CLOCK_LAST_FRAME !== null){
-
-    const elapsed = time - CLOCK_LAST_FRAME;
-
-    if(elapsed < CLOCK_FRAME_INTERVAL - 1){
-
-      CLOCK_STATE.frame =
-        requestAnimationFrame(drawPsychologicalClock);
-
-      return;
-
-    }
-
-  }
-
-  CLOCK_LAST_FRAME = time;
-
-
-  const ctx = canvas.getContext("2d");
-
+  if(!canvas || $("splash").hidden) return;
 
   const selected = CLOCK_STATE.modelNo;
 
@@ -17981,99 +17941,33 @@ function drawPsychologicalClock(time){
 
 
   /* ===============================================
-     CLOCK TICKS
+     PRECISION INSTRUMENT TICKS
   =============================================== */
+
+  ctx.beginPath();
 
   for(let i=0;i<70;i++){
 
-    const a = i * 360 / 70;
+    const a = 180 + i * 360 / 70;
 
-    const p = clockPoint(a,133);
+    const innerRadius =
+      i % 5 === 0 ? 116 : 125;
 
-    const q = clockPoint(a,138);
+    const p = clockPoint(a,innerRadius);
 
-    ctx.beginPath();
+    const q = clockPoint(a,135);
 
     ctx.moveTo(...p);
 
     ctx.lineTo(...q);
 
-    ctx.strokeStyle = "#BCC8D6";
-
-    ctx.lineWidth = 1;
-
-    ctx.stroke();
-
   }
 
+  ctx.strokeStyle = "#87939F";
 
-  /* ===============================================
-     ROTATING DOT GLOBE
-  =============================================== */
+  ctx.lineWidth = 1;
 
-  const R = 107;
-
-  const rotation = time * .00016;
-
-
-  for(let lat=-80;lat<=80;lat+=8){
-
-    const phi = lat * Math.PI / 180;
-
-    const n = Math.max(
-
-      8,
-
-      Math.round(45*Math.cos(phi))
-
-    );
-
-
-    for(let j=0;j<n;j++){
-
-      const theta =
-        j/n * Math.PI*2 + rotation;
-
-      const z =
-        Math.cos(phi)*Math.cos(theta);
-
-      if(z<0) continue;
-
-
-      const x =
-        180 + R*Math.cos(phi)*Math.sin(theta);
-
-      const y =
-        180 + R*Math.sin(phi);
-
-
-      const opacity =
-        .16 + .65*z*
-        (.85+.15*Math.sin(time*.002+j));
-
-
-      ctx.beginPath();
-
-      ctx.arc(
-
-        x,y,
-
-        1.05+1.15*z,
-
-        0,
-
-        Math.PI*2
-
-      );
-
-      ctx.fillStyle =
-        `rgba(78,121,189,${opacity})`;
-
-      ctx.fill();
-
-    }
-
-  }
+  ctx.stroke();
 
 
   /* ===============================================
@@ -18126,12 +18020,9 @@ function drawPsychologicalClock(time){
   ctx.fillText("CASH",151,350);
 
 
-  CLOCK_STATE.frame =
-    requestAnimationFrame(drawPsychologicalClock);
-
+CLOCK_STATE.frame =
+  requestAnimationFrame(drawPsychologicalClock);
 }
-
-
 /* =====================================================
    PSYCHOLOGICAL CLOCK · START ANIMATION
 ===================================================== */
@@ -18229,12 +18120,7 @@ function renderClockMetrics(modelNo){
 
 function startClockAnimation(){
 
-  if(CLOCK_STATE.frame !== null) return;
-
-  if($("splash").hidden) return;
-
-  CLOCK_STATE.frame =
-    requestAnimationFrame(drawPsychologicalClock);
+  drawPsychologicalClock();
 
 }
 
@@ -18303,11 +18189,11 @@ function moveClockPointer(e,first){
   CLOCK_STATE.previousAngle = a;
 
 
-  renderClockSelection();
+renderClockSelection();
 
+drawPsychologicalClock();
 
-  return true;
-
+return true;
 }
 
 
