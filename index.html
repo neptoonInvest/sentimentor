@@ -16132,6 +16132,254 @@ function renderWelcome(){
 }
 
 /* =====================================================
+   WHEEL 1 · POINTER GEOMETRY
+===================================================== */
+
+function getMarketClockPointer(e){
+
+  const canvas = $("sm-market-clock");
+
+  const rect = canvas.getBoundingClientRect();
+
+  const x =
+    (e.clientX - rect.left) *
+    140 / rect.width - 70;
+
+  const y =
+    (e.clientY - rect.top) *
+    140 / rect.height - 70;
+
+  return {
+
+    radius:Math.hypot(x,y),
+
+    angle:
+      (Math.atan2(x,-y)*180/Math.PI+360)%360
+
+  };
+
+}
+
+
+/* =====================================================
+   WHEEL 1 · UPDATE MARKET ASSUMPTION
+===================================================== */
+
+function updateMarketClockReturn(){
+
+  const range = getMarketOutlookRange();
+
+  if(!range) return;
+
+  const state = MARKET_OUTLOOK_STATE;
+
+  const fraction = state.angle / 360;
+
+  const rawReturn =
+    range.min +
+    fraction * (range.max-range.min);
+
+  const nextReturn = fraction === 1
+
+    ? range.max
+
+    : Math.max(
+
+        range.min,
+
+        Math.min(
+
+          range.max,
+
+          range.min +
+          Math.round(
+            (rawReturn-range.min)/range.step
+          ) * range.step
+
+        )
+
+      );
+
+
+  const changed =
+    Math.abs(nextReturn-state.marketReturn)>1e-10;
+
+  state.marketReturn = nextReturn;
+
+
+  drawMarketClock();
+
+
+  if(changed){
+
+    renderClockMetrics(CLOCK_STATE.modelNo);
+
+  }
+
+}
+
+
+/* =====================================================
+   WHEEL 1 · INITIALIZE INTERACTION
+===================================================== */
+
+function initMarketClock(){
+
+  const canvas = $("sm-market-clock");
+
+  if(!canvas) return;
+
+  const state = MARKET_OUTLOOK_STATE;
+
+  if(state.initialized){
+
+    drawMarketClock();
+
+    return;
+
+  }
+
+
+  /* POINTER DOWN */
+
+  canvas.addEventListener("pointerdown",e=>{
+
+    if(
+
+      state.dragging ||
+      CLOCK_STATE.dragging
+
+    ) return;
+
+
+    const range = getMarketOutlookRange();
+
+    if(!range) return;
+
+
+    const p = getMarketClockPointer(e);
+
+    if(p.radius < 37 || p.radius > 85) return;
+
+
+    e.preventDefault();
+
+
+    const currentReturn =
+      getMarketOutlookReturn();
+
+    state.angle =
+
+      360 *
+      (currentReturn-range.min) /
+      (range.max-range.min);
+
+
+    /* RESOLVE 0 / 360 DEGREE SEAM */
+
+    if(p.angle < 3 || p.angle > 357){
+
+      state.angle =
+        state.angle > 180 ? 360 : 0;
+
+    }else{
+
+      state.angle = p.angle;
+
+    }
+
+
+    state.previousAngle = p.angle;
+
+    state.dragging = true;
+
+    state.pointerId = e.pointerId;
+
+
+    canvas.setPointerCapture(e.pointerId);
+
+    canvas.style.cursor = "grabbing";
+
+
+    updateMarketClockReturn();
+
+  });
+
+
+  /* POINTER MOVE */
+
+  canvas.addEventListener("pointermove",e=>{
+
+    if(
+
+      !state.dragging ||
+      e.pointerId !== state.pointerId
+
+    ) return;
+
+
+    e.preventDefault();
+
+
+    const p = getMarketClockPointer(e);
+
+    if(p.radius < 15) return;
+
+
+    const delta =
+
+      ((p.angle-state.previousAngle+540)%360)-180;
+
+
+    state.angle = Math.max(
+
+      0,
+
+      Math.min(360,state.angle+delta)
+
+    );
+
+
+    state.previousAngle = p.angle;
+
+
+    updateMarketClockReturn();
+
+  });
+
+
+  /* POINTER RELEASE */
+
+  function endPointer(e){
+
+    if(e.pointerId !== state.pointerId) return;
+
+    state.dragging = false;
+
+    state.pointerId = null;
+
+    canvas.style.cursor = "grab";
+
+    drawMarketClock();
+
+  }
+
+
+  canvas.addEventListener("pointerup",endPointer);
+
+  canvas.addEventListener("pointercancel",endPointer);
+
+  canvas.addEventListener("lostpointercapture",endPointer);
+
+
+  state.initialized = true;
+
+
+  drawMarketClock();
+
+}
+
+/* =====================================================
    RETURN TO PSYCHOLOGICAL CLOCK
 ===================================================== */
 
@@ -18809,7 +19057,7 @@ function initPsychologicalClock(){
 
 
     canvas.addEventListener("pointerdown",e => {
-
+if(MARKET_OUTLOOK_STATE.dragging) return;
       CLOCK_STATE.dragging =
         moveClockPointer(e,true);
 
@@ -18912,7 +19160,7 @@ go(1);
 
   }
 
-
+initMarketClock();
   renderClockSelection(true);
 
   startClockAnimation();
