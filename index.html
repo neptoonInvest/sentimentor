@@ -17871,6 +17871,8 @@ function drawPsychologicalClock(){
 
   if(!canvas || $("splash").hidden) return;
 
+  const ctx = canvas.getContext("2d");
+
   const selected = CLOCK_STATE.modelNo;
 
 
@@ -17893,6 +17895,10 @@ function drawPsychologicalClock(){
 
   );
 
+
+  /* ===============================================
+     DEFENSIVE PORTFOLIOS
+  =============================================== */
 
   /* ===============================================
      DEFENSIVE PORTFOLIOS
