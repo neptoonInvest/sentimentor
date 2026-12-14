@@ -5732,7 +5732,45 @@ body {
 }
 
 
+/* =====================================================
+   SENTIMENTOR · PWA INSTALLATION
+===================================================== */
 
+.sm-install{
+  display:flex;
+  justify-content:center;
+  margin:16px 0;
+}
+
+.sm-install[hidden]{
+  display:none !important;
+}
+
+#sm-install-button{
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+  padding:10px 16px;
+
+  background:transparent;
+  border:1px solid #CCD3DB;
+  border-radius:0;
+
+  color:#4E79BD;
+
+  font-size:11px;
+  font-weight:400;
+
+  cursor:pointer;
+
+}
+
+#sm-install-button:hover{
+  background:#E5EBF2;
+}
 
 
 </style>
@@ -7841,6 +7879,32 @@ body {
 </p>
 
 
+<div class="sm-install" id="sm-install" hidden>
+
+  <button type="button" id="sm-install-button">
+
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="M12 3v12M7 10l5 5 5-5"/>
+      <path d="M4 16v5h16v-5"/>
+    </svg>
+
+    <span data-lang="installApp">
+      Install SentiMentor
+    </span>
+
+  </button>
+
+</div>
+
+
     <!-- BOTTOM LINE -->
 
     <div class="app-footer-bottom">
@@ -8351,6 +8415,7 @@ const TXT = {
 
     welcomeAction: 'Find your story. Set your target.',
     welcomePromise: 'We’ll let you know.',
+installApp: "Install SentiMentor",
 
     upTitle: 'Optimism',
     upSub: 'A world of possibilities.',
@@ -9116,6 +9181,7 @@ ltSendError: "Rapporten kunne ikke sendes. Prøv igen.",
     send: 'Send min gratis rapport',
 
     activate: 'Aktivér mit kursmål',
+installApp: "Installér SentiMentor",
 
     includeWealth: 'Tilføj også en langsigtet formueplan',
 
@@ -19690,7 +19756,115 @@ init();
   }
 
 </script>
+<script>
 
+/* =====================================================
+   SENTIMENTOR · PWA INSTALL CONTROLLER
+===================================================== */
+
+(function(){
+
+  const container =
+    document.getElementById("sm-install");
+
+  const button =
+    document.getElementById("sm-install-button");
+
+  if(!container || !button) return;
+
+
+  const isStandalone =
+
+    window.matchMedia(
+      "(display-mode: standalone)"
+    ).matches ||
+
+    navigator.standalone === true;
+
+
+  if(isStandalone) return;
+
+
+  const isIOS =
+
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+
+    (
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1
+    );
+
+
+  let installPrompt = null;
+
+
+  /* APPLE · CONFIGURATION PROFILE */
+
+  if(isIOS){
+
+    container.hidden = false;
+
+  }
+
+
+  /* ANDROID / DESKTOP · NATIVE INSTALL */
+
+  window.addEventListener(
+    "beforeinstallprompt",
+    event=>{
+
+      event.preventDefault();
+
+      installPrompt = event;
+
+      container.hidden = false;
+
+    }
+  );
+
+
+  /* INSTALL BUTTON */
+
+  button.addEventListener("click",async()=>{
+
+    if(isIOS){
+
+      window.location.href =
+        "./sentimentor_ios.mobileconfig";
+
+      return;
+
+    }
+
+
+    if(!installPrompt) return;
+
+
+    await installPrompt.prompt();
+
+    const result =
+      await installPrompt.userChoice;
+
+    installPrompt = null;
+
+    container.hidden = true;
+
+  });
+
+
+  /* INSTALLATION COMPLETED */
+
+  window.addEventListener("appinstalled",()=>{
+
+    container.hidden = true;
+
+    installPrompt = null;
+
+  });
+
+})();
+
+</script>
 
 
 </body>
