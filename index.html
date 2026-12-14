@@ -9266,9 +9266,9 @@ function holdingHTML(h,extra=''){
 
   const country = LANG === "da"
 
-    ? instrument?.country || h.country
+    ? instrument?.sector || h.sector
 
-    : instrument?.country_eng || h.country_eng;
+    : instrument?.sector_eng || h.sector_eng;
 
 
   return `
