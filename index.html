@@ -5488,6 +5488,253 @@ body {
 
 }
 
+
+
+/* =====================================================
+   DUAL WHEEL · INSTRUMENT GEOMETRY
+===================================================== */
+
+.sm-clock-container{
+
+  position:relative;
+
+  width:100%;
+  max-width:360px;
+  height:310px;
+
+  margin:0 auto;
+
+}
+
+
+/* =====================================================
+   WHEEL 1 · MARKET OUTLOOK
+===================================================== */
+
+.sm-market-wheel{
+
+  position:absolute;
+
+  top:0;
+  right:0;
+
+  width:130px;
+  height:130px;
+
+  z-index:3;
+
+}
+
+#sm-market-clock{
+
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  touch-action:none;
+  cursor:grab;
+
+}
+
+.sm-market-metrics{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:75%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:4px;
+
+  text-align:center;
+  pointer-events:none;
+
+}
+
+.sm-market-label{
+
+  font-size:9px;
+  font-weight:400;
+
+  color:#46515C;
+
+}
+
+.sm-market-return-value{
+
+  font-size:20px;
+  font-weight:400;
+  line-height:1.2;
+
+  font-variant-numeric:tabular-nums;
+
+  color:#25364B;
+
+  white-space:nowrap;
+
+}
+
+.sm-market-sub{
+
+  font-size:9px;
+  font-weight:400;
+
+  color:#7B8795;
+
+}
+
+
+/* =====================================================
+   WHEEL 2 · PORTFOLIO RETURN
+===================================================== */
+
+.sm-portfolio-wheel{
+
+  position:absolute;
+
+  left:0;
+  bottom:0;
+
+  width:240px;
+  height:240px;
+
+  z-index:1;
+
+}
+
+#sm-clock{
+
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  max-width:none;
+
+  margin:0;
+
+  touch-action:none;
+  cursor:grab;
+
+}
+
+.sm-clock-metrics{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:75%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:4px;
+
+  text-align:center;
+  pointer-events:none;
+
+  z-index:2;
+
+}
+
+.sm-clock-return-label{
+
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.5px;
+
+  color:#000;
+
+}
+
+.sm-clock-return-value{
+
+  font-size:28px;
+  font-weight:500;
+  line-height:1.2;
+
+  font-variant-numeric:tabular-nums;
+
+  color:#000;
+
+  white-space:nowrap;
+
+}
+
+.sm-clock-return-ccy{
+
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1.5px;
+
+  color:#000;
+
+}
+
+.sm-clock-return-benchmark{
+
+  display:none !important;
+
+}
+
+
+/* =====================================================
+   DUAL WHEEL · NARROW MOBILE VIEWPORT
+===================================================== */
+
+@media(max-width:360px){
+
+  .sm-clock-container{
+
+    height:285px;
+
+  }
+
+  .sm-market-wheel{
+
+    width:120px;
+    height:120px;
+
+  }
+
+  .sm-portfolio-wheel{
+
+    width:220px;
+    height:220px;
+
+  }
+
+  .sm-market-return-value{
+
+    font-size:18px;
+
+  }
+
+  .sm-clock-return-value{
+
+    font-size:26px;
+
+  }
+
+}
+
+
+
+
+
 </style>
 
 
@@ -5560,45 +5807,97 @@ body {
 
     <!-- PSYCHOLOGICAL CLOCK -->
 
-    <div class="sm-clock-container">
+<!-- ==================================================
+     DUAL WHEEL INSTRUMENT
+=================================================== -->
 
-      <canvas
-        id="sm-clock"
-        width="720"
-        height="720"
-        aria-label="Market sentiment selector"
-      ></canvas>
+<div class="sm-clock-container">
 
-<div
-  id="sm-clock-metrics"
-  class="sm-clock-metrics"
->
 
-  <div id="sm-clock-return-label"
-       class="sm-clock-return-label">
+  <!-- WHEEL 1 · MARKET OUTLOOK -->
+
+  <div class="sm-market-wheel">
+
+    <canvas
+      id="sm-market-clock"
+      width="280"
+      height="280"
+      aria-label="Market return selector"
+    ></canvas>
+
+    <div class="sm-market-metrics">
+
+      <div class="sm-market-label">
+        MSCI WORLD
+      </div>
+
+      <div
+        id="sm-market-return-value"
+        class="sm-market-return-value"
+      >
+        —
+      </div>
+
+      <div
+        class="sm-market-sub"
+        data-lang="clockMarketOutlook"
+      >
+        Market outlook
+      </div>
+
+    </div>
+
   </div>
 
-  <div id="sm-clock-return-value"
-       class="sm-clock-return-value">
-    —
+
+  <!-- WHEEL 2 · PORTFOLIO RETURN -->
+
+  <div class="sm-portfolio-wheel">
+
+    <canvas
+      id="sm-clock"
+      width="720"
+      height="720"
+      aria-label="Portfolio selector"
+    ></canvas>
+
+    <div
+      id="sm-clock-metrics"
+      class="sm-clock-metrics"
+    >
+
+      <div
+        id="sm-clock-return-label"
+        class="sm-clock-return-label"
+      ></div>
+
+      <div
+        id="sm-clock-return-value"
+        class="sm-clock-return-value"
+      >
+        —
+      </div>
+
+      <div
+        id="sm-clock-return-ccy"
+        class="sm-clock-return-ccy"
+      ></div>
+
+      <div
+        id="sm-clock-return-benchmark"
+        class="sm-clock-return-benchmark"
+        hidden
+      ></div>
+
+    </div>
+
   </div>
 
-  <div id="sm-clock-return-ccy"
-       class="sm-clock-return-ccy">
-  </div>
-
-  <div id="sm-clock-return-benchmark"
-       class="sm-clock-return-benchmark">
-  </div>
 
 </div>
 
 
-
-    </div>
-
-
-    <!-- SENTIMENT LABELS -->
+<!-- SENTIMENT LABELS -->
 
     <div class="sm-clock-labels">
 
