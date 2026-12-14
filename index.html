@@ -5124,6 +5124,271 @@ body {
 
 }
 
+/* =====================================================
+   WELCOME ROOM · MARKET STATE GATES
+===================================================== */
+
+#covers .cover-copy{
+
+  position:relative;
+
+  padding:8px 10px 10px !important;
+
+  text-align:left;
+
+}
+
+
+/* GATE TITLES */
+
+#covers .cover-copy b{
+
+  display:block;
+
+  font-family:system-ui,sans-serif !important;
+
+  font-size:13px !important;
+
+  font-weight:500 !important;
+
+  text-transform:uppercase;
+
+  letter-spacing:1px;
+
+  margin-bottom:2px !important;
+
+}
+
+
+/* INDIVIDUAL TITLE COLOURS */
+
+#covers [data-side="up"] .cover-copy b{
+
+  color:#4E79BD !important;
+
+}
+
+#covers [data-side="down"] .cover-copy b{
+
+  color:#A84B43 !important;
+
+}
+
+
+/* SUBTITLES */
+
+#covers .cover-copy span{
+
+  display:block;
+
+  font-size:11px !important;
+
+  font-weight:400 !important;
+
+  color:#627184 !important;
+
+  line-height:1.5;
+
+}
+
+
+/* ACTIVE GATE INDICATOR */
+
+#covers .cover.active{
+
+  border-bottom:0 !important;
+
+}
+
+#covers [data-side="up"].active{
+
+  box-shadow:inset 0 -2px 0 #4E79BD !important;
+
+}
+
+#covers [data-side="down"].active{
+
+  box-shadow:inset 0 -2px 0 #A84B43 !important;
+
+}
+
+.holding-country{
+
+  width:70px;
+
+  flex-shrink:0;
+
+  font-size:10px;
+
+  font-weight:400;
+
+  color:var(--muted);
+
+  text-align:left;
+
+}
+
+/* =====================================================
+   WELCOME ROOM · ST PORTFOLIO TABLE
+===================================================== */
+
+
+/* SEPARATION FROM MARKET GATES */
+
+.st-family-head{
+
+  margin-top:24px !important;
+
+  padding-top:16px !important;
+
+  border-top:1px solid var(--line);
+
+  margin-bottom:12px !important;
+
+}
+
+
+/* SHARED COLUMN STRUCTURE */
+
+.st-table-head,
+#stories button.story-head{
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    68px
+    62px
+    10px;
+
+  column-gap:6px;
+
+  align-items:center;
+
+  padding-left:10px;
+
+  padding-right:10px;
+
+  box-sizing:border-box;
+
+}
+
+
+/* TABLE HEADER */
+
+.st-table-head{
+
+  min-height:28px;
+
+  background:#E5EBF2;
+
+  border:1px solid var(--line);
+
+  font-size:10px;
+
+  font-weight:400;
+
+  color:#526579;
+
+}
+
+
+/* MODEL NAME HEADING */
+
+.st-table-head > span:first-child{
+
+  text-align:left;
+
+}
+
+
+/* SCENARIO AND NAV HEADINGS */
+
+.st-table-head > span:nth-child(2),
+.st-table-head > span:nth-child(3){
+
+  text-align:center;
+
+  white-space:nowrap;
+
+}
+
+
+/* TABLE FRAME */
+
+#stories{
+
+  border:1px solid var(--line);
+
+  border-top:0;
+
+}
+
+
+/* PORTFOLIO ROWS */
+
+#stories button.story-head{
+
+  width:100%;
+
+}
+
+
+/* MODEL NAME COLUMN */
+
+#stories .story-head .grow{
+
+  min-width:0;
+
+  text-align:left;
+
+}
+
+
+/* ANNUAL RETURN SCENARIO */
+
+#stories .st-annual-return{
+
+  width:100%;
+
+  text-align:center;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  font-variant-numeric:tabular-nums;
+
+  color:var(--blue);
+
+  white-space:nowrap;
+
+}
+
+
+/* NAV AND DAILY PERFORMANCE */
+
+#stories .story-head .right{
+
+  width:100%;
+
+  min-width:0;
+
+  text-align:center;
+
+  font-variant-numeric:tabular-nums;
+
+}
+
+
+/* EXPAND / COLLAPSE INDICATOR */
+
+#stories .story-head > span:last-child{
+
+  text-align:center;
+
+}
+
 </style>
 
 
@@ -6087,14 +6352,35 @@ body {
       </div>
 
 
-      <!-- EXISTING PORTFOLIO RENDERER -->
+<!-- ST · PORTFOLIO TABLE HEADER -->
 
-      <div id="stories"></div>
+<div class="st-table-head">
+
+  <span data-lang="stColumnModel">
+    Model name
+  </span>
+
+  <span data-lang="stColumnScenario">
+    Annual scenario
+  </span>
+
+  <span data-lang="stColumnNAV">
+    NAV
+  </span>
+
+  <span></span>
+
+</div>
 
 
-      <!-- FUTURE CARD RENDERER -->
+<!-- EXISTING PORTFOLIO RENDERER -->
 
-      <div id="story-cards" hidden></div>
+<div id="stories"></div>
+
+
+<!-- FUTURE CARD RENDERER -->
+
+<div id="story-cards" hidden></div>
 
 
 
@@ -7529,8 +7815,9 @@ const TXT = {
 
     seven: '7 short-term model portfolios',
 
-    stAggressive: 'ST Aggressive',
-    stDefensive: 'ST Defensive',
+   stAggressive: 'Neptoon Short-Term Aggressive',
+    stDefensive: 'Neptoon Short-Term Defensive',
+
 
     viewRows: 'List view',
     viewCards: 'Card view',
@@ -7829,6 +8116,10 @@ authFree: "Free membership · No password · No payment",
 
 authOTPTitle: "Check your inbox",
 
+stColumnModel: "Model name",
+stColumnScenario: "Annual ST scenario",
+stColumnNAV: "NAV",
+
 authOTPSub: "Enter the six-digit verification code we have sent to your email address.",
 
 authOTPLabel: "Verification code",
@@ -8056,6 +8347,9 @@ authMembership: "Medlemskab",
 authActive: "Gratis · Aktivt",
 
 authGoToRoom: "Gå til MitRum",
+stColumnModel: "Modelnavn",
+stColumnScenario: "Årligt ST scenarie",
+stColumnNAV: "NAV",
 
 authLogout: "Log ud",
 authLoginTab: "Log ind",
@@ -8106,8 +8400,8 @@ authVerified: "Din e-mailadresse er bekræftet.",
 
     seven: '7 kortsigtede modelporteføljer',
 
-    stAggressive: 'ST Aggressive',
-    stDefensive: 'ST Defensive',
+    stAggressive: 'Neptoon Short-Term Aggressive',
+    stDefensive: 'Neptoon Short-Term Defensive',
 
     viewRows: 'Listevisning',
     viewCards: 'Kortvisning',
@@ -8406,8 +8700,55 @@ const history=id=>getNAVHistory('model',id), current=id=>getCurrentNAV('model',i
 
 function applyLang(){document.documentElement.lang=LANG;$('language').textContent=LANG==='da'?'EN':'DA';document.querySelectorAll('[data-lang]').forEach(e=>e.textContent=t(e.dataset.lang));document.querySelectorAll('[data-lang-placeholder]').forEach(e=>e.placeholder=t(e.dataset.langPlaceholder));document.querySelectorAll('[data-lang-aria-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.langAriaLabel)));$('language').setAttribute('aria-label',t('language'));}
 function periodReturn(h,period){if(!h.length)return null;const last=h.at(-1);if(period==='today')return last.retDailyAdjClose_EUR;const cutoff=new Date(last.date+'T00:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-(period==='week'?7:30));const key=cutoff.toISOString().slice(0,10);const first=h.findLast(r=>r.date<=key);return first?last.navEUR/first.navEUR-1:null;}
-function holdingHTML(h,extra=''){const meta=[h.country,h.sector_eng||h.sector].filter(Boolean).join(' · ')||h.tickerExchange;return `<div class="row holding"><div class="grow">${esc(h.instrumentName||h.tickerExchange)}<span class="sub">${esc(meta)}</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,h.weight*100))}%"></i></div><span class="weight">${fmt(h.weight*100,1)}%</span>${extra}</div>`;}
 
+
+function holdingHTML(h,extra=''){
+
+  const instrument =
+    getInstrumentMetadata(h.tickerExchange);
+
+  const country = LANG === "da"
+
+    ? instrument?.country || h.country
+
+    : instrument?.country_eng || h.country_eng;
+
+
+  return `
+
+    <div class="row holding">
+
+      <div class="grow">
+
+        ${esc(h.instrumentName || h.tickerExchange)}
+
+        <span class="sub">
+
+          ${esc(h.tickerExchange)}
+
+        </span>
+
+      </div>
+
+      <span class="holding-country">
+
+        ${esc(country || "—")}
+
+      </span>
+
+      <span class="weight">
+
+        ${fmt(h.weight*100,1)}%
+
+      </span>
+
+      ${extra}
+
+    </div>
+
+  `;
+
+}
 function chartHTML(id){return `<div class="row between chart-readout" id="read-${id}"></div><canvas id="chart-${id}" aria-label="NAV history"></canvas><div class="row between"><small>${tr('base')}</small><small>${tr('accumulated')}</small></div>`;}
 
 function drawChart(
@@ -14771,26 +15112,33 @@ function renderWelcome(){
   $('stories').innerHTML = ids.map(id => {
 
     const p = portfolio(id);
+
     const r = current(id);
 
-const open = UI.open === id;
+    const open = UI.open === id;
 
-const selected = UI.clockSelected === id;
+    const selected = UI.clockSelected === id;
 
     if(!p) return '';
+
+    const metrics = getClockDisplayMetrics(id);
 
 
     return `
 
       <article class="story">
 
+
         <!-- PORTFOLIO HEADER -->
 
-<button
-  class="story-head ${selected ? 'clock-selected' : ''}"
-  data-story="${id}"
-  aria-expanded="${open}"
->
+        <button
+          class="story-head ${selected ? 'clock-selected' : ''}"
+          data-story="${id}"
+          aria-expanded="${open}"
+        >
+
+          <!-- MODEL NAME -->
+
           <div class="grow">
 
             <h3 class="st-model-name">
@@ -14810,7 +15158,16 @@ const selected = UI.clockSelected === id;
           </div>
 
 
-          ${stSensitivityHTML(id)}
+          <!-- ANNUAL RETURN SCENARIO -->
+
+          <span class="st-annual-return">
+
+            ${esc(metrics?.annualReturn || "—")}
+
+          </span>
+
+
+          <!-- NAV AND DAILY PERFORMANCE -->
 
           <div class="right">
 
@@ -14821,6 +15178,9 @@ const selected = UI.clockSelected === id;
             </small>
 
           </div>
+
+
+          <!-- EXPAND / COLLAPSE -->
 
           <span>${open ? '⌃' : '⌄'}</span>
 
@@ -14848,9 +15208,9 @@ const selected = UI.clockSelected === id;
 
               </div>
 
-             ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
+              ${p.arrayHoldings.map(h => holdingHTML(h)).join('')}
 
-${reserveBenchHTML(p)}
+              ${reserveBenchHTML(p)}
 
             </div>
 
@@ -14882,8 +15242,6 @@ ${reserveBenchHTML(p)}
     `;
 
   }).join('');
-
-
 
   /* =====================================================
      BIND PERSONAL TARGET
@@ -16790,7 +17148,7 @@ function renderClockAllocation(modelNo){
 
     <div class="sm-clock-headline">
 
-   ${esc(p.modelLabel || getSTModelName(modelNo))}
+ ${esc(getSTModelName(modelNo))}
 
     </div>
 
