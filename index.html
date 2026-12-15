@@ -6222,7 +6222,228 @@ header.sm-header{
   background:#F4F7FB !important;
 
 }
+/* =====================================================
+   ST PORTFOLIOS · EXPANDED COLOUR PALETTE
+===================================================== */
 
+
+/* EXPANDED PORTFOLIO HEADER · NORDIC BLUE */
+
+#stories .story-head[aria-expanded="true"] {
+  background: #D6E2F0 !important;
+}
+
+
+/* EXPANDED DETAIL WORKSPACE */
+
+#stories .story > .detail {
+  background: #FFFFFF !important;
+}
+
+
+/* COMPANIES · ICE BLUE */
+
+#stories .story > .detail > .section:first-child {
+  background: #F0F4F8 !important;
+  padding: 12px !important;
+}
+
+
+/* JOURNEY · WHITE */
+
+#stories .story > .detail > .section:nth-child(2) {
+  background: #FFFFFF !important;
+  padding: 12px !important;
+}
+
+
+/* RESERVE BENCH · CHAMPAGNE */
+
+#stories .st-reserve-bench {
+  background: #F5F1E9 !important;
+  border-top: 1px solid #D8CCB8 !important;
+  padding: 12px !important;
+  margin-top: 10px !important;
+}
+
+
+/* RESERVE HEADING */
+
+#stories .st-reserve-head .kicker {
+  color: #8C7D68 !important;
+}
+
+
+/* RESERVE DESCRIPTION */
+
+#stories .st-reserve-note {
+  color: #85765F !important;
+}
+
+
+/* RESERVE PRIORITY AND TICKER */
+
+#stories .st-reserve-no,
+#stories .st-reserve-ticker {
+  color: #8C7D68 !important;
+}
+
+/* =====================================================
+   ST JOURNEY CHART & MONITORING BUTTON
+===================================================== */
+
+
+/* JOURNEY CHART · SOFT NORDIC BLUE */
+
+#stories .story > .detail > .section:nth-child(2) canvas {
+  background: #F4F7FA !important;
+}
+
+
+/* START MONITORING · NAVY BLUE */
+
+button[id^="target-activate-"] {
+  background: #25364B !important;
+  color: #FFFFFF !important;
+  border-color: #25364B !important;
+}
+
+/* =====================================================
+   INSPIRATION ROOM · COLOUR PALETTE
+===================================================== */
+
+
+/* ACTIVE SENTIMENT · NORDIC BLUE */
+
+#mood-selectors .mood.active {
+  background: #D6E2F0 !important;
+}
+
+
+/* PORTFOLIO INTRODUCTION · CHAMPAGNE */
+
+#inspiration .idea-counter,
+#inspiration .idea-navigation,
+#inspiration .idea-description {
+  background: #F5F1E9 !important;
+}
+
+#inspiration .idea-counter {
+  padding: 12px 12px 4px !important;
+  margin-bottom: 0 !important;
+}
+
+#inspiration .idea-navigation {
+  padding: 8px 12px !important;
+  margin: 0 !important;
+}
+
+#inspiration .idea-description {
+  padding: 8px 12px 14px !important;
+  margin: 0 !important;
+}
+
+
+/* HOLDINGS · ICE BLUE */
+
+#inspiration #custom-holdings {
+  background: #F0F4F8 !important;
+  padding: 12px !important;
+}
+
+
+/* HOLDINGS SUMMARY · ICE BLUE */
+
+#inspiration .idea-holdings-summary {
+  background: #F0F4F8 !important;
+  padding: 4px 12px 10px !important;
+  margin-top: 0 !important;
+}
+
+
+/* CHART CANVAS · SOFT NORDIC BLUE */
+
+#inspiration .inspiration-panel canvas {
+  background: #F4F7FA !important;
+}
+
+/* =====================================================
+   MARKET PULSE · COLOUR PALETTE
+===================================================== */
+
+
+/* INACTIVE FILTER BUTTONS */
+
+#page3 .pulse-filters button {
+  background: #F0F4F8 !important;
+  color: #25364B !important;
+}
+
+
+/* TOP 10 · SAGE GREEN */
+
+#page3 [data-pulse-side="up"].active {
+  background: #527B65 !important;
+  color: #FFFFFF !important;
+}
+
+
+/* BOTTOM 10 · TERRACOTTA */
+
+#page3 [data-pulse-side="down"].active {
+  background: #A47868 !important;
+  color: #FFFFFF !important;
+}
+
+
+/* TOP 10 · COMPANY ROWS */
+
+#page3:has([data-pulse-side="up"].active)
+.pulse-company-head {
+  background: #E8EFEB !important;
+  border-color: #CFDCD3 !important;
+}
+
+
+/* BOTTOM 10 · COMPANY ROWS */
+
+#page3:has([data-pulse-side="down"].active)
+.pulse-company-head {
+  background: #F2E5E0 !important;
+  border-color: #E1CEC6 !important;
+}
+
+
+/* EXPANDED COMPANY · NORDIC BLUE */
+
+#page3 .pulse-company-head[aria-expanded="true"] {
+  background: #D6E2F0 !important;
+}
+
+
+/* RELATED PORTFOLIOS · CHAMPAGNE */
+
+#page3 .pulse-related {
+  background: #F5F1E9 !important;
+  padding: 12px !important;
+  border-color: #D8CCB8 !important;
+}
+
+
+/* RELATED PORTFOLIOS · HEADING */
+
+#page3 .pulse-related .kicker {
+  color: #8C7D68 !important;
+}
+
+
+/* RELATED PORTFOLIOS · LINKS */
+
+#page3 .pulse-model-link {
+  background: transparent !important;
+  border-color: #D8CCB8 !important;
+  color: #25364B !important;
+}
 
 </style>
 
@@ -9617,9 +9838,9 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
        08 · PERSONAL NAV TARGET
     ------------------------------------------------- */
 
-    target: 'C · Dit personlige mål',
+    target: 'C · Dit personlige prisniveau for hvornår du gerne vil have PDF besked',
 
-    targetQuestion: 'Ved hvilken NAV bliver historien interessant for dig?',
+    targetQuestion: 'Vælg et prisniveau for porteføljen - NAV',
 
     fromCurrent: 'Fra aktuel NAV',
 
@@ -15614,7 +15835,199 @@ function getSTModelName(modelNo){
 
 
 
+function getNAVHistory(
+  type,
+  id,
+  includeToday = true
+){
 
+  if(!SM_STATE.loaded){
+
+    return [];
+
+  }
+
+  let source = [];
+
+  let today = null;
+
+  let columns = [];
+
+
+  /* -----------------------------------------------
+     MODEL HISTORY
+  ----------------------------------------------- */
+
+  if(type === "model"){
+
+    source =
+      SM_STATE.models.objModels[id] || [];
+
+    today =
+      SM_STATE.objTodayModels[id];
+
+    columns =
+      SM_STATE.models.columns;
+
+  }
+
+
+  /* -----------------------------------------------
+     INSTRUMENT HISTORY
+  ----------------------------------------------- */
+
+  else if(type === "instrument"){
+
+    source =
+      SM_STATE.instruments.objInstruments[id] || [];
+
+    today =
+      SM_STATE.objTodayInstruments[id];
+
+    columns =
+      SM_STATE.instruments.columns;
+
+  }
+
+
+  /* -----------------------------------------------
+     BENCHMARK HISTORY
+  ----------------------------------------------- */
+
+  else if(type === "benchmark"){
+
+    source =
+
+      SM_STATE.models.objBenchmark[
+        "EUNL.XETRA"
+      ] || [];
+
+    today =
+      SM_STATE.objTodayBenchmark;
+
+    columns =
+      SM_STATE.models.columns;
+
+  }
+
+  else{
+
+    return [];
+
+  }
+
+
+  /* -----------------------------------------------
+     NORMALIZE HISTORY
+  ----------------------------------------------- */
+
+  const idxDate =
+    columns.indexOf("date");
+
+  const idxReturn =
+    columns.indexOf("retDailyAdjClose_EUR");
+
+  const idxNAV =
+    columns.indexOf("navEUR");
+
+const idxReturnLocal =
+  columns.indexOf("retDailyAdjClose_Local");
+
+const idxNAVLocal =
+  columns.indexOf("navLocal");
+
+  const unavailable = new Set(type === "model"
+    ? Object.keys(SM_STATE.models.objUnavailableModels?.[id] || {})
+    : type === "benchmark"
+      ? (SM_STATE.models.objUnavailableBenchmarkDates || [])
+      : (SM_STATE.instruments.objUnavailableReturns?.[id] || []));
+
+const history = source.map(row => ({
+
+  valuationAvailable:
+    !unavailable.has(row[idxDate]),
+
+  date: row[idxDate],
+
+  retDailyAdjClose_EUR:
+    row[idxReturn],
+
+  navEUR:
+    row[idxNAV],
+
+  ...(type === "instrument" ? {
+
+    retDailyAdjClose_Local:
+      row[idxReturnLocal],
+
+    navLocal:
+      row[idxNAVLocal]
+
+  } : {}),
+
+  indicative: false
+
+}));
+
+
+  /* -----------------------------------------------
+     TEMPORARY TODAY EXTENSION
+
+     Never mutate the permanent source history.
+  ----------------------------------------------- */
+
+  const lastDate =
+
+    history[history.length - 1]?.date;
+
+
+  if(
+
+    includeToday &&
+
+    today &&
+
+    today.updated &&
+
+    today.usable &&
+
+    lastDate &&
+
+    today.date > lastDate
+
+  ){
+
+history.push({
+
+  date: today.date,
+
+  retDailyAdjClose_EUR:
+    today.retDailyAdjClose_EUR,
+
+  navEUR:
+    today.navEUR,
+
+  ...(type === "instrument" ? {
+
+    retDailyAdjClose_Local:
+      today.retDailyAdjClose_Local,
+
+    navLocal:
+      today.navLocal
+
+  } : {}),
+
+  indicative: true,
+
+  valuationAvailable: true
+
+});
+
+
+  }
+  return history;
+
+}
 
 function renderInspiration(){
 
