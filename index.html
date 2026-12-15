@@ -6168,6 +6168,46 @@ header.sm-header{
 
 }
 
+/* 07 · INTRO PAGE NAVIGATION LINKS */
+
+.sm-clock-alternatives{
+
+  background:var(--nw-navy) !important;
+
+  border-top:0 !important;
+  min-height:0 !important;
+  padding:0 !important;
+
+}
+
+.sm-clock-alternatives button{
+
+  background:transparent !important;
+  color:#FFFFFF !important;
+
+  height:25px !important;
+  min-height:25px !important;
+  max-height:25px !important;
+
+  padding:0 4px !important;
+  line-height:1 !important;
+
+  box-sizing:border-box !important;
+  border-radius:0 !important;
+
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+
+}
+
+.sm-clock-alternatives button + button{
+
+  border-left:1px solid #526579 !important;
+
+}
+
+
 </style>
 
 
@@ -6479,26 +6519,7 @@ header.sm-header{
   equilibrium model with synthetic variation
   in portfolio market sensitivity.
 </div>
-
-    <!-- DATA INITIALIZATION STATUS -->
-
-    <div class="sm-clock-status">
-
-      <small id="loading" data-lang="loading">
-        Loading market data…
-      </small>
-
-      <button
-        type="button"
-        id="retry"
-        hidden
-        data-lang="retry"
-      >
-        Retry
-      </button>
-
-    </div>
-
+	
   </div>
 
 </div>
