@@ -6621,6 +6621,32 @@ button[id^="target-activate-"] {
   white-space:nowrap;
 
 }
+
+/* =====================================================
+   SENTIMENTOR · PSYCHOLOGICAL CLOCK · PAGE 0
+===================================================== */
+
+.sm-entrance{
+  position:relative;
+  width:100%;
+  background:var(--bg);
+  overflow-y:visible;
+  text-align:center;
+  color:var(--ink,#25384f);
+}
+
+.sm-entrance[hidden]{
+  display:none !important;
+}
+
+.sm-entrance-inner{
+  width:100%;
+  max-width:440px;
+  min-height:0;
+  margin:0 auto;
+  padding:16px 18px 20px;
+  box-sizing:border-box;
+}
 </style>
 
 
@@ -6671,18 +6697,12 @@ button[id^="target-activate-"] {
      PAGE 0 · PSYCHOLOGICAL CLOCK
 =================================================== -->
 
-<div id="splash" class="sm-entrance">
+  <header class="sm-header">
 
-  <div class="sm-entrance-inner">
-
-    <!-- BRAND -->
-
-<!-- BRAND -->
-
-<div class="sm-entrance-brand">
+<button class="brand" id="brand">
 
   <svg
-    class="sm-entrance-logo"
+    class="sm-brand-icon"
     viewBox="0 0 40 40"
     aria-hidden="true"
   >
@@ -6708,11 +6728,204 @@ button[id^="target-activate-"] {
 
   </svg>
 
-  <div class="kicker">NEPTOON WEALTH</div>
+  <small>NEPTOON WEALTH</small>
 
-  <h1>SentiMentor</h1>
+  <strong>SentiMentor</strong>
 
-</div>
+</button>
+
+
+    <!-- RIGHT HEADER COLUMN -->
+
+    <div class="header-right">
+
+
+      <!-- MARKET UPDATE -->
+
+      <div class="header-market">
+
+        <span class="header-market-dot"></span>
+
+        <small id="market-status"></small>
+
+      </div>
+
+
+      <!-- HEADER CONTROLS -->
+
+      <div class="row header-controls">
+
+<!-- RISK & RETURN CLOCK -->
+
+<button
+  type="button"
+  id="header-clock"
+  class="header-clock"
+  aria-label="Risk & Return Clock"
+  data-lang-aria-label="headerClockLabel"
+>
+
+  <svg
+    viewBox="0 0 40 40"
+    aria-hidden="true"
+  >
+
+    <defs>
+
+      <pattern
+        id="header-globe-dots"
+        width="3"
+        height="3"
+        patternUnits="userSpaceOnUse"
+      >
+
+        <circle
+          cx="1.5"
+          cy="1.5"
+          r=".65"
+          fill="#4E79BD"
+          opacity=".55"
+        />
+
+      </pattern>
+
+    </defs>
+
+
+    <!-- OFFENSIVE SIDE -->
+
+    <path
+      d="M20 4 A16 16 0 0 1 20 36"
+      fill="none"
+      stroke="#4E79BD"
+      stroke-width="3"
+      stroke-dasharray="6.3 0.88"
+    />
+
+
+    <!-- DEFENSIVE SIDE -->
+
+    <path
+      d="M20 4 A16 16 0 0 0 15.05 35.22"
+      fill="none"
+      stroke="#A84B43"
+      stroke-width="3"
+      stroke-dasharray="5.6 0.86"
+    />
+
+
+    <!-- CASH -->
+
+    <path
+      d="M15.05 35.22 A16 16 0 0 0 20 36"
+      fill="none"
+      stroke="#87939F"
+      stroke-width="3"
+    />
+
+
+    <!-- DOTTED GLOBE -->
+
+    <circle
+      cx="20"
+      cy="20"
+      r="11"
+      fill="url(#header-globe-dots)"
+    />
+
+
+    <!-- NORTH MARKER -->
+
+    <circle
+      cx="20"
+      cy="4"
+      r="3.2"
+      fill="#4E79BD"
+      stroke="#FFFFFF"
+      stroke-width="1.2"
+    />
+
+  </svg>
+
+</button>
+
+        <!-- MEMBERSHIP -->
+
+        <button
+          type="button"
+          id="member-button"
+          class="member-button"
+          aria-label="My account"
+          data-lang-aria-label="authAccount"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <circle cx="12" cy="8" r="3.5"/>
+
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+
+          </svg>
+
+          <span
+            id="member-label"
+            data-lang="authVisitor"
+          >
+            Visitor
+          </span>
+
+        </button>
+
+
+        <!-- LANGUAGE -->
+
+<!-- LANGUAGE -->
+
+<button
+  type="button"
+  id="language"
+  class="language-flag"
+  data-lang-aria-label="languageLabel"
+>
+
+  <img
+    data-flag="da"
+    src="https://static.wixstatic.com/media/ebacf4_b9f4191365ce4a0d8daef9d273c39c64~mv2.png"
+    alt="Dansk"
+  />
+
+  <img
+    data-flag="en"
+    src="https://static.wixstatic.com/media/ebacf4_b5e2d57d4d14473eb663e6e44e9292de~mv2.png"
+    alt="English"
+    hidden
+  />
+
+</button>
+
+
+
+      </div>
+
+    </div>
+
+  </header>
+
+<div id="splash" class="sm-entrance">
+
+  <div class="sm-entrance-inner">
+
+    <!-- BRAND -->
+
+<!-- BRAND -->
 
 
     <!-- MARKET SENTIMENT QUESTION -->
@@ -6947,228 +7160,6 @@ button[id^="target-activate-"] {
 
 
   <!-- BRAND HEADER -->
-
-  <header class="sm-header">
-
-<button class="brand" id="brand">
-
-  <svg
-    class="sm-brand-icon"
-    viewBox="0 0 40 40"
-    aria-hidden="true"
-  >
-
-    <circle
-      cx="20" cy="20" r="10"
-      fill="#4E79BD"
-    />
-
-    <ellipse
-      cx="20" cy="20"
-      rx="18" ry="7"
-      transform="rotate(-35 20 20)"
-      fill="none"
-      stroke="#4E79BD"
-      stroke-width="1.2"
-    />
-
-    <circle
-      cx="34.7" cy="9.7" r="2.8"
-      fill="#4E79BD"
-    />
-
-  </svg>
-
-  <small>NEPTOON WEALTH</small>
-
-  <strong>SentiMentor</strong>
-
-</button>
-
-
-    <!-- RIGHT HEADER COLUMN -->
-
-    <div class="header-right">
-
-
-      <!-- MARKET UPDATE -->
-
-      <div class="header-market">
-
-        <span class="header-market-dot"></span>
-
-        <small id="market-status"></small>
-
-      </div>
-
-
-      <!-- HEADER CONTROLS -->
-
-      <div class="row header-controls">
-
-<!-- RISK & RETURN CLOCK -->
-
-<button
-  type="button"
-  id="header-clock"
-  class="header-clock"
-  aria-label="Risk & Return Clock"
-  data-lang-aria-label="headerClockLabel"
->
-
-  <svg
-    viewBox="0 0 40 40"
-    aria-hidden="true"
-  >
-
-    <defs>
-
-      <pattern
-        id="header-globe-dots"
-        width="3"
-        height="3"
-        patternUnits="userSpaceOnUse"
-      >
-
-        <circle
-          cx="1.5"
-          cy="1.5"
-          r=".65"
-          fill="#4E79BD"
-          opacity=".55"
-        />
-
-      </pattern>
-
-    </defs>
-
-
-    <!-- OFFENSIVE SIDE -->
-
-    <path
-      d="M20 4 A16 16 0 0 1 20 36"
-      fill="none"
-      stroke="#4E79BD"
-      stroke-width="3"
-      stroke-dasharray="6.3 0.88"
-    />
-
-
-    <!-- DEFENSIVE SIDE -->
-
-    <path
-      d="M20 4 A16 16 0 0 0 15.05 35.22"
-      fill="none"
-      stroke="#A84B43"
-      stroke-width="3"
-      stroke-dasharray="5.6 0.86"
-    />
-
-
-    <!-- CASH -->
-
-    <path
-      d="M15.05 35.22 A16 16 0 0 0 20 36"
-      fill="none"
-      stroke="#87939F"
-      stroke-width="3"
-    />
-
-
-    <!-- DOTTED GLOBE -->
-
-    <circle
-      cx="20"
-      cy="20"
-      r="11"
-      fill="url(#header-globe-dots)"
-    />
-
-
-    <!-- NORTH MARKER -->
-
-    <circle
-      cx="20"
-      cy="4"
-      r="3.2"
-      fill="#4E79BD"
-      stroke="#FFFFFF"
-      stroke-width="1.2"
-    />
-
-  </svg>
-
-</button>
-
-        <!-- MEMBERSHIP -->
-
-        <button
-          type="button"
-          id="member-button"
-          class="member-button"
-          aria-label="My account"
-          data-lang-aria-label="authAccount"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-
-            <circle cx="12" cy="8" r="3.5"/>
-
-            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
-
-          </svg>
-
-          <span
-            id="member-label"
-            data-lang="authVisitor"
-          >
-            Visitor
-          </span>
-
-        </button>
-
-
-        <!-- LANGUAGE -->
-
-<!-- LANGUAGE -->
-
-<button
-  type="button"
-  id="language"
-  class="language-flag"
-  data-lang-aria-label="languageLabel"
->
-
-  <img
-    data-flag="da"
-    src="https://static.wixstatic.com/media/ebacf4_b9f4191365ce4a0d8daef9d273c39c64~mv2.png"
-    alt="Dansk"
-  />
-
-  <img
-    data-flag="en"
-    src="https://static.wixstatic.com/media/ebacf4_b5e2d57d4d14473eb663e6e44e9292de~mv2.png"
-    alt="English"
-    hidden
-  />
-
-</button>
-
-
-
-      </div>
-
-    </div>
-
-  </header>
 
 
 <!-- =================================================
