@@ -7819,7 +7819,54 @@ button[id^="target-activate-"] {
   </div>
 
 
-  <!-- MARKET MOVERS TOGGLE -->
+  <!-- SHARED HORIZON SELECTOR -->
+
+  <div class="pulse-horizons">
+
+    <button type="button"
+            class="active"
+            data-pulse-horizon="today"
+            aria-pressed="true">
+      D/D
+    </button>
+
+    <button type="button"
+            data-pulse-horizon="month"
+            aria-pressed="false">
+      1M
+    </button>
+
+    <button type="button"
+            data-pulse-horizon="halfyear"
+            aria-pressed="false">
+      6M
+    </button>
+
+    <button type="button"
+            data-pulse-horizon="year"
+            aria-pressed="false">
+      1Y
+    </button>
+
+    <button type="button"
+            data-pulse-horizon="threeyears"
+            aria-pressed="false"
+            disabled>
+      3Y
+    </button>
+
+  </div>
+
+
+  <!-- COMPANIES -->
+
+  <div class="pulse-section-title"
+       data-lang="pulseCompanies">
+    Companies
+  </div>
+
+
+  <!-- COMPANY FILTERS -->
 
   <div class="pulse-filters">
 
@@ -7848,9 +7895,44 @@ button[id^="target-activate-"] {
   <div id="companies" class="pulse-companies"></div>
 
 
+  <!-- MODEL PORTFOLIOS -->
+
+  <div class="pulse-section-title"
+       data-lang="pulsePortfolios">
+    Model portfolios
+  </div>
+
+
+  <!-- PORTFOLIO FILTERS -->
+
+  <div class="pulse-filters">
+
+    <button
+      type="button"
+      class="active"
+      data-pulse-model-side="up"
+      aria-pressed="true"
+    >
+      ↑ Top 10
+    </button>
+
+    <button
+      type="button"
+      data-pulse-model-side="down"
+      aria-pressed="false"
+    >
+      ↓ Bottom 10
+    </button>
+
+  </div>
+
+
+  <!-- RANKED MODEL PORTFOLIOS -->
+
+  <div id="pulse-models" class="pulse-companies"></div>
+
+
 </section>
-
-
 <!-- ===============================================
      PAGE 4 · MY PORTFOLIO
 ================================================ -->
@@ -16692,31 +16774,50 @@ function renderCompanies(){
      VALID DAILY MARKET RETURNS
   ------------------------------------------------- */
 
+    /* -------------------------------------------------
+     VALID PERIOD MARKET RETURNS · LOCAL CURRENCY
+  ------------------------------------------------- */
+
+  const horizon =
+    UI.pulseHorizon || "today";
+
   const rows = [...map.values()]
 
-    .map(h => ({
+    .map(h => {
 
-      ...h,
+      const history = getNAVHistory(
+        "instrument",
+        h.tickerExchange,
+        true
+      );
 
-      market:
-        SM_STATE.objTodayInstruments[
-          h.tickerExchange
-        ]
+      const periodRet = periodReturn(
+        history,
+        horizon,
+        "navLocal"
+      );
 
-    }))
+      return {
+
+        ...h,
+
+        periodRet
+
+      };
+
+    })
 
     .filter(h =>
 
-      h.market?.usable === true &&
-
-      Number.isFinite(
-        h.market.retDailyAdjClose_Local
-      )
+      Number.isFinite(h.periodRet)
 
     );
 
-
   /* -------------------------------------------------
+     TOP / BOTTOM 10
+  ------------------------------------------------- */
+
+   /* -------------------------------------------------
      TOP / BOTTOM 10
   ------------------------------------------------- */
 
@@ -16728,11 +16829,7 @@ function renderCompanies(){
     .sort((a,b) =>
 
       direction * (
-
-        a.market.retDailyAdjClose_Local -
-
-        b.market.retDailyAdjClose_Local
-
+        a.periodRet - b.periodRet
       )
 
       ||
@@ -16744,7 +16841,6 @@ function renderCompanies(){
     )
 
     .slice(0,10);
-
 
   /* -------------------------------------------------
      EMPTY STATE
@@ -16769,8 +16865,8 @@ function renderCompanies(){
     const ticker =
       h.tickerExchange;
 
-    const dailyReturn =
-      h.market.retDailyAdjClose_Local;
+    const periodRet =
+      h.periodRet;
 
     const open =
       UI.company === ticker;
@@ -16844,9 +16940,9 @@ function renderCompanies(){
           </span>
 
 
-          <span class="pulse-company-return ${cls(dailyReturn)}">
+          <span class="pulse-company-return ${cls(periodRet)}">
 
-            ${pct(dailyReturn)}
+            ${pct(periodRet)}
 
           </span>
 
