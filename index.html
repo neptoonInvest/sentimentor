@@ -18163,7 +18163,38 @@ document.addEventListener("click", e => {
   }
 
 
-  /* MARKET PULSE · TOP / BOTTOM 10 */
+  /* MARKET PULSE · SHARED HORIZON */
+
+  else if(d.pulseHorizon){
+
+    const horizon = d.pulseHorizon;
+
+    if(![
+      "today",
+      "month",
+      "halfyear",
+      "year",
+      "threeyears"
+    ].includes(horizon)){
+      return;
+    }
+
+    if(UI.pulseHorizon === horizon) return;
+
+    UI.pulseHorizon = horizon;
+
+    UI.company = null;
+
+    UI.pulsePortfolio = null;
+
+    renderPulse();
+
+    return;
+
+  }
+
+
+  /* MARKET PULSE · COMPANY TOP / BOTTOM 10 */
 
   else if(d.pulseSide){
 
@@ -18178,6 +18209,29 @@ document.addEventListener("click", e => {
     UI.pulseSide = side;
 
     UI.company = null;
+
+    renderPulse();
+
+    return;
+
+  }
+
+
+  /* MARKET PULSE · PORTFOLIO TOP / BOTTOM 10 */
+
+  else if(d.pulseModelSide){
+
+    const side = d.pulseModelSide;
+
+    if(side !== "up" && side !== "down"){
+      return;
+    }
+
+    if(UI.pulsePortfolioSide === side) return;
+
+    UI.pulsePortfolioSide = side;
+
+    UI.pulsePortfolio = null;
 
     renderPulse();
 
@@ -18204,6 +18258,28 @@ document.addEventListener("click", e => {
 
   }
 
+
+  /* MARKET PULSE · EXPAND PORTFOLIO */
+
+  else if(d.pulseModel !== undefined){
+
+    const modelNo = Number(d.pulseModel);
+
+    if(!Number.isInteger(modelNo)) return;
+
+    UI.pulsePortfolio =
+
+      UI.pulsePortfolio === modelNo
+
+        ? null
+
+        : modelNo;
+
+    renderPulseModels();
+
+    return;
+
+  }
 
   /* NAVIGATE TO RELATED MODEL */
 
