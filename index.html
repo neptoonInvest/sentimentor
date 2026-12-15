@@ -5772,6 +5772,401 @@ body {
   background:#E5EBF2;
 }
 
+/* =====================================================
+   NEPTOON WEALTH · GLOBAL VISUAL IDENTITY
+===================================================== */
+
+
+/* 01 · GLOBAL COLOUR PALETTE */
+
+:root{
+
+  --bg:#FFFFFF;
+  --paper:#FFFFFF;
+
+  --ink:#25364B;
+  --muted:#62758B;
+
+  --blue:#4E79BD;
+  --green:#47855C;
+  --red:#A84B43;
+
+  --line:#CCD3DB;
+
+  --nw-navy:#25364B;
+  --nw-secondary:#F0F3F6;
+  --nw-nav-text:#D3DFEC;
+
+}
+
+
+/* 02 · GLOBAL WHITE BACKGROUND */
+
+html,
+body,
+#app,
+.sm-entrance{
+
+  background:#FFFFFF !important;
+
+}
+
+
+/* 03 · GLOBAL HEADER */
+
+header.sm-header{
+
+  background:#FFFFFF !important;
+
+}
+
+
+/* 04 · CONTENT SURFACES */
+
+.panel,
+.story,
+.mr-journey,
+.mp-basket,
+.mp-slot-inner,
+.auth-panel,
+#inspiration,
+#page3 .pulse-companies{
+
+  background:#FFFFFF !important;
+
+}
+
+#page3 .pulse-related{
+
+  background:var(--nw-secondary) !important;
+
+}
+
+
+/* 05 · WHITE SCROLLING MARKET TICKER */
+
+#st-ticker{
+
+  background:#FFFFFF !important;
+  color:var(--ink) !important;
+
+  border-bottom:1px solid var(--line) !important;
+
+}
+
+.st-ticker-head,
+.st-ticker-name,
+.st-ticker-meta{
+
+  color:var(--muted) !important;
+
+}
+
+.st-ticker-nav{
+
+  color:var(--ink) !important;
+
+}
+
+.st-ticker-item{
+
+  border-right-color:#DCE2E9 !important;
+
+}
+
+.st-ticker .positive{
+
+  color:var(--green) !important;
+
+}
+
+.st-ticker .negative{
+
+  color:var(--red) !important;
+
+}
+
+.st-ticker-dot{
+
+  background:var(--green) !important;
+
+}
+
+
+/* 06 · GLOBAL NAVY BOTTOM NAVIGATION */
+
+.nav,
+#nav{
+
+  background:var(--nw-navy) !important;
+  border-top-color:var(--nw-navy) !important;
+
+}
+
+#nav button{
+
+  background:transparent !important;
+  color:var(--nw-nav-text) !important;
+
+}
+
+#nav button svg,
+#nav button span[data-lang]{
+
+  color:var(--nw-nav-text) !important;
+
+}
+
+#nav button.active{
+
+  background:var(--blue) !important;
+  color:#FFFFFF !important;
+  border-radius:0 !important;
+
+}
+
+#nav button.active svg,
+#nav button.active span[data-lang]{
+
+  color:#FFFFFF !important;
+
+}
+
+
+/* 07 · INTRO PAGE NAVIGATION LINKS */
+
+.sm-clock-alternatives{
+
+  background:var(--nw-navy) !important;
+
+  border-top:0 !important;
+  padding-top:0 !important;
+
+}
+
+.sm-clock-alternatives button{
+
+  background:transparent !important;
+  color:#FFFFFF !important;
+
+  padding:16px 4px !important;
+
+  border-radius:0 !important;
+
+}
+
+.sm-clock-alternatives button + button{
+
+  border-left:1px solid #526579 !important;
+
+}
+
+
+/* 08 · STRUCTURAL ROW SEPARATORS */
+
+.holding,
+.mp-slot,
+.pulse-row{
+
+  border-bottom-color:#E5E9EE;
+
+}
+
+/* =====================================================
+   ENTRANCE · LIVE MARKET INITIALIZATION
+===================================================== */
+
+.sm-clock-live{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:5px;
+
+  min-height:18px;
+  margin:5px 0 8px;
+
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:.04em;
+
+  color:#62758B;
+
+}
+
+.sm-clock-live-dot{
+
+  width:6px;
+  height:6px;
+
+  flex-shrink:0;
+
+  border-radius:50%;
+  background:#A84B43;
+
+}
+
+.sm-clock-live-dots{
+
+  display:inline-flex;
+  gap:1px;
+  margin-left:-4px;
+
+}
+
+.sm-clock-live-dots i{
+
+  font-style:normal;
+  animation:smLiveDots 1.2s infinite;
+
+}
+
+.sm-clock-live-dots i:nth-child(2){
+  animation-delay:.2s;
+}
+
+.sm-clock-live-dots i:nth-child(3){
+  animation-delay:.4s;
+}
+
+@keyframes smLiveDots{
+
+  0%,80%,100%{opacity:.2}
+  40%{opacity:1}
+
+}
+
+
+/* LIVE DATA ACCEPTED */
+
+.sm-clock-live.is-ready{
+
+  color:#47855C;
+
+}
+
+.sm-clock-live.is-ready .sm-clock-live-dot{
+
+  background:#47855C;
+
+}
+
+
+/* STOP ANIMATION */
+
+.sm-clock-live:not(.is-loading)
+.sm-clock-live-dots{
+
+  visibility:hidden;
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .sm-clock-live-dots i{
+    animation:none;
+  }
+
+}
+
+/* =====================================================
+   ENTRANCE · LIVE DATA STATUS
+===================================================== */
+
+.sm-clock-status{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:5px;
+
+  min-height:18px;
+  margin:5px 0 8px;
+
+  font-size:10px;
+  color:#62758B;
+
+}
+
+.sm-clock-status #loading{
+
+  font-size:10px;
+  color:inherit;
+
+}
+
+.sm-live-dot{
+
+  width:6px;
+  height:6px;
+
+  flex-shrink:0;
+
+  border-radius:50%;
+  background:#A84B43;
+
+}
+
+.sm-live-dots{
+
+  display:inline-flex;
+  gap:1px;
+
+}
+
+.sm-live-dots i{
+
+  font-style:normal;
+  animation:smLiveCinema 1.2s infinite;
+
+}
+
+.sm-live-dots i:nth-child(2){
+  animation-delay:.2s;
+}
+
+.sm-live-dots i:nth-child(3){
+  animation-delay:.4s;
+}
+
+@keyframes smLiveCinema{
+
+  0%,80%,100%{opacity:.2}
+  40%{opacity:1}
+
+}
+
+
+/* DATA ACCEPTED */
+
+.sm-clock-status.is-ready{
+
+  color:#47855C;
+
+}
+
+.sm-clock-status.is-ready .sm-live-dot{
+
+  background:#47855C;
+
+}
+
+.sm-clock-status.is-ready .sm-live-dots,
+.sm-clock-status.is-error .sm-live-dots{
+
+  display:none;
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .sm-live-dots i{
+    animation:none;
+  }
+
+}
 
 </style>
 
@@ -5879,7 +6274,35 @@ body {
 
     <!-- PSYCHOLOGICAL CLOCK -->
 
-<!-- ==================================================
+<!-- LIVE MARKET INITIALIZATION -->
+<!-- LIVE DATA INITIALIZATION STATUS -->
+
+<div class="sm-clock-status" role="status">
+
+  <span
+    id="sm-live-dot"
+    class="sm-live-dot"
+    aria-hidden="true"
+  ></span>
+
+  <small id="loading" data-lang="loading">
+    Loading market data…
+  </small>
+
+  <span class="sm-live-dots" aria-hidden="true">
+    <i>.</i><i>.</i><i>.</i>
+  </span>
+
+  <button
+    type="button"
+    id="retry"
+    hidden
+    data-lang="retry"
+  >
+    Retry
+  </button>
+
+</div><!-- ==================================================
      DUAL WHEEL INSTRUMENT
 =================================================== -->
 
@@ -5907,7 +6330,7 @@ body {
         id="sm-market-return-value"
         class="sm-market-return-value"
       >
-        —
+        7,25 %
       </div>
 
       <div
@@ -5947,7 +6370,7 @@ body {
         id="sm-clock-return-value"
         class="sm-clock-return-value"
       >
-        —
+        7,25 %
       </div>
 
       <div
@@ -8746,6 +9169,8 @@ authExpiry: "Your code is valid for 10 minutes.",
 /* MEMBER ACCOUNT */
 
 authMemberTitle: "Welcome, member",
+loading: "Loading LIVE data",
+clockLiveReady: "Market data loaded",
 
 authMemberSub: "Your membership is active.",
 ltEmailPlaceholder: "Your email address",
@@ -8888,6 +9313,8 @@ authMember: "Medlem",
 authAccount: "Min konto",
 
 authAccountKicker: "DIN PERSONLIGE KONTO",
+loading: "Henter LIVE data",
+clockLiveReady: "Markedsdata indlæst",
 
 authClose: "Luk",
 
@@ -17100,7 +17527,45 @@ function renderAuthPanel(){
 
 }
 
+function setClockLiveStatus(status){
 
+  const el = document.getElementById("sm-clock-live");
+
+  const text = document.getElementById("sm-clock-live-text");
+
+  if(!el || !text) return;
+
+  const isDA = document.documentElement.lang === "da";
+
+  const labels = {
+
+    loading: isDA
+      ? "Henter LIVE data"
+      : "Loading LIVE data",
+
+    ready: isDA
+      ? "LIVE markedsdata"
+      : "LIVE market data",
+
+    error: isDA
+      ? "LIVE data ikke tilgængelige"
+      : "LIVE data unavailable"
+
+  };
+
+  if(!Object.hasOwn(labels,status)) return;
+
+  el.classList.remove(
+    "is-loading",
+    "is-ready",
+    "is-error"
+  );
+
+  el.classList.add("is-" + status);
+
+  text.textContent = labels[status];
+
+}
 /* =====================================================
    ACCOUNT PANEL · OPEN / CLOSE
 ===================================================== */
@@ -19366,13 +19831,23 @@ async function init(){
   };
 
 
-  applyLang();
+applyLang();
 
-  $("retry").hidden = true;
+$("retry").hidden = true;
 
-  $("loading").hidden = false;
+$("loading").hidden = false;
 
-  $("loading").textContent = t("loading");
+$("loading").textContent = t("loading");
+
+const clockStatus =
+  document.querySelector(".sm-clock-status");
+
+clockStatus?.classList.remove(
+  "is-ready",
+  "is-error"
+);
+
+clockStatus?.classList.add("is-loading");
 
 
   /* =================================================
@@ -19555,13 +20030,22 @@ async function init(){
     renderMarketStatus();
 
 
-    /* ===============================================
-       DATA INITIALIZATION COMPLETE
-    =============================================== */
+/* ===============================================
+   DATA INITIALIZATION COMPLETE
+=============================================== */
 
-    $("loading").hidden = true;
+$("loading").hidden = false;
 
-    $("retry").hidden = true;
+$("loading").textContent = t("clockLiveReady");
+
+$("retry").hidden = true;
+
+clockStatus?.classList.remove(
+  "is-loading",
+  "is-error"
+);
+
+clockStatus?.classList.add("is-ready");
 
 
     /* ===============================================
@@ -19649,12 +20133,18 @@ async function init(){
 
     $("splash").hidden = false;
 
-    $("loading").hidden = false;
+$("loading").hidden = false;
 
-    $("loading").textContent = e.message;
+$("loading").textContent = e.message;
 
-    $("retry").hidden = false;
+$("retry").hidden = false;
 
+clockStatus?.classList.remove(
+  "is-loading",
+  "is-ready"
+);
+
+clockStatus?.classList.add("is-error");
     gateIds.forEach(id => {
 
       $(id).disabled = true;
