@@ -6445,6 +6445,166 @@ button[id^="target-activate-"] {
   color: #25364B !important;
 }
 
+/* =====================================================
+   MARKET PULSE · HORIZON & SECTION TITLES
+===================================================== */
+
+#page3 .pulse-horizons {
+
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 12px;
+  width:100%;
+
+}
+
+#page3 .pulse-horizons button {
+
+  min-width:0;
+  height:30px;
+  min-height:30px;
+  padding:4px 2px;
+  background:#F0F4F8;
+  color:#25364B;
+  border:1px solid #D6E2F0;
+  border-radius:0;
+  font-size:11px;
+  font-weight:400;
+  cursor:pointer;
+
+}
+
+#page3 .pulse-horizons button.active {
+
+  background:#25364B;
+  color:#FFFFFF;
+  border-color:#25364B;
+
+}
+
+#page3 .pulse-horizons button:disabled {
+
+  opacity:0.35;
+  cursor:default;
+
+}
+
+
+/* SECTION TITLE */
+
+#page3 .pulse-section-title {
+
+  background:transparent;
+  border:none;
+  color:#4E79BD;
+  text-align:center;
+  font-size:16px;
+  font-weight:400;
+  padding:8px 0;
+  margin:0 0 8px;
+
+}
+
+#page3 #companies + .pulse-section-title {
+
+  margin-top:24px;
+
+}
+
+
+/* PORTFOLIO RANKING SELECTORS */
+
+#page3 [data-pulse-model-side] {
+
+  background:#F0F4F8;
+  color:#25364B;
+  border:1px solid #D6E2F0;
+  border-radius:0;
+
+}
+
+#page3 [data-pulse-model-side="up"].active {
+
+  background:#527B65;
+  color:#FFFFFF;
+  border-color:#527B65;
+
+}
+
+#page3 [data-pulse-model-side="down"].active {
+
+  background:#A47868;
+  color:#FFFFFF;
+  border-color:#A47868;
+
+}
+
+
+/* INDEPENDENT RANKING COLOURS */
+
+#page3:has([data-pulse-side="up"].active)
+#companies .pulse-company-head,
+
+#page3:has([data-pulse-model-side="up"].active)
+#pulse-models .pulse-company-head {
+
+  background:#E8EFEB;
+  border-color:#CFDCD3;
+
+}
+
+#page3:has([data-pulse-side="down"].active)
+#companies .pulse-company-head,
+
+#page3:has([data-pulse-model-side="down"].active)
+#pulse-models .pulse-company-head {
+
+  background:#F2E5E0;
+  border-color:#E1CEC6;
+
+}
+
+
+/* EXPANDED ROWS */
+
+#page3 #companies
+.pulse-company-head[aria-expanded="true"],
+
+#page3 #pulse-models
+.pulse-company-head[aria-expanded="true"] {
+
+  background:#D6E2F0 !important;
+  border-color:#BACCE0 !important;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  #page3 .pulse-company-head .grow {
+
+    min-width:0;
+
+  }
+
+  #page3 .pulse-company-name {
+
+    white-space:normal;
+    overflow-wrap:break-word;
+
+  }
+
+  #page3 .pulse-company-return {
+
+    white-space:nowrap;
+
+  }
+
+}
+
 </style>
 
 
@@ -7860,10 +8020,6 @@ button[id^="target-activate-"] {
 
   <!-- COMPANIES -->
 
-  <div class="pulse-section-title"
-       data-lang="pulseCompanies">
-    Companies
-  </div>
 
 
   <!-- COMPANY FILTERS -->
@@ -11089,7 +11245,207 @@ function getMRTargetDistance(journey){
 
 }
 
+/* =====================================================
+   MARKET PULSE · RANKED MODEL PORTFOLIOS
+===================================================== */
 
+function renderPulseModels(){
+
+  const da = LANG === "da";
+
+  const container = $("pulse-models");
+
+  if(!container) return;
+
+
+  /* -------------------------------------------------
+     VALID PERIOD RETURNS · EUR
+  ------------------------------------------------- */
+
+  const horizon =
+    UI.pulseHorizon || "today";
+
+  const direction =
+    UI.pulsePortfolioSide === "down" ? 1 : -1;
+
+
+  const list = SM_STATE.portfolios
+
+    .map(p => {
+
+      const history = getNAVHistory(
+        "model",
+        p.modelNo,
+        true
+      );
+
+      return {
+
+        ...p,
+
+        periodRet: periodReturn(
+          history,
+          horizon,
+          "navEUR"
+        )
+
+      };
+
+    })
+
+    .filter(p =>
+      Number.isFinite(p.periodRet)
+    )
+
+    .sort((a,b) =>
+
+      direction * (
+        a.periodRet - b.periodRet
+      )
+
+      ||
+
+      Number(a.modelNo) -
+      Number(b.modelNo)
+
+    )
+
+    .slice(0,10);
+
+
+  /* -------------------------------------------------
+     EMPTY STATE
+  ------------------------------------------------- */
+
+  if(!list.length){
+
+    container.innerHTML =
+      `<p class="muted">${esc(t("noData"))}</p>`;
+
+    return;
+
+  }
+
+
+  /* -------------------------------------------------
+     RENDER MODEL PORTFOLIOS
+  ------------------------------------------------- */
+
+  container.innerHTML = list.map((p,i) => {
+
+    const modelNo =
+      Number(p.modelNo);
+
+    const modelName =
+      modelNo < 14
+        ? (getSTModelName(modelNo) || name(p))
+        : name(p);
+
+    const open =
+      UI.pulsePortfolio === modelNo;
+
+    const rank =
+      String(i + 1).padStart(2,"0");
+
+
+    return `
+
+      <div class="pulse-company">
+
+        <button
+
+          type="button"
+
+          class="pulse-company-head"
+
+          data-pulse-model="${modelNo}"
+
+          aria-expanded="${open}"
+
+        >
+
+          <span class="pulse-rank">
+
+            ${rank}
+
+          </span>
+
+
+          <span class="grow">
+
+            <span class="pulse-company-name">
+
+              ${esc(modelName)}
+
+            </span>
+
+          </span>
+
+
+          <span class="pulse-company-return ${cls(p.periodRet)}">
+
+            ${pct(p.periodRet)}
+
+          </span>
+
+
+          <span>
+
+            ${open ? "⌃" : "⌄"}
+
+          </span>
+
+        </button>
+
+
+        ${open
+
+          ? `
+
+            <div class="pulse-related">
+
+              <div class="kicker">
+
+                ${da
+                  ? "PORTEFØLJENS VIRKSOMHEDER"
+                  : "PORTFOLIO COMPANIES"}
+
+              </div>
+
+
+              ${p.arrayHoldings.map(h => `
+
+                <div class="pulse-model-link">
+
+                  <span>
+
+                    ${esc(
+                      h.instrumentName ||
+                      h.tickerExchange ||
+                      ""
+                    )}
+
+                  </span>
+
+                </div>
+
+              `).join("")}
+
+            </div>
+
+          `
+
+          : ""
+
+        }
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
 function getMRSourceLabel(journey){
 
   switch(journey.source){
