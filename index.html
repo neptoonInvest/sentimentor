@@ -10041,7 +10041,127 @@ function applyLang(){
 
 
 
-function periodReturn(h,period){if(!h.length)return null;const last=h.at(-1);if(period==='today')return last.retDailyAdjClose_EUR;const cutoff=new Date(last.date+'T00:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-(period==='week'?7:30));const key=cutoff.toISOString().slice(0,10);const first=h.findLast(r=>r.date<=key);return first?last.navEUR/first.navEUR-1:null;}
+/* =====================================================
+   COMMON PERIOD RETURN ENGINE
+   INSTRUMENTS · LOCAL
+   MODELS / BENCHMARK · EUR
+===================================================== */
+
+function periodReturn(h, period, navField = "navEUR"){
+
+  if(!h?.length) return null;
+
+  const last = h.at(-1);
+
+  if(last.valuationAvailable === false) return null;
+
+
+  /* DAILY RETURN */
+
+  if(period === "today"){
+
+    const dailyField =
+      navField === "navLocal"
+        ? "retDailyAdjClose_Local"
+        : "retDailyAdjClose_EUR";
+
+    return Number.isFinite(last[dailyField])
+      ? last[dailyField]
+      : null;
+
+  }
+
+
+  /* VALID ENDPOINT */
+
+  if(
+    !Number.isFinite(last[navField]) ||
+    last[navField] <= 0
+  ){
+
+    return null;
+
+  }
+
+
+  /* HORIZON CUTOFF */
+
+  const cutoff =
+    new Date(last.date + "T00:00:00Z");
+
+
+  const months = {
+
+    month: 1,
+    halfyear: 6,
+    year: 12,
+    threeyears: 36
+
+  };
+
+
+  /* LEGACY WEEK SUPPORT */
+
+  if(period === "week"){
+
+    cutoff.setUTCDate(
+      cutoff.getUTCDate() - 7
+    );
+
+  }else if(months[period]){
+
+    const day = cutoff.getUTCDate();
+
+    cutoff.setUTCDate(1);
+
+    cutoff.setUTCMonth(
+      cutoff.getUTCMonth() - months[period]
+    );
+
+    const lastDay = new Date(Date.UTC(
+      cutoff.getUTCFullYear(),
+      cutoff.getUTCMonth() + 1,
+      0
+    )).getUTCDate();
+
+    cutoff.setUTCDate(
+      Math.min(day,lastDay)
+    );
+
+  }else{
+
+    return null;
+
+  }
+
+
+  const key =
+    cutoff.toISOString().slice(0,10);
+
+
+  /* HISTORICAL STARTING NAV */
+
+  const first =
+    h.findLast(r => r.date <= key);
+
+
+  if(
+    !first ||
+    first.valuationAvailable === false ||
+    !Number.isFinite(first[navField]) ||
+    first[navField] <= 0
+  ){
+
+    return null;
+
+  }
+
+
+  /* CUMULATIVE RETURN */
+
+  return last[navField] / first[navField] - 1;
+
+}
 
 
 function holdingHTML(h,extra=''){
