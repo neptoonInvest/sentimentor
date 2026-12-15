@@ -6604,7 +6604,23 @@ button[id^="target-activate-"] {
   }
 
 }
+#page3 #pulse-models .pulse-model-link {
 
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+
+}
+
+#page3 .pulse-holding-weight {
+
+  color:#25364B;
+  font-size:12px;
+  font-weight:400;
+  white-space:nowrap;
+
+}
 </style>
 
 
@@ -11370,16 +11386,22 @@ function renderPulseModels(){
 
           </span>
 
+<span class="grow">
 
-          <span class="grow">
+  <span class="pulse-company-name">
 
-            <span class="pulse-company-name">
+    ${esc(modelName)}
 
-              ${esc(modelName)}
+  </span>
 
-            </span>
+  <small class="pulse-company-ticker">
 
-          </span>
+    ${p.arrayHoldings.length}
+    ${da ? "virksomheder" : "companies"} · EUR
+
+  </small>
+
+</span>
 
 
           <span class="pulse-company-return ${cls(p.periodRet)}">
@@ -11413,23 +11435,31 @@ function renderPulseModels(){
               </div>
 
 
-              ${p.arrayHoldings.map(h => `
+${p.arrayHoldings.map(h => `
 
-                <div class="pulse-model-link">
+  <div class="pulse-model-link">
 
-                  <span>
+    <span>
 
-                    ${esc(
-                      h.instrumentName ||
-                      h.tickerExchange ||
-                      ""
-                    )}
+      ${esc(
+        h.instrumentName ||
+        h.tickerExchange ||
+        ""
+      )}
 
-                  </span>
+    </span>
 
-                </div>
+    <span class="pulse-holding-weight">
 
-              `).join("")}
+      ${Number.isFinite(h.weight)
+        ? pct(h.weight)
+        : "—"}
+
+    </span>
+
+  </div>
+
+`).join("")}
 
             </div>
 
@@ -17054,15 +17084,17 @@ function renderPulse(){
 
   /* TOP / BOTTOM TOGGLE */
 
+   /* -------------------------------------------------
+     MARKET PULSE · HORIZON SELECTOR
+  ------------------------------------------------- */
+
   document
-    .querySelectorAll("[data-pulse-side]")
+    .querySelectorAll("[data-pulse-horizon]")
     .forEach(button => {
 
-      const side =
-        button.dataset.pulseSide;
-
       const active =
-        side === UI.pulseSide;
+        button.dataset.pulseHorizon ===
+        UI.pulseHorizon;
 
       button.classList.toggle(
         "active",
@@ -17074,20 +17106,72 @@ function renderPulse(){
         String(active)
       );
 
-      button.textContent =
-
-        side === "up"
-
-          ? "↑ Top 10"
-
-          : da
-            ? "↓ Bund 10"
-            : "↓ Bottom 10";
-
     });
 
 
+  /* -------------------------------------------------
+     MARKET PULSE · RANKING SELECTORS
+  ------------------------------------------------- */
+
+  const pulseSelectors = [
+
+    {
+      selector: "[data-pulse-side]",
+      key: "pulseSide"
+    },
+
+    {
+      selector: "[data-pulse-model-side]",
+      key: "pulsePortfolioSide"
+    }
+
+  ];
+
+
+  pulseSelectors.forEach(({selector,key}) => {
+
+    document
+      .querySelectorAll(selector)
+      .forEach(button => {
+
+        const side =
+          button.getAttribute(
+            selector.slice(1,-1)
+          );
+
+        const active =
+          side === UI[key];
+
+        button.classList.toggle(
+          "active",
+          active
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+
+        button.textContent =
+
+          side === "up"
+
+            ? "↑ Top 10"
+
+            : da
+              ? "↓ Bund 10"
+              : "↓ Bottom 10";
+
+      });
+
+  });
+
+
+  /* RENDER BOTH RANKINGS */
+
   renderCompanies();
+
+  renderPulseModels();
 
 }
 
