@@ -644,7 +644,7 @@
 
     {
   "modelNo": 14,
-  "modelLabel": "Hyper 01",
+  "modelLabel": "Neptoon Hyper Class A",
   "mood": "hyper",
   "descriptionLong": "High-sensitivity companies driving artificial intelligence and advanced computing.",
   "descriptionLong_da": "Markedsfølsomme virksomheder inden for kunstig intelligens og avanceret computerteknologi.",
@@ -689,7 +689,7 @@
 },
 {
   "modelNo": 15,
-  "modelLabel": "Hyper 02",
+  "modelLabel": "Neptoon Hyper Class B",
   "mood": "hyper",
   "descriptionLong": "High-sensitivity companies pursuing new technological and commercial frontiers.",
   "descriptionLong_da": "Markedsfølsomme virksomheder inden for nye teknologiske og kommercielle områder.",
@@ -734,7 +734,7 @@
 },
 {
   "modelNo": 16,
-  "modelLabel": "Hyper 03",
+  "modelLabel": "Neptoon Hyper Class C",
   "mood": "hyper",
   "descriptionLong": "High-sensitivity companies building the physical infrastructure of the digital economy.",
   "descriptionLong_da": "Markedsfølsomme virksomheder, der bygger den digitale økonomis fysiske infrastruktur.",
@@ -780,7 +780,7 @@
 
 {
   "modelNo": 17,
-  "modelLabel": "Confident 01",
+  "modelLabel": "Neptoon Confident Class A",
   "mood": "confident",
   "descriptionLong": "Leading companies shaping artificial intelligence, enterprise software and digital infrastructure.",
   "descriptionLong_da": "Førende virksomheder inden for kunstig intelligens, virksomhedssoftware og digital infrastruktur.",
@@ -825,7 +825,7 @@
 },
 {
   "modelNo": 18,
-  "modelLabel": "Confident 02",
+  "modelLabel": "Neptoon Confident Class B",
   "mood": "confident",
   "descriptionLong": "Companies powering global electrification, energy production and industrial expansion.",
   "descriptionLong_da": "Virksomheder, der driver global elektrificering, energiproduktion og industriel vækst.",
@@ -870,7 +870,7 @@
 },
 {
   "modelNo": 19,
-  "modelLabel": "Confident 03",
+  "modelLabel": "Neptoon Confident Class C",
   "mood": "confident",
   "descriptionLong": "Companies connecting mobility, electronics, digital commerce and cloud computing.",
   "descriptionLong_da": "Virksomheder, der forbinder mobilitet, elektronik, digital handel og cloudteknologi.",
@@ -916,7 +916,7 @@
 
     {
   "modelNo": 20,
-  "modelLabel": "Cautious 01",
+  "modelLabel": "Neptoon Cautious Class A",
   "mood": "cautious",
   "descriptionLong": "Established global companies combining digital growth with mature business operations.",
   "descriptionLong_da": "Etablerede globale virksomheder, der kombinerer digital vækst med modne forretningsområder.",
@@ -961,7 +961,7 @@
 },
 {
   "modelNo": 21,
-  "modelLabel": "Cautious 02",
+  "modelLabel": "Neptoon Cautious Class B",
   "mood": "cautious",
   "descriptionLong": "Companies supplying the industrial economy with materials, energy and essential infrastructure.",
   "descriptionLong_da": "Virksomheder, der forsyner industriøkonomien med råvarer, energi og central infrastruktur.",
@@ -1006,7 +1006,7 @@
 },
 {
   "modelNo": 22,
-  "modelLabel": "Cautious 03",
+  "modelLabel": "Neptoon Cautious Class C",
   "mood": "cautious",
   "descriptionLong": "Companies operating across cybersecurity, enterprise software, capital markets and digital commerce.",
   "descriptionLong_da": "Virksomheder inden for cybersikkerhed, virksomhedssoftware, kapitalmarkeder og digital handel.",
@@ -1052,7 +1052,7 @@
 
     {
   "modelNo": 23,
-  "modelLabel": "Afraid 01",
+  "modelLabel": "Neptoon Afraid Class A",
   "mood": "afraid",
   "descriptionLong": "Established companies supplying the essential products households use every day.",
   "descriptionLong_da": "Etablerede virksomheder, der leverer de nødvendige produkter, som husholdninger bruger hver dag.",
@@ -1097,7 +1097,7 @@
 },
 {
   "modelNo": 24,
-  "modelLabel": "Afraid 02",
+  "modelLabel": "Neptoon Afraid Class B",
   "mood": "afraid",
   "descriptionLong": "Recognizable global brands built around recurring everyday consumption.",
   "descriptionLong_da": "Velkendte globale brands med forretninger baseret på hverdagens tilbagevendende forbrug.",
@@ -1142,7 +1142,7 @@
 },
 {
   "modelNo": 25,
-  "modelLabel": "Afraid 03",
+  "modelLabel": "Neptoon Afraid Class C",
   "mood": "afraid",
   "descriptionLong": "Companies providing essential electricity, communications and waste management services.",
   "descriptionLong_da": "Virksomheder, der leverer nødvendige tjenester inden for elektricitet, kommunikation og affaldshåndtering.",
