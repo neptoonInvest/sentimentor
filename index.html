@@ -6843,6 +6843,125 @@ button[id^="target-activate-"] {
   }
 }
 
+/* MY ROOM · ALIGN SAVE TARGET BUTTON */
+
+button[id^="mr-modify-save-"] {
+  transform:translateY(-10px) !important;
+}
+
+/* MARKET PULSE · LONG INSTRUMENT NAMES */
+
+#page3 .pulse-company-head .grow {
+  min-width:0;
+  overflow:hidden;
+}
+
+#page3 .pulse-company-name {
+  display:block;
+  max-width:100%;
+  white-space:nowrap !important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+#page3 .pulse-company-return {
+  flex-shrink:0;
+  white-space:nowrap;
+}
+
+/* =====================================================
+   MARKET PULSE · INDEPENDENT RANKING COLOURS
+===================================================== */
+
+
+/* -----------------------------------------------------
+   INACTIVE SELECTOR BUTTONS
+----------------------------------------------------- */
+
+#page3 .pulse-filters button[data-pulse-side],
+#page3 .pulse-filters button[data-pulse-model-side] {
+  background:#F0F4F8 !important;
+  color:#25364B !important;
+}
+
+
+/* -----------------------------------------------------
+   ACTIVE TOP 10 SELECTORS
+----------------------------------------------------- */
+
+#page3 .pulse-filters button[data-pulse-side="up"][aria-pressed="true"],
+#page3 .pulse-filters button[data-pulse-model-side="up"][aria-pressed="true"] {
+  background:#527B65 !important;
+  color:#FFFFFF !important;
+  border-color:#527B65 !important;
+}
+
+
+/* -----------------------------------------------------
+   ACTIVE BOTTOM 10 SELECTORS
+----------------------------------------------------- */
+
+#page3 .pulse-filters button[data-pulse-side="down"][aria-pressed="true"],
+#page3 .pulse-filters button[data-pulse-model-side="down"][aria-pressed="true"] {
+  background:#A47868 !important;
+  color:#FFFFFF !important;
+  border-color:#A47868 !important;
+}
+
+
+/* -----------------------------------------------------
+   COMPANIES · TOP 10
+----------------------------------------------------- */
+
+#page3:has([data-pulse-side="up"][aria-pressed="true"])
+#companies .pulse-company-head:not([aria-expanded="true"]) {
+  background:#E8EFEB !important;
+  border-color:#CFDCD3 !important;
+}
+
+
+/* -----------------------------------------------------
+   COMPANIES · BOTTOM 10
+----------------------------------------------------- */
+
+#page3:has([data-pulse-side="down"][aria-pressed="true"])
+#companies .pulse-company-head:not([aria-expanded="true"]) {
+  background:#F2E5E0 !important;
+  border-color:#E1CEC6 !important;
+}
+
+
+/* -----------------------------------------------------
+   MODEL PORTFOLIOS · TOP 10
+----------------------------------------------------- */
+
+#page3:has([data-pulse-model-side="up"][aria-pressed="true"])
+#pulse-models .pulse-company-head:not([aria-expanded="true"]) {
+  background:#E8EFEB !important;
+  border-color:#CFDCD3 !important;
+}
+
+
+/* -----------------------------------------------------
+   MODEL PORTFOLIOS · BOTTOM 10
+----------------------------------------------------- */
+
+#page3:has([data-pulse-model-side="down"][aria-pressed="true"])
+#pulse-models .pulse-company-head:not([aria-expanded="true"]) {
+  background:#F2E5E0 !important;
+  border-color:#E1CEC6 !important;
+}
+
+
+/* -----------------------------------------------------
+   EXPANDED ROWS · NORDIC BLUE
+----------------------------------------------------- */
+
+#page3 #companies .pulse-company-head[aria-expanded="true"],
+#page3 #pulse-models .pulse-company-head[aria-expanded="true"] {
+  background:#D6E2F0 !important;
+  border-color:#BACCE0 !important;
+}
 </style>
 
 
@@ -9818,7 +9937,7 @@ mrSince: "Since",
 mrHitNote: "Your target was reached. Monitoring has stopped.",
 
 mrModify: "Modify target",
-mrClose: "Close journey",
+mrClose: "Close monitoring",
 mrReport: "Portfolio report",
 
 mrLaunch: "Launch another journey",
@@ -9880,6 +9999,8 @@ authVisitor: "Visitor",
 authMember: "Member",
 
 authAccount: "My account",
+
+pulsePortfolios: "System Portfolios History",
 
 authAccountKicker: "YOUR PERSONAL ACCOUNT",
 
@@ -10112,6 +10233,7 @@ authClose: "Luk",
 authJoinTitle: "Bliv medlem",
 
 authJoinSub: "Hold liv i dine markedsidéer. Følg dine porteføljer og få besked, når dine kursmål nås.",
+pulsePortfolios: "Systemporteføljer -  historik",
 
 authEmailLabel: "E-mailadresse",
 mpReportTitle: "Start din rejse",
@@ -10262,7 +10384,7 @@ authVerified: "Din e-mailadresse er bekræftet.",
 
 /* MY ROOM */
 
-myRoom: "Mit Rum",
+myRoom: "MitRum",
 
 mrKicker: "DIT PERSONLIGE RUM",
 mrTitle: "MitRum",
@@ -10270,7 +10392,7 @@ mrSub: "Dine markedsideer i bevægelse.",
 
 mrJourneys: "Rejser",
 mrJourney: "Rejse",
-mrJourneyTitle: "Mine rejser",
+mrJourneyTitle: "Mine porteføljemål",
 
 mrMonitoring: "Overvåges",
 mrReached: "Nået",
@@ -10294,7 +10416,7 @@ mrSince: "Siden",
 mrHitNote: "Dit mål er nået. Overvågningen er stoppet.",
 
 mrModify: "Ændr mål",
-mrClose: "Afslut rejse",
+mrClose: "Luk overvågning",
 mrReport: "Porteføljerapport",
 
 clockQuestion: "Hvordan ser du aktiemarkedet?",
@@ -14271,14 +14393,14 @@ ${esc(
 
               <h3>
                 ${LANG === "da"
-                  ? "Vil du afslutte denne rejse?"
-                  : "Close this journey?"}
+                  ? "Vil du afslutte overvågning?"
+                  : "Close this monitor?"}
               </h3>
 
               <p class="muted">
                 ${LANG === "da"
-                  ? "Rejsen slettes permanent, og du får plads til en ny rejse."
-                  : "The journey will be permanently deleted, freeing a slot for a new journey."}
+                  ? "Overvågning slettes permanent, og du får plads til en nyt mål ."
+                  : "This portfolio monitor will be permanently deleted, freeing a slot for a new."}
               </p>
 
               <div class="mr-close-buttons">
@@ -17341,442 +17463,7 @@ function bindHowItWorks(){
   console.log("HOW IT WORKS · Controller ready");
 
 }
-
-function renderPulse(){
-
-  const da = LANG === "da";
-
-  UI.pulseSide ??= "up";
-
-
-  /* MARKET DATA TIMESTAMP */
-
-  const updatedAt =
-    SM_STATE.marketPulse?.updatedAt;
-
-  const date =
-    updatedAt ? new Date(updatedAt) : null;
-
-  $("pulse-date").textContent =
-
-    date && Number.isFinite(date.getTime())
-
-      ? date.toLocaleString(
-          da ? "da-DK" : "en-GB",
-          {
-            day:"2-digit",
-            month:"2-digit",
-            hour:"2-digit",
-            minute:"2-digit",
-            hour12:false,
-            timeZone:"Europe/Copenhagen"
-          }
-        )
-
-      : "—";
-
-
-  /* PAGE TITLE */
-
-  const title =
-    document.querySelector(
-      "#page3 .pulse-compact-header h1"
-    );
-
-  if(title){
-
-    title.removeAttribute("data-lang");
-
-    title.textContent =
-      da ? "Markedspuls" : "Market Pulse";
-
-  }
-
-
-  /* TOP / BOTTOM TOGGLE */
-
-   /* -------------------------------------------------
-     MARKET PULSE · HORIZON SELECTOR
-  ------------------------------------------------- */
-
-  document
-    .querySelectorAll("[data-pulse-horizon]")
-    .forEach(button => {
-
-      const active =
-        button.dataset.pulseHorizon ===
-        UI.pulseHorizon;
-
-      button.classList.toggle(
-        "active",
-        active
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-    });
-
-
-  /* -------------------------------------------------
-     MARKET PULSE · RANKING SELECTORS
-  ------------------------------------------------- */
-
-  const pulseSelectors = [
-
-    {
-      selector: "[data-pulse-side]",
-      key: "pulseSide"
-    },
-
-    {
-      selector: "[data-pulse-model-side]",
-      key: "pulsePortfolioSide"
-    }
-
-  ];
-
-
-  pulseSelectors.forEach(({selector,key}) => {
-
-    document
-      .querySelectorAll(selector)
-      .forEach(button => {
-
-        const side =
-          button.getAttribute(
-            selector.slice(1,-1)
-          );
-
-        const active =
-          side === UI[key];
-
-        button.classList.toggle(
-          "active",
-          active
-        );
-
-        button.setAttribute(
-          "aria-pressed",
-          String(active)
-        );
-
-        button.textContent =
-
-          side === "up"
-
-            ? "↑ Top 10"
-
-            : da
-              ? "↓ Bund 10"
-              : "↓ Bottom 10";
-
-      });
-
-  });
-
-
-  /* RENDER BOTH RANKINGS */
-
-  renderCompanies();
-
-  renderPulseModels();
-
-}
-
-
-/* =====================================================
-   MARKET PULSE · RANKED INSTRUMENTS
-===================================================== */
-
-function renderCompanies(){
-
-  const da = LANG === "da";
-
-  const container = $("companies");
-
-  if(!container) return;
-
-
-  /* -------------------------------------------------
-     STATIC MODEL UNIVERSE
-  ------------------------------------------------- */
-
-  const map = new Map();
-
-  SM_STATE.portfolios.forEach(p => {
-
-    p.arrayHoldings.forEach(h => {
-
-      if(h.tickerExchange){
-
-        map.set(h.tickerExchange,h);
-
-      }
-
-    });
-
-  });
-
-
-  /* -------------------------------------------------
-     VALID DAILY MARKET RETURNS
-  ------------------------------------------------- */
-
-    /* -------------------------------------------------
-     VALID PERIOD MARKET RETURNS · LOCAL CURRENCY
-  ------------------------------------------------- */
-
-  const horizon =
-    UI.pulseHorizon || "today";
-
-  const rows = [...map.values()]
-
-    .map(h => {
-
-      const history = getNAVHistory(
-        "instrument",
-        h.tickerExchange,
-        true
-      );
-
-      const periodRet = periodReturn(
-        history,
-        horizon,
-        "navLocal"
-      );
-
-      return {
-
-        ...h,
-
-        periodRet
-
-      };
-
-    })
-
-    .filter(h =>
-
-      Number.isFinite(h.periodRet)
-
-    );
-
-  /* -------------------------------------------------
-     TOP / BOTTOM 10
-  ------------------------------------------------- */
-
-   /* -------------------------------------------------
-     TOP / BOTTOM 10
-  ------------------------------------------------- */
-
-  const direction =
-    UI.pulseSide === "down" ? 1 : -1;
-
-  const list = rows
-
-    .sort((a,b) =>
-
-      direction * (
-        a.periodRet - b.periodRet
-      )
-
-      ||
-
-      a.tickerExchange.localeCompare(
-        b.tickerExchange
-      )
-
-    )
-
-    .slice(0,10);
-
-  /* -------------------------------------------------
-     EMPTY STATE
-  ------------------------------------------------- */
-
-  if(!list.length){
-
-    container.innerHTML =
-      `<p class="muted">${esc(t("noData"))}</p>`;
-
-    return;
-
-  }
-
-
-  /* -------------------------------------------------
-     RENDER INSTRUMENTS
-  ------------------------------------------------- */
-
-  container.innerHTML = list.map((h,i) => {
-
-    const ticker =
-      h.tickerExchange;
-
-    const periodRet =
-      h.periodRet;
-
-    const open =
-      UI.company === ticker;
-
-    const rank =
-      String(i + 1).padStart(2,"0");
-
-
-    /* RELATED STATIC MODELS */
-
-    const related = SM_STATE.portfolios
-
-      .filter(p =>
-
-        p.arrayHoldings.some(v =>
-
-          v.tickerExchange === ticker
-
-        )
-
-      )
-
-      .sort((a,b) =>
-
-        Number(a.modelNo) -
-        Number(b.modelNo)
-
-      );
-
-
-    return `
-
-      <div class="pulse-company">
-
-
-        <!-- INSTRUMENT HEADER -->
-
-        <button
-
-          type="button"
-
-          class="pulse-company-head"
-
-          data-company="${esc(ticker)}"
-
-          aria-expanded="${open}"
-
-        >
-
-          <span class="pulse-rank">
-
-            ${rank}
-
-          </span>
-
-
-          <span class="grow">
-
-            <span class="pulse-company-name">
-
-              ${esc(h.instrumentName || ticker)}
-
-            </span>
-
-            <small class="pulse-company-ticker">
-
-              ${esc(ticker)}
-
-            </small>
-
-          </span>
-
-
-          <span class="pulse-company-return ${cls(periodRet)}">
-
-            ${pct(periodRet)}
-
-          </span>
-
-
-          <span>
-
-            ${open ? "⌃" : "⌄"}
-
-          </span>
-
-        </button>
-
-
-        <!-- RELATED MODELS -->
-
-        ${open
-
-          ? `
-
-            <div class="pulse-related">
-
-              <div class="kicker">
-
-                ${da
-
-                  ? "INDGÅR I FØLGENDE MODELLER"
-
-                  : "INCLUDED IN THE FOLLOWING MODELS"}
-
-              </div>
-
-
-              ${related.map(p => `
-
-                <button
-
-                  type="button"
-
-                  class="pulse-model-link"
-
-                  data-jump="${Number(p.modelNo)}"
-
-                >
-
-                  <span>
-
-                    ${esc(
-
-                      Number(p.modelNo) < 14
-
-                        ? (
-                            getSTModelName(p.modelNo)
-                            || name(p)
-                          )
-
-                        : name(p)
-
-                    )}
-
-                  </span>
-
-                  <span>›</span>
-
-                </button>
-
-              `).join("")}
-
-            </div>
-
-          `
-
-          : ""
-
-        }
-
-      </div>
-
-    `;
-
-  }).join("");
-
-}
-
+	
 
 function render(){
 
