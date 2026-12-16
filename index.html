@@ -7289,6 +7289,62 @@ button[id^="target-activate-"] {
   font-size:11px !important;
   font-weight:400 !important;
 }
+
+/* =====================================================
+   NAV TARGET · ACTIVATION STATUS
+===================================================== */
+
+[id^="target-status-"]:not([hidden]) {
+  background:#F5F1E9 !important;
+  border-left:3px solid #4E79BD;
+  color:#25364B !important;
+  padding:10px 12px !important;
+  margin-top:8px !important;
+  font-size:11px !important;
+  line-height:1.5 !important;
+}
+
+
+/* =====================================================
+   MONITORING · ACTIVATION BUTTONS
+===================================================== */
+
+button[id^="target-activate-"],
+#mp-send {
+  height:30px !important;
+  min-height:30px !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  font-size:11px !important;
+  font-weight:400 !important;
+}
+
+
+/* =====================================================
+   MONITORING · ACTIVATION STATUS
+===================================================== */
+
+[id^="target-status-"]:not([hidden]),
+#mp-activation-status:not([hidden]) {
+  background:#F5F1E9 !important;
+  border-left:3px solid #4E79BD;
+  color:#25364B !important;
+  padding:10px 12px !important;
+  margin-top:8px !important;
+  font-size:11px !important;
+  line-height:1.5 !important;
+}
+
+
+/* =====================================================
+   GLOBAL HEADER · MEMBERSHIP DISABLED ON ENTRANCE
+===================================================== */
+
+#member-button:disabled {
+  opacity:0.4 !important;
+  cursor:default !important;
+  pointer-events:none !important;
+}
 </style>
 
 
@@ -7527,6 +7583,7 @@ button[id^="target-activate-"] {
           class="member-button"
           aria-label="My account"
           data-lang-aria-label="authAccount"
+  disabled
         >
 
           <svg
@@ -9143,20 +9200,6 @@ button[id^="target-activate-"] {
 
   <!-- EMAIL INFORMATION -->
 
-  <p
-    class="notice center"
-    data-lang="mpEmailConfirmation"
-  >
-    You will receive a confirmation by email.
-  </p>
-
-
-  <p
-    class="notice center"
-    data-lang="mpFree"
-  >
-    Free. No investment obligation.
-  </p>
 
 </div>
 
@@ -17267,13 +17310,23 @@ function bindTarget(id, h, b = [], context = null){
       if(submitting || JOURNEY_ACTIVATION.loading) return;
 
 
-      if(!isMember()){
+if(!isMember()){
 
-        openAuthPanel();
+  showStatus(
 
-        return;
+    LANG === "da"
 
-      }
+      ? "Overvågning kræver en gratis konto. Log ind eller opret dig som medlem øverst på siden."
+
+      : "Monitoring requires a free account. Log in or sign up at the top of the page."
+
+  );
+
+  openAuthPanel();
+
+  return;
+
+}
 
 
       const targetNAV =
@@ -18612,6 +18665,14 @@ function go(page){
 
 
   UI.page = page;
+
+const memberButton = $("member-button");
+
+if(memberButton){
+
+  memberButton.disabled = (page === 0);
+
+}
 
   render();
 
@@ -20833,7 +20894,21 @@ if(nameInput && !nameInput.value.trim()){
 
   }
 
-  slider.oninput = update;
+slider.oninput = () => {
+
+  const status = $("mp-activation-status");
+
+  if(status){
+
+    status.replaceChildren();
+
+    status.hidden = true;
+
+  }
+
+  update();
+
+};
 
 
   /* ---------------------------------------------------
@@ -20850,15 +20925,19 @@ if(nameInput && !nameInput.value.trim()){
 
 if(!isMember()){
 
-  showStatus(
+  const status = $("mp-activation-status");
 
-    LANG === "da"
+  if(status){
+
+    status.textContent = LANG === "da"
 
       ? "Overvågning kræver en gratis konto. Log ind eller opret dig som medlem øverst på siden."
 
-      : "Monitoring requires a free account. Log in or sign up at the top of the page."
+      : "Monitoring requires a free account. Log in or sign up at the top of the page.";
 
-  );
+    status.hidden = false;
+
+  }
 
   openAuthPanel();
 
@@ -21136,7 +21215,14 @@ function renderClockAllocation(modelNo){
 
   `;
 
-}/* =====================================================
+}
+
+
+
+
+
+
+/* =====================================================
    MY PORTFOLIO · EVENT BINDINGS
 ===================================================== */
 document.addEventListener('click',e=>{
