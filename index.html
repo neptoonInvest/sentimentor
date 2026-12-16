@@ -7239,6 +7239,42 @@ button.mr-close-confirm-button {
   padding:6px 12px 10px !important;
 }
 
+/* =====================================================
+   WELCOME ROOM · HISTORICAL CHART HEIGHT
+===================================================== */
+
+#page1 canvas[id^="chart-"] {
+  height:225px !important;
+}
+
+/* =====================================================
+   INSPIRATION · CHART HEIGHT & TYPOGRAPHY
+===================================================== */
+
+
+/* CHART HEIGHT */
+
+#page2 canvas[id^="chart-"] {
+  height:225px !important;
+}
+
+
+/* NAV READOUT */
+
+#page2 .chart-readout,
+#page2 .chart-readout span {
+  font-size:10px !important;
+  line-height:1.3 !important;
+}
+
+
+/* CHART FOOTNOTES & BENCHMARK */
+
+#page2 canvas + .row small,
+#page2 canvas + .row + small {
+  font-size:10px !important;
+  line-height:1.3 !important;
+}
 </style>
 
 
@@ -10305,7 +10341,7 @@ mrModify: "Modify target",
 mrClose: "Close monitoring",
 mrReport: "Portfolio report",
 
-mrLaunch: "Launch another journey",
+mrLaunch: "Launch another Target",
 
 mrEmptyTitle: "Your next target starts here.",
 
@@ -10793,7 +10829,7 @@ clockPessimistic: "LAV RISIKO",
 clockOptimistic: "HØJ RISIKO",
 clockMyPort: "MinPortefølje",
 
-mrLaunch: "Start en ny rejse",
+mrLaunch: "Start et nyt kursmål op",
 
 mrEmptyTitle: "Tilføj porteføljer til overvågning.",
 
