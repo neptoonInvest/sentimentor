@@ -6962,6 +6962,77 @@ button[id^="mr-modify-save-"] {
   background:#D6E2F0 !important;
   border-color:#BACCE0 !important;
 }
+
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · ALLOCATION TABLE & ACTION
+===================================================== */
+
+
+/* COLUMN HEADINGS · COMPANY / WEIGHT */
+
+.sm-clock-column-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 8px;
+  background:#F0F4F8;
+  color:#526D8D;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.8px;
+}
+
+
+/* ALLOW FULL HOLDINGS TABLE HEIGHT */
+
+#sm-clock-allocation {
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+
+#sm-clock-allocation .sm-clock-holdings {
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+
+
+/* SEE PORTFOLIO · COMPACT BUTTON */
+
+#sm-clock-enter {
+  height:28px !important;
+  min-height:28px !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+
+/* =====================================================
+   GLOBAL HEADER · FIXED & COMPACT
+===================================================== */
+
+header.sm-header {
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  z-index:100 !important;
+
+  background:#D6E2F0 !important;
+
+  padding-top:10px !important;
+  padding-bottom:10px !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+
+body {
+  padding-top:var(--sm-header-height, 70px) !important;
+}
+
+
 </style>
 
 
@@ -11025,6 +11096,441 @@ function getMarketOutlookRange(){
    WHEEL 1 · CURRENT MARKET ASSUMPTION
 ===================================================== */
 
+function renderPulse(){
+
+  const da = LANG === "da";
+
+  UI.pulseSide ??= "up";
+
+
+  /* MARKET DATA TIMESTAMP */
+
+  const updatedAt =
+    SM_STATE.marketPulse?.updatedAt;
+
+  const date =
+    updatedAt ? new Date(updatedAt) : null;
+
+  $("pulse-date").textContent =
+
+    date && Number.isFinite(date.getTime())
+
+      ? date.toLocaleString(
+          da ? "da-DK" : "en-GB",
+          {
+            day:"2-digit",
+            month:"2-digit",
+            hour:"2-digit",
+            minute:"2-digit",
+            hour12:false,
+            timeZone:"Europe/Copenhagen"
+          }
+        )
+
+      : "—";
+
+
+  /* PAGE TITLE */
+
+  const title =
+    document.querySelector(
+      "#page3 .pulse-compact-header h1"
+    );
+
+  if(title){
+
+    title.removeAttribute("data-lang");
+
+    title.textContent =
+      da ? "Markedspuls" : "Market Pulse";
+
+  }
+
+
+  /* TOP / BOTTOM TOGGLE */
+
+   /* -------------------------------------------------
+     MARKET PULSE · HORIZON SELECTOR
+  ------------------------------------------------- */
+
+  document
+    .querySelectorAll("[data-pulse-horizon]")
+    .forEach(button => {
+
+      const active =
+        button.dataset.pulseHorizon ===
+        UI.pulseHorizon;
+
+      button.classList.toggle(
+        "active",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+
+  /* -------------------------------------------------
+     MARKET PULSE · RANKING SELECTORS
+  ------------------------------------------------- */
+
+  const pulseSelectors = [
+
+    {
+      selector: "[data-pulse-side]",
+      key: "pulseSide"
+    },
+
+    {
+      selector: "[data-pulse-model-side]",
+      key: "pulsePortfolioSide"
+    }
+
+  ];
+
+
+  pulseSelectors.forEach(({selector,key}) => {
+
+    document
+      .querySelectorAll(selector)
+      .forEach(button => {
+
+        const side =
+          button.getAttribute(
+            selector.slice(1,-1)
+          );
+
+        const active =
+          side === UI[key];
+
+        button.classList.toggle(
+          "active",
+          active
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+
+        button.textContent =
+
+          side === "up"
+
+            ? "↑ Top 10"
+
+            : da
+              ? "↓ Bund 10"
+              : "↓ Bottom 10";
+
+      });
+
+  });
+
+
+  /* RENDER BOTH RANKINGS */
+
+  renderCompanies();
+
+  renderPulseModels();
+
+}
+
+
+/* =====================================================
+   MARKET PULSE · RANKED INSTRUMENTS
+===================================================== */
+
+function renderCompanies(){
+
+  const da = LANG === "da";
+
+  const container = $("companies");
+
+  if(!container) return;
+
+
+  /* -------------------------------------------------
+     STATIC MODEL UNIVERSE
+  ------------------------------------------------- */
+
+  const map = new Map();
+
+  SM_STATE.portfolios.forEach(p => {
+
+    p.arrayHoldings.forEach(h => {
+
+      if(h.tickerExchange){
+
+        map.set(h.tickerExchange,h);
+
+      }
+
+    });
+
+  });
+
+
+  /* -------------------------------------------------
+     VALID DAILY MARKET RETURNS
+  ------------------------------------------------- */
+
+    /* -------------------------------------------------
+     VALID PERIOD MARKET RETURNS · LOCAL CURRENCY
+  ------------------------------------------------- */
+
+  const horizon =
+    UI.pulseHorizon || "today";
+
+  const rows = [...map.values()]
+
+    .map(h => {
+
+      const history = getNAVHistory(
+        "instrument",
+        h.tickerExchange,
+        true
+      );
+
+      const periodRet = periodReturn(
+        history,
+        horizon,
+        "navLocal"
+      );
+
+      return {
+
+        ...h,
+
+        periodRet
+
+      };
+
+    })
+
+    .filter(h =>
+
+      Number.isFinite(h.periodRet)
+
+    );
+
+  /* -------------------------------------------------
+     TOP / BOTTOM 10
+  ------------------------------------------------- */
+
+   /* -------------------------------------------------
+     TOP / BOTTOM 10
+  ------------------------------------------------- */
+
+  const direction =
+    UI.pulseSide === "down" ? 1 : -1;
+
+  const list = rows
+
+    .sort((a,b) =>
+
+      direction * (
+        a.periodRet - b.periodRet
+      )
+
+      ||
+
+      a.tickerExchange.localeCompare(
+        b.tickerExchange
+      )
+
+    )
+
+    .slice(0,10);
+
+  /* -------------------------------------------------
+     EMPTY STATE
+  ------------------------------------------------- */
+
+  if(!list.length){
+
+    container.innerHTML =
+      <p class="muted">${esc(t("noData"))}</p>;
+
+    return;
+
+  }
+
+
+  /* -------------------------------------------------
+     RENDER INSTRUMENTS
+  ------------------------------------------------- */
+
+  container.innerHTML = list.map((h,i) => {
+
+    const ticker =
+      h.tickerExchange;
+
+    const periodRet =
+      h.periodRet;
+
+    const open =
+      UI.company === ticker;
+
+    const rank =
+      String(i + 1).padStart(2,"0");
+
+
+    /* RELATED STATIC MODELS */
+
+    const related = SM_STATE.portfolios
+
+      .filter(p =>
+
+        p.arrayHoldings.some(v =>
+
+          v.tickerExchange === ticker
+
+        )
+
+      )
+
+      .sort((a,b) =>
+
+        Number(a.modelNo) -
+        Number(b.modelNo)
+
+      );
+
+
+    return `
+
+      <div class="pulse-company">
+
+
+        <!-- INSTRUMENT HEADER -->
+
+        <button
+
+          type="button"
+
+          class="pulse-company-head"
+
+          data-company="${esc(ticker)}"
+
+          aria-expanded="${open}"
+
+        >
+
+          <span class="pulse-rank">
+
+            ${rank}
+
+          </span>
+
+
+          <span class="grow">
+
+            <span class="pulse-company-name">
+
+              ${esc(h.instrumentName || ticker)}
+
+            </span>
+
+            <small class="pulse-company-ticker">
+
+              ${esc(ticker)}
+
+            </small>
+
+          </span>
+
+
+          <span class="pulse-company-return ${cls(periodRet)}">
+
+            ${pct(periodRet)}
+
+          </span>
+
+
+          <span>
+
+            ${open ? "⌃" : "⌄"}
+
+          </span>
+
+        </button>
+
+
+        <!-- RELATED MODELS -->
+
+        ${open
+
+          ? `
+
+            <div class="pulse-related">
+
+              <div class="kicker">
+
+                ${da
+
+                  ? "INDGÅR I FØLGENDE MODELLER"
+
+                  : "INCLUDED IN THE FOLLOWING MODELS"}
+
+              </div>
+
+
+              ${related.map(p => `
+
+                <button
+
+                  type="button"
+
+                  class="pulse-model-link"
+
+                  data-jump="${Number(p.modelNo)}"
+
+                >
+
+                  <span>
+
+                    ${esc(
+
+                      Number(p.modelNo) < 14
+
+                        ? (
+                            getSTModelName(p.modelNo)
+                            || name(p)
+                          )
+
+                        : name(p)
+
+                    )}
+
+                  </span>
+
+                  <span>›</span>
+
+                </button>
+
+              `).join("")}
+
+            </div>
+
+          `
+
+          : ""
+
+        }
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
 function getMarketOutlookReturn(){
 
   const range = getMarketOutlookRange();
@@ -12397,7 +12903,32 @@ function syncMyRoomJourneys(){
 
 
 
+/* =====================================================
+   GLOBAL HEADER · HEIGHT SYNCHRONIZATION
+===================================================== */
 
+function initGlobalHeader(){
+
+  const header = document.querySelector("header.sm-header");
+
+  if(!header) return;
+
+  function syncHeaderHeight(){
+
+    document.documentElement.style.setProperty(
+      "--sm-header-height",
+      `${header.getBoundingClientRect().height}px`
+    );
+
+  }
+
+  syncHeaderHeight();
+
+  const observer = new ResizeObserver(syncHeaderHeight);
+
+  observer.observe(header);
+
+}
 
 
 
@@ -20001,6 +20532,18 @@ function renderClockAllocation(modelNo){
 
       <div class="sm-clock-headline">
 
+<div class="sm-clock-column-head">
+
+  <span>
+    ${LANG === "da" ? "VIRKSOMHED" : "COMPANY"}
+  </span>
+
+  <span>
+    ${LANG === "da" ? "ANDEL" : "WEIGHT"}
+  </span>
+
+</div>
+
         ${LANG === "da"
           ? "Uden for aktiemarkedet"
           : "Outside the equity market"}
@@ -21456,7 +21999,7 @@ window.addEventListener(
    START SENTIMENTOR
 ===================================================== */
 bindLTWealthPlanEmail();
-
+initGlobalHeader();
 bindHowItWorks();
 
 init();
