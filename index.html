@@ -9681,7 +9681,7 @@ ltSend: "GET FREE WEALTH REPORT",
 ltSending: "GENERATING WEALTH REPORT...",
 ltSent: "Your wealth report has been sent to your email.",
 ltSendError: "Unable to send your report. Please try again.",
-clockQuestion: "How do you feel about the stock market?",
+clockQuestion: "What's your short-term stock market view? - Select market return, risk profile and get 3-12months return in EUR",
 clockPessimistic: "Pessimistic",
 clockOptimistic: "Optimistic",
 clockEnter: "See portfolio",
@@ -9845,7 +9845,7 @@ mpActivate: "START MIN REJSE",
 mpFree: "Gratis. Ingen investeringsforpligtelse.",
 
 authEmailPlaceholder: "Din e-mailadresse",
-clockQuestion: "Hvordan ser du på aktiemarkedet kortsigtet? - Vælg markedsafkast, risikoprofil og se forventede årlige afkast I DKK",
+clockQuestion: "Hvordan ser du på aktiemarkedet kortsigtet? - Vælg markedsafkast, risikoprofil og se forventet 3-12måneders afkast i DKK",
 clockPessimistic: "Pessimistisk",
 clockOptimistic: "Optimistisk",
 clockEnter: "Se portefølje",
@@ -20620,8 +20620,8 @@ function getClockDisplayMetrics(modelNo){
   return {
 
     label: isDA
-      ? "ÅRLIGT AFKASTSCENARIE"
-      : "ANNUAL RETURN SCENARIO",
+      ? "FORV. AFKAST 3-12M"
+      : "EXP RETURN 3-12M",
 
     ccy: isDA ? "DKK" : "EUR",
 
