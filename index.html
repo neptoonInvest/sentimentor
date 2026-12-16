@@ -6687,6 +6687,97 @@ button[id^="target-activate-"] {
   transform:translateX(-130px) !important;
 }
 
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · COMMUNICATION & LABELS
+===================================================== */
+
+/* HEADLINE */
+
+.sm-clock-question {
+  font-size:19px !important;
+  font-weight:400 !important;
+  line-height:1.3 !important;
+  color:#25364B !important;
+  margin-bottom:5px !important;
+}
+
+
+/* SUBHEADLINE */
+
+.sm-clock-subtitle {
+  font-size:12px;
+  font-weight:400;
+  color:#526D8D;
+  text-align:center;
+  margin-bottom:24px !important;
+  letter-spacing:.2px;
+}
+
+
+/* WHEEL HEADINGS */
+
+.sm-wheel-heading {
+  position:absolute;
+  top:-10px !important;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1px;
+  color:#4E79BD;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.sm-portfolio-wheel .sm-wheel-heading {
+  top:-3px !important;
+}
+
+
+/* RISK LABELS */
+
+.sm-clock-labels {
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  width:195px !important;
+  padding:0 !important;
+  margin-left:20px !important;
+  gap:0 !important;
+  color:#526D8D !important;
+}
+
+.sm-clock-labels [data-lang="clockPessimistic"],
+.sm-clock-labels [data-lang="clockOptimistic"] {
+  position:static !important;
+  transform:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  white-space:nowrap !important;
+  font-size:9px !important;
+  letter-spacing:.8px !important;
+}
+
+.sm-clock-labels [data-lang="clockOptimistic"] {
+  transform:translateX(-15px) !important;
+}
+
+
+/* DISCREET MARKET DATA STATUS */
+
+.sm-clock-status {
+  justify-content:flex-end !important;
+  text-align:right !important;
+  margin-top:4px !important;
+  margin-bottom:4px !important;
+  font-size:9px !important;
+  opacity:.75;
+}
+
+.sm-clock-status small {
+  font-size:9px !important;
+}
+
 </style>
 
 
@@ -6998,45 +7089,29 @@ button[id^="target-activate-"] {
 
     <!-- MARKET SENTIMENT QUESTION -->
 
-    <div
-      class="sm-clock-question"
-      data-lang="clockQuestion"
-    >
-      How do you feel about the market?
-    </div>
+<!-- MARKET SENTIMENT QUESTION -->
+
+<div
+  class="sm-clock-question"
+  data-lang="clockQuestion"
+>
+  How do you see the stock market?
+</div>
+
+<div
+  class="sm-clock-subtitle"
+  data-lang="clockSubtitle"
+>
+  Two wheels. Two choices. Your portfolio.
+</div>
 
 
     <!-- PSYCHOLOGICAL CLOCK -->
 
 <!-- LIVE MARKET INITIALIZATION -->
-<!-- LIVE DATA INITIALIZATION STATUS -->
 
-<div class="sm-clock-status" role="status">
 
-  <span
-    id="sm-live-dot"
-    class="sm-live-dot"
-    aria-hidden="true"
-  ></span>
-
-  <small id="loading" data-lang="loading">
-    Loading market data…
-  </small>
-
-  <span class="sm-live-dots" aria-hidden="true">
-    <i>.</i><i>.</i><i>.</i>
-  </span>
-
-  <button
-    type="button"
-    id="retry"
-    hidden
-    data-lang="retry"
-  >
-    Retry
-  </button>
-
-</div><!-- ==================================================
+<!-- ==================================================
      DUAL WHEEL INSTRUMENT
 =================================================== -->
 
@@ -7046,6 +7121,13 @@ button[id^="target-activate-"] {
   <!-- WHEEL 1 · MARKET OUTLOOK -->
 
   <div class="sm-market-wheel">
+
+<div
+  class="sm-wheel-heading"
+  data-lang="clockMarketHeading"
+>
+  MARKET RETURN
+</div>
 
     <canvas
       id="sm-market-clock"
@@ -7082,6 +7164,13 @@ button[id^="target-activate-"] {
   <!-- WHEEL 2 · PORTFOLIO RETURN -->
 
   <div class="sm-portfolio-wheel">
+
+<div
+  class="sm-wheel-heading"
+  data-lang="clockRiskHeading"
+>
+  RISK PROFILE
+</div>
 
     <canvas
       id="sm-clock"
@@ -7139,6 +7228,37 @@ button[id^="target-activate-"] {
       </span>
 
     </div>
+
+<!-- LIVE DATA INITIALIZATION STATUS -->
+
+<div class="sm-clock-status" role="status">
+
+  <span
+    id="sm-live-dot"
+    class="sm-live-dot"
+    aria-hidden="true"
+  ></span>
+
+  <small id="loading" data-lang="loading">
+    Loading market data…
+  </small>
+
+  <span class="sm-live-dots" aria-hidden="true">
+    <i>.</i><i>.</i><i>.</i>
+  </span>
+
+  <button
+    type="button"
+    id="retry"
+    hidden
+    data-lang="retry"
+  >
+    Retry
+  </button>
+
+</div>
+
+
 
 
     <!-- DYNAMIC ALLOCATION STRIP -->
@@ -9775,8 +9895,8 @@ ltSending: "GENERATING WEALTH REPORT...",
 ltSent: "Your wealth report has been sent to your email.",
 ltSendError: "Unable to send your report. Please try again.",
 clockQuestion: "What's your short-term stock market view? - Select market return, risk profile and get 3-12months return in EUR",
-clockPessimistic: "Lav risiko",
-clockOptimistic: "Høj risiko",
+clockPessimistic: "Low risk",
+clockOptimistic: "High risk",
 clockEnter: "See portfolio",
 clockWealthPlans: "Wealth Plans",
 clockMyRoom: "My Room",
@@ -9964,8 +10084,8 @@ howClose: "Luk",
 
 authEmailPlaceholder: "Din e-mailadresse",
 clockQuestion: "Hvordan ser du på aktiemarkedet kortsigtet? - Vælg markedsafkast, risikoprofil og se forventet 3-12måneders afkast i DKK",
-clockPessimistic: "Low risk",
-clockOptimistic: "High risk",
+clockPessimistic: "Lav risiko",
+clockOptimistic: "Høj risiko",
 clockEnter: "Se portefølje",
 clockWealthPlans: "Formueplaner",
 clockMyRoom: "MitRum",
