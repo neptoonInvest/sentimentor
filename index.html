@@ -20633,18 +20633,6 @@ function renderClockAllocation(modelNo){
 
       <div class="sm-clock-headline">
 
-<div class="sm-clock-column-head">
-
-  <span>
-    ${LANG === "da" ? "VIRKSOMHED" : "COMPANY"}
-  </span>
-
-  <span>
-    ${LANG === "da" ? "ANDEL" : "WEIGHT"}
-  </span>
-
-</div>
-
         ${LANG === "da"
           ? "Uden for aktiemarkedet"
           : "Outside the equity market"}
@@ -20712,6 +20700,18 @@ function renderClockAllocation(modelNo){
 
     </div>
 
+    <div class="sm-clock-column-head">
+
+      <span>
+        ${LANG === "da" ? "VIRKSOMHED" : "COMPANY"}
+      </span>
+
+      <span>
+        ${LANG === "da" ? "ANDEL" : "WEIGHT"}
+      </span>
+
+    </div>
+
     <div class="sm-clock-holdings">
 
       ${p.arrayHoldings
@@ -20724,9 +20724,7 @@ function renderClockAllocation(modelNo){
 
   `;
 
-}
-
-/* =====================================================
+}/* =====================================================
    MY PORTFOLIO · EVENT BINDINGS
 ===================================================== */
 document.addEventListener('click',e=>{
