@@ -6778,6 +6778,71 @@ button[id^="target-activate-"] {
   font-size:9px !important;
 }
 
+/* =====================================================
+   PSYCHOLOGICAL CLOCK · INITIAL PORTFOLIO SKELETON
+===================================================== */
+
+.sm-skeleton-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:32px;
+  padding:3px 8px;
+  box-sizing:border-box;
+  border-bottom:1px solid #E8EDF2;
+}
+
+.sm-skeleton-row:last-child {
+  border-bottom:none;
+}
+
+.sm-skeleton-icon {
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+  background:#E8EEF5;
+}
+
+.sm-skeleton-info {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.sm-skeleton-name {
+  height:6px;
+  background:#D6E2F0;
+}
+
+.sm-skeleton-meta {
+  width:30%;
+  height:4px;
+  background:#E8EEF5;
+}
+
+.sm-skeleton-weight {
+  width:24px;
+  height:6px;
+  background:#D6E2F0;
+}
+
+.sm-skeleton-holdings {
+  animation:smSkeletonPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes smSkeletonPulse {
+  0%,100% { opacity:1; }
+  50% { opacity:.5; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .sm-skeleton-holdings {
+    animation:none;
+  }
+}
+
 </style>
 
 
@@ -20223,8 +20288,21 @@ function renderClockAllocation(modelNo){
 
   const p = portfolio(modelNo);
 
-  if(!p) return;
 
+  /* PRESERVE SKELETON DURING INITIALIZATION */
+
+  if(
+    !p ||
+    !Array.isArray(p.arrayHoldings) ||
+    !p.arrayHoldings.length
+  ){
+
+    return;
+
+  }
+
+
+  /* PORTFOLIO STATE */
 
   el.dataset.state =
     modelNo >= 7
@@ -20232,17 +20310,19 @@ function renderClockAllocation(modelNo){
       : "offensive";
 
 
+  /* REPLACE SKELETON WITH ACTUAL HOLDINGS */
+
   el.innerHTML = `
 
     <div class="sm-clock-headline">
 
- ${esc(getSTModelName(modelNo))}
+      ${esc(getSTModelName(modelNo))}
 
     </div>
 
     <div class="sm-clock-holdings">
 
-      ${(p.arrayHoldings || [])
+      ${p.arrayHoldings
 
         .map(h => clockHoldingHTML(h))
 
@@ -20253,7 +20333,6 @@ function renderClockAllocation(modelNo){
   `;
 
 }
-
 
 /* =====================================================
    MY PORTFOLIO · EVENT BINDINGS
