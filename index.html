@@ -10123,7 +10123,7 @@ mpBasketSubtitle: "Select up to 7 stocks and get free monitoring.",
        12 · MY PORTFOLIO · NAV HISTORY
     ------------------------------------------------- */
 
-    mpJourney: 'A · Your portfolio journey',
+    mpJourney: 'Your portfolio history',
 mpActivate: "START MONITORING",
 mpEmailConfirmation: "You will receive an email confirmation. If an error occurs, wait 5 seconds and try again.",
 
@@ -10170,11 +10170,11 @@ mrReport: "Portfolio report",
 
 mrLaunch: "Launch another journey",
 
-mrEmptyTitle: "Your next journey starts here.",
+mrEmptyTitle: "Your next target starts here.",
 
 mrEmptySub: "Choose a portfolio and set a personal NAV target to start monitoring.",
 
-mrNoResults: "No journeys in this category.",
+mrNoResults: "No targets in this category.",
 
 mrSystemStatus: "Automatic target monitoring",
 
@@ -10185,7 +10185,7 @@ mrMonitoringNote: "You will receive an email when your target is reached. Monito
        13 · MY PORTFOLIO · PERSONAL TARGET
     ------------------------------------------------- */
 
-    mpTargetKicker: 'B · Your personal target',
+    mpTargetKicker: 'Your personal target',
 
     mpTargetQuestion: 'At what NAV would your portfolio interest you?',
 
@@ -10743,14 +10743,14 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
     historical: 'Seneste værdiansættelse',
 
     companies: 'B · Virksomhederne',
-    weight: 'Vægt',
+    weight: 'Andel',
 
 
     /* -------------------------------------------------
        08 · PERSONAL NAV TARGET
     ------------------------------------------------- */
 
-    target: 'C · Dit personlige prisniveau for hvornår du gerne vil have PDF besked',
+    target: 'Dit personlige NAV mål',
 
     targetQuestion: 'Vælg et prisniveau for porteføljen - NAV',
 
@@ -10810,7 +10810,7 @@ mpBasketSubtitle: "Vælg op til 7 aktier og få gratis overvågning.",
     ------------------------------------------------- */
 
     mpCompany: 'Virksomhed',
-    mpWeight: 'Vægt',
+    mpWeight: 'Andel',
 
     mpUndo: 'Fortryd',
     mpReset: 'Nulstil portefølje',
@@ -10834,22 +10834,22 @@ mpBasketSubtitle: "Vælg op til 7 aktier og få gratis overvågning.",
        12 · MY PORTFOLIO · NAV HISTORY
     ------------------------------------------------- */
 
-    mpJourney: 'A · Din porteføljes rejse',
+    mpJourney: 'Din porteføljes nyere historik',
 
     mpBase: 'Basis 100 · EUR',
 
     mpAccumulated: 'Akkumuleret afkast',
 
-    mpMethodNote: 'Hypotetisk porteføljeudvikling baseret på lige vægte og daglig rebalancering.',
+    mpMethodNote: 'Hypotetisk porteføljeudvikling baseret på lige andele og daglig rebalancering.',
 
 
     /* -------------------------------------------------
        13 · MY PORTFOLIO · PERSONAL TARGET
     ------------------------------------------------- */
 
-    mpTargetKicker: 'B · Dit personlige mål',
+    mpTargetKicker: 'Dit personlige NAV mål',
 
-    mpTargetQuestion: 'Ved hvilken NAV bliver din portefølje interessant for dig?',
+    mpTargetQuestion: Vælg et prisniveau for porteføljen - NAV',
 
     mpTargetLabel: 'Ønsket NAV',
 
@@ -14233,7 +14233,7 @@ if(preview){
 
       pdf.text(
 
-        T("Weight","Vægt"),
+        T("Weight","Andel"),
 
         RIGHT-3,y+6.5,
         {align:"right"}
@@ -14982,7 +14982,7 @@ ${esc(
 
                 <span>
                   ${LANG === "da"
-                    ? "Vægt"
+                    ? "Andel"
                     : "Weight"}
                 </span>
 
@@ -15675,7 +15675,7 @@ function reserveBenchHTML(p){
       <p class="st-reserve-note">
 
         ${LANG === "da"
-          ? "Reservevirksomheder erstatter i prioriteret rækkefølge en virksomhed, hvis kursdata ikke er tilgængelige. Den oprindelige vægt overtages."
+          ? "Reservevirksomheder erstatter i prioriteret rækkefølge en virksomhed, hvis kursdata ikke er tilgængelige. Den oprindelige andel overtages."
           : "Reserve companies replace a company in order of priority if its price data is unavailable, inheriting its original weight."
         }
 
