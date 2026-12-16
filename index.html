@@ -7275,6 +7275,20 @@ button.mr-close-confirm-button {
   font-size:10px !important;
   line-height:1.3 !important;
 }
+
+
+/* =====================================================
+   PERSONAL NAV TARGET · ACTIVATION BUTTON
+===================================================== */
+
+button[id^="target-activate-"] {
+  height:30px !important;
+  min-height:30px !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  font-size:11px !important;
+  font-weight:400 !important;
+}
 </style>
 
 
@@ -20834,13 +20848,23 @@ if(nameInput && !nameInput.value.trim()){
 
       if(JOURNEY_ACTIVATION.loading) return;
 
-      if(!isMember()){
+if(!isMember()){
 
-        openAuthPanel();
+  showStatus(
 
-        return;
+    LANG === "da"
 
-      }
+      ? "Overvågning kræver en gratis konto. Log ind eller opret dig som medlem øverst på siden."
+
+      : "Monitoring requires a free account. Log in or sign up at the top of the page."
+
+  );
+
+  openAuthPanel();
+
+  return;
+
+}
 
       const rows = getMPHoldingRows();
 
