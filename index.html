@@ -7831,6 +7831,7 @@ button.mr-close-confirm-button {
       <button
         type="button"
         id="sm-clock-flex"
+   data-lang="clockMyPort"
       >
         My FLEX
       </button>
@@ -10448,7 +10449,7 @@ clockQuestion: "What's your short-term stock market view? - Select market return
 clockPessimistic: "Low risk",
 clockOptimistic: "High risk",
 clockEnter: "More about portfolio",
-clockWealthPlans: "Wealth Plans",
+clockWealthPlans: "Home",
 clockMyRoom: "MyRoom",
 
 authMembership: "Membership",
@@ -10515,6 +10516,7 @@ authLogoutError: "Unable to sign out. Please try again.",
 authUnavailable: "Membership service is temporarily unavailable.",
 
 authWait: "Please wait before requesting another code.",
+clockMyPort: "MyPortfolio",
 
 authSignedOut: "You have been signed out.",
 
@@ -10645,7 +10647,7 @@ clockQuestion: "Hvordan ser du på aktiemarkedet kortsigtet? - Vælg markedsafka
 clockPessimistic: "Lav risiko",
 clockOptimistic: "Høj risiko",
 clockEnter: "Mere om porteføljen",
-clockWealthPlans: "Investeringsplaner",
+clockWealthPlans: "Hjem",
 clockMyRoom: "MitRum",
 
 authSendCode: "Send bekræftelseskode",
@@ -10789,6 +10791,7 @@ clockMarketHeading: "MARKEDSAFKAST",
 clockRiskHeading: "RISIKOPROFIL",
 clockPessimistic: "LAV RISIKO",
 clockOptimistic: "HØJ RISIKO",
+clockMyPort: "MinPortefølje",
 
 mrLaunch: "Start en ny rejse",
 
@@ -21439,9 +21442,9 @@ renderClockMetrics(modelNo);
 
       ? LANG === "da"
 
-        ? "Har du andre virksomheder i tankerne? Sammensæt din egen portefølje med My FLEX."
+        ? "Har du andre virksomheder i tankerne? Sammensæt din egen portefølje med MinPortefølje."
 
-        : "Other companies in mind? Build your own portfolio with My FLEX."
+        : "Other companies in mind? Build your own portfolio with MyPortfolio."
 
       : narrative || "";
 
@@ -21944,7 +21947,7 @@ go(1);
 
     $("sm-clock-wealth").onclick = () => {
 
-      go(2);
+      go(1);
 
     };
 
