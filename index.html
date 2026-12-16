@@ -11447,14 +11447,19 @@ function renderCompanies(){
      EMPTY STATE
   ------------------------------------------------- */
 
-  if(!list.length){
+/* -----------------------------------------------------
+   EMPTY STATE
+----------------------------------------------------- */
 
-    container.innerHTML =
-      <p class="muted">${esc(t("noData"))}</p>;
+if(!list.length){
 
-    return;
+  container.innerHTML = `
+    <p class="muted">${esc(t("noData"))}</p>
+  `;
 
-  }
+  return;
+
+}
 
 
   /* -------------------------------------------------
