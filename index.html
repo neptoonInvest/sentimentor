@@ -7032,7 +7032,77 @@ body {
   padding-top:var(--sm-header-height, 70px) !important;
 }
 
+/* =====================================================
+   GLOBAL FOOTER · APPLICATION ACTIONS
+===================================================== */
 
+.sm-footer-actions {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:16px 0;
+  flex-wrap:wrap;
+}
+
+
+/* INSTALL WRAPPER */
+
+.sm-footer-actions .sm-install {
+  margin:0 !important;
+  padding:0 !important;
+}
+
+
+/* SHARED ACTION BUTTON DESIGN */
+
+#footer-how-it-works,
+#sm-install-button {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  height:36px !important;
+  padding:0 12px !important;
+  box-sizing:border-box;
+
+  background:#FFFFFF;
+  border:1px solid #BACCE0;
+  border-radius:0;
+
+  color:#526D8D;
+  font-size:11px;
+  font-weight:400;
+  text-decoration:none;
+  white-space:nowrap;
+
+  cursor:pointer;
+}
+
+
+/* HOW IT WORKS · VISUAL PRIORITY */
+
+#footer-how-it-works {
+  background:#F0F4F8;
+}
+
+
+/* HOVER */
+
+#footer-how-it-works:hover,
+#sm-install-button:hover {
+  background:#D6E2F0;
+  color:#25364B;
+}
+
+
+/* INSTALL VISIBILITY */
+
+#sm-install[hidden],
+#sm-install-button[hidden] {
+  display:none !important;
+}
 </style>
 
 
@@ -9309,9 +9379,16 @@ body {
 </p>
 
 
-<div class="sm-install" id="sm-install" hidden>
+<!-- FOOTER · APPLICATION ACTIONS -->
 
-  <button type="button" id="sm-install-button">
+<div class="sm-footer-actions">
+
+  <!-- HOW IT WORKS -->
+
+  <a
+    href="#how-it-works"
+    id="footer-how-it-works"
+  >
 
     <svg
       width="16"
@@ -9322,18 +9399,45 @@ body {
       stroke-width="1.5"
       aria-hidden="true"
     >
-      <path d="M12 3v12M7 10l5 5 5-5"/>
-      <path d="M4 16v5h16v-5"/>
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7v1"/>
     </svg>
 
-    <span data-lang="installApp">
-      APP Install SentiMentor
+    <span data-lang="footerHowItWorks">
+      How it works
     </span>
 
-  </button>
+  </a>
+
+
+  <!-- INSTALL APPLICATION -->
+
+  <div class="sm-install" id="sm-install" hidden>
+
+    <button type="button" id="sm-install-button">
+
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12M7 10l5 5 5-5"/>
+        <path d="M4 16v5h16v-5"/>
+      </svg>
+
+      <span data-lang="installApp">
+        APP Install SentiMentor
+      </span>
+
+    </button>
+
+  </div>
 
 </div>
-
 
     <!-- BOTTOM LINE -->
 
@@ -9345,14 +9449,6 @@ body {
 
       <div class="app-footer-links">
 
-        <a
-          href="#how-it-works"
-          id="footer-how-it-works"
- 
-          data-lang="footerHowItWorks"
-        >
-          How it works
-        </a>
 
         <span class="app-footer-separator">·</span>
 
