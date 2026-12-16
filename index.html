@@ -7151,7 +7151,93 @@ button.mr-close-confirm-button {
   padding-bottom:0 !important;
 }
 
+/* =====================================================
+   MY PORTFOLIO · HISTORICAL NAV PANEL
+===================================================== */
 
+
+/* EQUAL WEIGHT SUMMARY */
+
+#page4 .mp-total {
+  background:#F0F4F8 !important;
+  padding:8px 10px !important;
+}
+
+
+/* HISTORY PANEL */
+
+#mp-history-panel {
+  background:#F4F7FA !important;
+  border:1px solid #D6E2F0 !important;
+  padding:0 !important;
+  margin-top:20px !important;
+}
+
+
+/* HISTORY HEADLINE */
+
+#mp-history-panel > .kicker {
+  background:#D6E2F0 !important;
+  color:#25364B !important;
+  padding:10px 12px !important;
+  margin:0 !important;
+  font-size:10px !important;
+  letter-spacing:.8px;
+}
+
+
+/* HISTORICAL READOUT */
+
+#read-mp {
+  padding:12px !important;
+  margin:0 !important;
+}
+
+#read-mp .mp-history-metrics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+#read-mp .mp-history-label {
+  font-size:10px;
+  color:#526D8D;
+  margin-bottom:5px;
+}
+
+#read-mp .mp-history-value {
+  font-size:23px;
+  font-weight:400;
+  color:#25364B;
+}
+
+#read-mp .mp-history-value.positive {
+  color:#527B65;
+}
+
+#read-mp .mp-history-value.negative {
+  color:#A47868;
+}
+
+#read-mp .mp-history-date {
+  font-size:9px;
+  color:#526D8D;
+  margin-top:10px;
+}
+
+
+/* CHART CANVAS */
+
+#chart-mp {
+  background:#F4F7FA !important;
+}
+
+
+/* CHART FOOTNOTE */
+
+#mp-history-panel > .row.between {
+  padding:6px 12px 10px !important;
+}
 
 </style>
 
@@ -10140,7 +10226,7 @@ mpPortfolioNamePlaceholder: "Give your portfolio a name",
 
     mpSub: 'Create your own portfolio with up to seven companies.',
 
-  mpBasketTitle: "Build your portfolio",
+  mpBasketTitle: "Build your own portfolio",
 mpBasketSubtitle: "Select up to 7 stocks and get free monitoring.",
 
 
@@ -10754,7 +10840,7 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
 
     pulseTitle: 'Markedet i dag.',
 
-    temperature: '01 · Markedets temperatur',
+    temperature: 'Markedets temperatur',
     moodWinning: 'Hvilken stemning fører?',
 
     today: 'I dag',
@@ -10763,8 +10849,8 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
 
     moodNote: 'Afkast på repræsentative porteføljer, ikke en stemningsmåling.',
 
-    moving: '02 · Historier i bevægelse',
-    companiesFocus: '03 · Virksomheder i fokus',
+    moving: 'Historier i bevægelse',
+    companiesFocus: 'Virksomheder i fokus',
 
     strongest: 'Stærkeste historie',
     weakest: 'Svageste historie',
@@ -10784,15 +10870,15 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
        07 · PORTFOLIO HISTORY & HOLDINGS
     ------------------------------------------------- */
 
-    journey: 'A · Rejsen',
+    journey: 'Porteføljens nyere historik',
 
-    base: 'Basis 100 · EUR',
+    base: 'Basis 100 · DKK',
     accumulated: 'Akkumuleret afkast',
 
     indicative: 'Indikativ',
     historical: 'Seneste værdiansættelse',
 
-    companies: 'B · Virksomhederne',
+    companies: 'Virksomhederne',
     weight: 'Andel',
 
 
@@ -10851,7 +10937,7 @@ installApp: "Installér APP SentiMentor",
 
     mpSub: 'Sammensæt din egen portefølje med op til syv virksomheder.',
 
-   mpBasketTitle: "Sammensæt din portefølje",
+   mpBasketTitle: "Sammensæt dine egne aktier",
 mpBasketSubtitle: "Vælg op til 7 aktier og få gratis overvågning.",
 
 
@@ -10899,7 +10985,7 @@ mpBasketSubtitle: "Vælg op til 7 aktier og få gratis overvågning.",
 
     mpTargetKicker: 'Dit personlige NAV mål',
 
-    mpTargetQuestion: 'Vælg et prisniveau for porteføljen - NAV',
+    mpTargetQuestion: Vælg et prisniveau for porteføljen - NAV',
 
     mpTargetLabel: 'Ønsket NAV',
 
@@ -11746,11 +11832,15 @@ function drawChart(
 
     l:42,
     r:12,
-    t:12,
+    t:14,
     b:24
 
   };
 
+
+  /* =====================================================
+     CHART · SMART NAV SCALE
+  ===================================================== */
 
   const vals = [...h,...benchmark]
 
@@ -11766,16 +11856,66 @@ function drawChart(
   }
 
 
-  let lo = Math.min(100,...vals);
-  let hi = Math.max(100,...vals);
+  const minNAV = Math.min(100,...vals);
+  const maxNAV = Math.max(100,...vals);
+
+  const spread = Math.max(10,maxNAV-minNAV);
 
 
-  const spread = Math.max(10,hi-lo);
+  /* SELECT A NATURAL TICK INTERVAL */
 
-  lo = Math.max(0,lo-spread*.08);
+  const rawStep = spread / 5;
 
-  hi += spread*.08;
+  const magnitude =
+    Math.pow(10,Math.floor(Math.log10(rawStep)));
 
+  const intervals = [1,2,2.5,5,10];
+
+  const step = intervals
+
+    .map(n => n * magnitude)
+
+    .find(n => n >= rawStep);
+
+
+  /* ANCHOR SCALE TO NAV 100 */
+
+  const lo =
+
+    100 +
+
+    Math.floor((minNAV - 100) / step) * step;
+
+
+  const hi = Math.max(
+
+    lo + step,
+
+    100 +
+
+    Math.ceil(
+      (maxNAV - 100 + spread * .04) / step
+    ) * step
+
+  );
+
+
+  /* GENERATE ROUNDED Y TICKS */
+
+  const ticks = [];
+
+  const tickCount = Math.round((hi-lo)/step);
+
+  for(let j = 0; j <= tickCount; j++){
+
+    ticks.push(lo + j * step);
+
+  }
+
+
+  /* =====================================================
+     CHART · COORDINATES
+  ===================================================== */
 
   const start = Date.parse(h[0].date);
 
@@ -11803,360 +11943,519 @@ function drawChart(
 
 
 
+  /* =====================================================
+     CHART · PAINT
+  ===================================================== */
 
-/* =====================================================
-   CHART · PAINT
-===================================================== */
+  function paint(
+    i = h.length - 1,
+    showCrosshair = false
+  ){
 
-function paint(i = h.length - 1, showCrosshair = false){
+    ctx.clearRect(0,0,w,H);
 
-  ctx.clearRect(0, 0, w, H);
-
-  ctx.font = '10px system-ui';
-  ctx.textAlign = 'right';
-
-
-  /* ---------------------------------------------------
-     Y AXIS & GRID
-  --------------------------------------------------- */
-
-  for(let j = 0; j <= 4; j++){
-
-    const v = lo + (hi - lo) * j / 4;
-
-    ctx.strokeStyle = '#CCD3DB';
-    ctx.lineWidth = 0.6;
-
-    ctx.beginPath();
-    ctx.moveTo(pad.l, y(v));
-    ctx.lineTo(w - pad.r, y(v));
-    ctx.stroke();
-
-    ctx.fillStyle = '#7B8795';
-
-    ctx.fillText(
-      fmt(v, 0),
-      pad.l - 5,
-      y(v) + 3
-    );
-
-  }
+    ctx.font = '10px system-ui';
+    ctx.textAlign = 'right';
 
 
-  /* ---------------------------------------------------
-     TIME SERIES
-  --------------------------------------------------- */
+    /* ---------------------------------------------------
+       Y AXIS & SMART GRID
+    --------------------------------------------------- */
 
-  function line(rows, color){
+    ticks.forEach(v => {
 
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([]);
+      const isBase = Math.abs(v - 100) < 0.000001;
 
-    ctx.beginPath();
+      ctx.strokeStyle =
 
-    rows.forEach((r, j) => {
+        isBase
+          ? '#9CA8B5'
+          : '#CCD3DB';
 
-      if(j){
+      ctx.lineWidth = isBase ? 1 : 0.6;
 
-        ctx.lineTo(x(r), y(r.navEUR));
+      ctx.setLineDash([]);
 
-      }else{
+      ctx.beginPath();
 
-        ctx.moveTo(x(r), y(r.navEUR));
+      ctx.moveTo(pad.l,y(v));
 
-      }
+      ctx.lineTo(w-pad.r,y(v));
+
+      ctx.stroke();
+
+
+      ctx.fillStyle =
+
+        isBase
+          ? '#526D8D'
+          : '#7B8795';
+
+
+      ctx.fillText(
+
+        fmt(v,Number.isInteger(step) ? 0 : 1),
+
+        pad.l-5,
+
+        y(v)+3
+
+      );
 
     });
 
-    ctx.stroke();
 
-  }
+    /* ---------------------------------------------------
+       TIME SERIES
+    --------------------------------------------------- */
 
-  if(benchmark.length){
+    function line(rows,color){
 
-    line(benchmark, '#9CA8B5');
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([]);
 
-  }
+      ctx.beginPath();
 
-/* =====================================================
-   MY ROOM · JOURNEY START MARKER
-===================================================== */
+      let started = false;
 
-if(journeyStart){
+      rows.forEach(r => {
 
-  const startDate =
-    String(journeyStart).slice(0,10);
+        if(!Number.isFinite(r.navEUR)){
 
-  const startTime = Date.parse(startDate);
+          started = false;
 
-  if(
-    Number.isFinite(startTime) &&
-    startTime >= start &&
-    startTime <= end
-  ){
+          return;
 
-    const sx = x({date:startDate});
+        }
 
-    ctx.save();
+        if(started){
 
-ctx.strokeStyle = '#A84B43';
-ctx.lineWidth = 1;
-ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(sx,pad.t);
-    ctx.lineTo(sx,H-pad.b);
-    ctx.stroke();
+          ctx.lineTo(x(r),y(r.navEUR));
 
-    ctx.setLineDash([]);
+        }else{
 
-ctx.fillStyle = '#A84B43';
-    ctx.font = '9px system-ui';
+          ctx.moveTo(x(r),y(r.navEUR));
 
-    ctx.textAlign =
-      sx > w - 60 ? 'right' : 'left';
+          started = true;
+
+        }
+
+      });
+
+      ctx.stroke();
+
+    }
+
+
+    /* BENCHMARK */
+
+    if(benchmark.length){
+
+      line(benchmark,'#9CA8B5');
+
+    }
+
+
+    /* ---------------------------------------------------
+       MY ROOM · JOURNEY START MARKER
+    --------------------------------------------------- */
+
+    if(journeyStart){
+
+      const startDate =
+        String(journeyStart).slice(0,10);
+
+      const startTime = Date.parse(startDate);
+
+      if(
+        Number.isFinite(startTime) &&
+        startTime >= start &&
+        startTime <= end
+      ){
+
+        const sx = x({date:startDate});
+
+        ctx.save();
+
+        ctx.strokeStyle = '#A84B43';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+
+        ctx.moveTo(sx,pad.t);
+
+        ctx.lineTo(sx,H-pad.b);
+
+        ctx.stroke();
+
+
+        ctx.fillStyle = '#A84B43';
+        ctx.font = '9px system-ui';
+
+        ctx.textAlign =
+
+          sx > w-60
+            ? 'right'
+            : 'left';
+
+        ctx.fillText(
+
+          'START',
+
+          sx > w-60
+            ? sx-5
+            : sx+5,
+
+          pad.t+10
+
+        );
+
+        ctx.restore();
+
+      }
+
+    }
+
+
+    /* PORTFOLIO NAV */
+
+    line(h,'#4E79BD');
+
+
+    /* ---------------------------------------------------
+       PERSONAL NAV TARGET
+    --------------------------------------------------- */
+
+    if(Number.isFinite(target)){
+
+      ctx.save();
+
+      ctx.strokeStyle = '#47855C';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4,4]);
+
+      ctx.beginPath();
+
+      ctx.moveTo(pad.l,y(target));
+
+      ctx.lineTo(w-pad.r,y(target));
+
+      ctx.stroke();
+
+      ctx.restore();
+
+    }
+
+
+    /* ---------------------------------------------------
+       INTERACTIVE CROSSHAIR
+    --------------------------------------------------- */
+
+    const r = h[i];
+
+    if(showCrosshair){
+
+      ctx.save();
+
+      ctx.strokeStyle = '#9CA8B5';
+      ctx.lineWidth = 0.8;
+      ctx.setLineDash([2,4]);
+
+      ctx.beginPath();
+
+      ctx.moveTo(x(r),pad.t);
+
+      ctx.lineTo(x(r),H-pad.b);
+
+      ctx.stroke();
+
+      ctx.restore();
+
+
+      /* HOLLOW NAV MARKER */
+
+      ctx.save();
+
+      ctx.fillStyle = '#FAFBFC';
+      ctx.strokeStyle = '#4E79BD';
+      ctx.lineWidth = 1.5;
+
+      ctx.beginPath();
+
+      ctx.arc(
+        x(r),
+        y(r.navEUR),
+        3.5,
+        0,
+        Math.PI*2
+      );
+
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+
+    }
+
+
+    /* ---------------------------------------------------
+       X AXIS LABELS
+    --------------------------------------------------- */
+
+    ctx.font = '10px system-ui';
+    ctx.fillStyle = '#7B8795';
+
+    ctx.textAlign = 'left';
 
     ctx.fillText(
-      'START',
-      sx > w - 60 ? sx - 5 : sx + 5,
-      pad.t + 10
+
+      h[0].date.slice(0,4),
+
+      pad.l,
+
+      H-5
+
     );
 
-    ctx.restore();
 
-  }
+    ctx.textAlign = 'right';
 
-}
+    ctx.fillText(
 
-  line(h, '#4E79BD');
+      h.at(-1).date.slice(0,4),
 
+      w-pad.r,
 
-  /* ---------------------------------------------------
-     PERSONAL NAV TARGET
-  --------------------------------------------------- */
+      H-5
 
-  if(Number.isFinite(target)){
+    );
 
-    ctx.save();
 
-    ctx.strokeStyle = '#47855C';
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 4]);
+    /* ---------------------------------------------------
+       NAV READOUT · VALUATION DATE
+    --------------------------------------------------- */
 
-    ctx.beginPath();
-    ctx.moveTo(pad.l, y(target));
-    ctx.lineTo(w - pad.r, y(target));
-    ctx.stroke();
+    let dateLabel =
 
-    ctx.restore();
+      r.date.split("-").reverse().join("-");
 
-  }
 
+    /* LATEST MARKET UPDATE */
 
-  /* ---------------------------------------------------
-     INTERACTIVE CROSSHAIR
-  --------------------------------------------------- */
+    if(
+      r.indicative &&
+      SM_STATE.marketPulse?.updatedAt
+    ){
 
-  const r = h[i];
+      const stamp = new Date(
 
-  if(showCrosshair){
+        SM_STATE.marketPulse.updatedAt
 
-    ctx.save();
+      );
 
-    ctx.strokeStyle = '#9CA8B5';
-    ctx.lineWidth = 0.8;
-    ctx.setLineDash([2, 4]);
+      if(Number.isFinite(stamp.getTime())){
 
-    ctx.beginPath();
-    ctx.moveTo(x(r), pad.t);
-    ctx.lineTo(x(r), H - pad.b);
-    ctx.stroke();
+        const time = stamp.toLocaleTimeString(
 
-    ctx.restore();
+          "en-GB",
 
+          {
+            hour:"2-digit",
+            minute:"2-digit",
+            hour12:false,
+            timeZone:"Europe/Copenhagen"
+          }
 
-    /* HOLLOW NAV MARKER */
+        ).replace(":",".");
 
-    ctx.save();
 
-    ctx.fillStyle = '#FAFBFC';
-    ctx.strokeStyle = '#4E79BD';
-    ctx.lineWidth = 1.5;
+        dateLabel +=
 
-    ctx.beginPath();
-    ctx.arc(x(r), y(r.navEUR), 3.5, 0, Math.PI * 2);
+          (LANG === "da" ? " kl. " : " at ") +
 
-    ctx.fill();
-    ctx.stroke();
+          time;
 
-    ctx.restore();
+      }
 
-  }
+    }
 
 
-  /* ---------------------------------------------------
-     X AXIS LABELS
-  --------------------------------------------------- */
+    /* ---------------------------------------------------
+       RENDER READOUT
+    --------------------------------------------------- */
 
-  ctx.fillStyle = '#7B8795';
+    const readout = $('read-' + id);
 
-  ctx.textAlign = 'left';
+    if(!readout) return;
 
-  ctx.fillText(
-    h[0].date.slice(0, 4),
-    pad.l,
-    H - 5
-  );
 
-  ctx.textAlign = 'right';
+    const accumulatedReturn = r.navEUR / 100 - 1;
 
-  ctx.fillText(
-    h.at(-1).date.slice(0, 4),
-    w - pad.r,
-    H - 5
-  );
 
+    if(id === "mp"){
 
-  /* ---------------------------------------------------
-     NAV READOUT
-  --------------------------------------------------- */
+      /* MY PORTFOLIO · ENHANCED READOUT */
 
-/* ---------------------------------------------------
-   NAV READOUT
---------------------------------------------------- */
+      readout.innerHTML = `
 
-let dateLabel = r.date.split("-").reverse().join("-");
+        <div class="mp-history-metrics">
 
+          <div>
 
-/* LATEST MARKET UPDATE */
+            <div class="mp-history-label">
+              NAV · EUR
+            </div>
 
-if(r.indicative && SM_STATE.marketPulse?.updatedAt){
+            <div class="mp-history-value">
+              ${fmt(r.navEUR)}
+            </div>
 
-  const stamp = new Date(
-    SM_STATE.marketPulse.updatedAt
-  );
+          </div>
 
-  if(Number.isFinite(stamp.getTime())){
 
-    const time = stamp.toLocaleTimeString("en-GB",{
+          <div>
 
-      hour:"2-digit",
-      minute:"2-digit",
-      hour12:false,
-      timeZone:"Europe/Copenhagen"
+            <div class="mp-history-label">
 
-    }).replace(":",".");
+              ${LANG === "da"
+                ? "Akkumuleret afkast"
+                : "Accumulated return"}
 
-    dateLabel +=
-      (LANG === "da" ? " kl. " : " at ") + time;
+            </div>
 
-  }
+            <div class="mp-history-value ${cls(accumulatedReturn)}">
 
-}
+              ${pct(accumulatedReturn)}
 
+            </div>
 
-/* RENDER READOUT */
+          </div>
 
-$('read-' + id).innerHTML = `
+        </div>
 
-  <span style="font-size:11px;line-height:1.6;">
 
-    ${esc(dateLabel)}
+        <div class="mp-history-date">
 
-    · NAV:
+          ${esc(dateLabel)}
 
-    <b style="color:#4E79BD;font-weight:500;">
-      ${fmt(r.navEUR)}
-    </b>
+        </div>
 
-    · ${LANG === "da" ? "Afkast" : "Return"}:
-
-    <b class="${cls(r.navEUR / 100 - 1)}">
-      ${pct(r.navEUR / 100 - 1)}
-    </b>
-
-  </span>
-
-`;
-
-}
-
-
-/* =====================================================
-   CHART · POINTER INTERACTION
-===================================================== */
-
-canvas.onpointermove = e => {
-
-  const xx =
-    e.clientX -
-    canvas.getBoundingClientRect().left;
-
-  const time =
-    start +
-    (xx - pad.l) /
-    (w - pad.l - pad.r) *
-    (end - start);
-
-
-  /* FIND NEAREST VALUATION DATE */
-
-  let a = 0;
-  let b = h.length - 1;
-
-  while(a < b){
-
-    const m = (a + b) >> 1;
-
-    if(Date.parse(h[m].date) < time){
-
-      a = m + 1;
+      `;
 
     }else{
 
-      b = m;
+      /* STANDARD CHART READOUT */
+
+      readout.innerHTML = `
+
+        <span style="font-size:11px;line-height:1.6;">
+
+          ${esc(dateLabel)}
+
+          · NAV:
+
+          <b style="color:#4E79BD;font-weight:500;">
+            ${fmt(r.navEUR)}
+          </b>
+
+          · ${LANG === "da" ? "Afkast" : "Return"}:
+
+          <b class="${cls(accumulatedReturn)}">
+            ${pct(accumulatedReturn)}
+          </b>
+
+        </span>
+
+      `;
 
     }
 
   }
 
-  if(
-    a > 0 &&
-    Math.abs(Date.parse(h[a - 1].date) - time) <
-    Math.abs(Date.parse(h[a].date) - time)
-  ){
 
-    a--;
+  /* =====================================================
+     CHART · POINTER INTERACTION
+  ===================================================== */
 
-  }
+  canvas.onpointermove = e => {
 
-  paint(a, true);
+    const xx =
 
-};
+      e.clientX -
+
+      canvas.getBoundingClientRect().left;
 
 
-/* =====================================================
-   CHART · RESET INTERACTION
-===================================================== */
+    const time =
 
-canvas.onpointerleave =
-canvas.onpointerup =
-canvas.onpointercancel = () => {
+      start +
+
+      (xx-pad.l) /
+
+      (w-pad.l-pad.r) *
+
+      (end-start);
+
+
+    /* FIND NEAREST VALUATION DATE */
+
+    let a = 0;
+    let b = h.length-1;
+
+    while(a < b){
+
+      const m = (a+b) >> 1;
+
+      if(Date.parse(h[m].date) < time){
+
+        a = m+1;
+
+      }else{
+
+        b = m;
+
+      }
+
+    }
+
+
+    if(
+      a > 0 &&
+      Math.abs(Date.parse(h[a-1].date)-time) <
+      Math.abs(Date.parse(h[a].date)-time)
+    ){
+
+      a--;
+
+    }
+
+    paint(a,true);
+
+  };
+
+
+  /* =====================================================
+     CHART · RESET INTERACTION
+  ===================================================== */
+
+  canvas.onpointerleave =
+  canvas.onpointerup =
+  canvas.onpointercancel = () => {
+
+    paint();
+
+  };
+
+
+  /* =====================================================
+     CHART · INITIAL PAINT
+  ===================================================== */
 
   paint();
 
-};
-
-
-/* =====================================================
-   CHART · INITIAL PAINT
-===================================================== */
-
-paint();
-
 }
-
-
 
 /* =====================================================
    NAV TARGET · HTML
@@ -20336,9 +20635,9 @@ function showJourneyActivationError(status, error){
 
   status.textContent = da
 
-    ? "Rejsen kunne ikke oprettes. Prøv igen senere."
+    ? "Mål kunne ikke oprettes. Prøv igen senere."
 
-    : "Your journey could not be created. Please try again later.";
+    : "Your Target could not be created. Please try again later.";
 
 }
 
