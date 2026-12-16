@@ -6647,6 +6647,40 @@ button[id^="target-activate-"] {
   padding:16px 18px 20px;
   box-sizing:border-box;
 }
+
+/* =====================================================
+   GLOBAL HEADER · PWA INSTALL
+===================================================== */
+
+#header-install {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:28px;
+  min-width:24px;
+  padding:0 !important;
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  color:#4E79BD !important;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+#header-install svg {
+  width:18px;
+  height:18px;
+}
+
+#header-install:hover {
+  color:#25364B !important;
+}
+
+#header-install[hidden] {
+  display:none !important;
+}
+
 </style>
 
 
@@ -6848,6 +6882,34 @@ button[id^="target-activate-"] {
   </svg>
 
 </button>
+
+<!-- PWA INSTALL -->
+
+<button
+  type="button"
+  id="header-install"
+  class="header-install"
+  aria-label="Install SentiMentor"
+  data-lang-aria-label="installApp"
+  title="Install SentiMentor"
+  hidden
+>
+
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3v12"/>
+    <path d="m7 10 5 5 5-5"/>
+    <path d="M4 16v5h16v-5"/>
+  </svg>
+
+</button>	
 
         <!-- MEMBERSHIP -->
 
@@ -21478,6 +21540,10 @@ init();
    SENTIMENTOR · PWA INSTALL CONTROLLER
 ===================================================== */
 
+/* =====================================================
+   SENTIMENTOR · PWA INSTALL CONTROLLER
+===================================================== */
+
 (function(){
 
   const container =
@@ -21486,7 +21552,30 @@ init();
   const button =
     document.getElementById("sm-install-button");
 
+  const headerButton =
+    document.getElementById("header-install");
+
   if(!container || !button) return;
+
+
+  /* SHARED INSTALL VISIBILITY */
+
+  function setInstallVisibility(visible){
+
+    container.hidden = !visible;
+
+    if(headerButton){
+
+      headerButton.hidden = !visible;
+
+    }
+
+  }
+
+
+  /* INITIAL STATE */
+
+  setInstallVisibility(false);
 
 
   const isStandalone =
@@ -21518,7 +21607,7 @@ init();
 
   if(isIOS){
 
-    container.hidden = false;
+    setInstallVisibility(true);
 
   }
 
@@ -21533,15 +21622,15 @@ init();
 
       installPrompt = event;
 
-      container.hidden = false;
+      setInstallVisibility(true);
 
     }
   );
 
 
-  /* INSTALL BUTTON */
+  /* SHARED INSTALL ACTION */
 
-  button.addEventListener("click",async()=>{
+  async function installApp(){
 
     if(isIOS){
 
@@ -21556,23 +21645,84 @@ init();
     if(!installPrompt) return;
 
 
-    await installPrompt.prompt();
-
-    const result =
-      await installPrompt.userChoice;
+    const prompt = installPrompt;
 
     installPrompt = null;
 
-    container.hidden = true;
+    try {
 
-  });
+      await prompt.prompt();
+
+      await prompt.userChoice;
+
+    } catch(error){
+
+      console.warn("PWA INSTALL:", error);
+
+    } finally {
+
+      setInstallVisibility(false);
+
+    }
+
+  }
+
+
+  /* FOOTER INSTALL BUTTON */
+
+  button.addEventListener(
+    "click",
+    installApp
+  );
+
+
+  /* HEADER INSTALL BUTTON */
+
+  if(headerButton){
+
+    headerButton.addEventListener(
+      "click",
+      installApp
+    );
+
+
+    /* SYNCHRONIZE LANGUAGE TOOLTIP */
+
+    function syncInstallTooltip(){
+
+      const label =
+        headerButton.getAttribute("aria-label");
+
+      if(label){
+
+        headerButton.title = label;
+
+      }
+
+    }
+
+    const observer = new MutationObserver(
+      syncInstallTooltip
+    );
+
+    observer.observe(headerButton,{
+
+      attributes:true,
+
+      attributeFilter:["aria-label"]
+
+    });
+
+    syncInstallTooltip();
+
+  }
 
 
   /* INSTALLATION COMPLETED */
 
   window.addEventListener("appinstalled",()=>{
 
-    container.hidden = true;
+    setInstallVisibility(false);
 
     installPrompt = null;
 
