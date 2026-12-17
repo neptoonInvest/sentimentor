@@ -1,5 +1,37 @@
 name: Update SentiMentor Market Pulse
 
+      - name: Test EODHD Authentication
+        env:
+          EODHD_TOKEN: ${{ secrets.EODHD_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          token = os.environ.get("EODHD_TOKEN", "")
+
+          print("Token present:", bool(token))
+          print("Token length:", len(token))
+          print("Whitespace detected:", token != token.strip())
+
+          response = requests.get(
+              "https://eodhd.com/api/real-time/AAPL.US",
+              params={
+                  "api_token": token,
+                  "fmt": "json"
+              },
+              timeout=20
+          )
+
+          print("EODHD HTTP status:", response.status_code)
+
+          if response.ok:
+              print("EODHD authentication successful")
+          else:
+              print("EODHD authentication failed")
+              raise SystemExit(1)
+          PY
+
 on:
   workflow_dispatch:
 
