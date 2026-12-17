@@ -10241,6 +10241,64 @@ button[id^="target-activate-"],
 <!-- =================================================
      SENTIMENTOR · MAIN APPLICATION
 ================================================== -->
+<!-- =====================================================
+     SENTIMENTOR · INSTALLATION MODAL
+====================================================== -->
+
+<div id="sm-install-modal" hidden>
+
+  <div class="sm-install-dialog"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="sm-install-title">
+
+    <div class="sm-install-modal-head">
+
+      <span>SENTIMENTOR · INSTALLATION</span>
+
+      <button type="button"
+              id="sm-install-close"
+              aria-label="Close">
+        ×
+      </button>
+
+    </div>
+
+    <div class="sm-install-modal-body">
+
+      <h2 id="sm-install-title"></h2>
+
+      <p id="sm-install-intro"></p>
+
+      <div id="sm-install-steps"></div>
+
+      <div id="sm-install-note" hidden></div>
+
+      <div id="sm-install-status"
+           role="status"
+           aria-live="polite"
+           hidden>
+      </div>
+
+      <button type="button"
+              id="sm-install-action">
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+	
 
 <script>
 
@@ -23735,54 +23793,7 @@ init();
 
 })();
 
-<!-- =====================================================
-     SENTIMENTOR · INSTALLATION MODAL
-====================================================== -->
 
-<div id="sm-install-modal" hidden>
-
-  <div class="sm-install-dialog"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="sm-install-title">
-
-    <div class="sm-install-modal-head">
-
-      <span>SENTIMENTOR · INSTALLATION</span>
-
-      <button type="button"
-              id="sm-install-close"
-              aria-label="Close">
-        ×
-      </button>
-
-    </div>
-
-    <div class="sm-install-modal-body">
-
-      <h2 id="sm-install-title"></h2>
-
-      <p id="sm-install-intro"></p>
-
-      <div id="sm-install-steps"></div>
-
-      <div id="sm-install-note" hidden></div>
-
-      <div id="sm-install-status"
-           role="status"
-           aria-live="polite"
-           hidden>
-      </div>
-
-      <button type="button"
-              id="sm-install-action">
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
 
 
 </script>
