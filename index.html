@@ -7748,6 +7748,119 @@ button[id^="target-activate-"],
   color:#25364B;
   background:#D6E2F0;
 }
+
+/* =====================================================
+   MY PORTFOLIO · HOLDINGS WIDTH & ROW ALIGNMENT
+===================================================== */
+
+/* WIDER HOLDINGS PAINTING */
+
+#page4 .mp-slot,
+#page4 .mp-column-head,
+#page4 .mp-total{
+
+  margin-left:-10px !important;
+  margin-right:-10px !important;
+  width:calc(100% + 20px) !important;
+  box-sizing:border-box !important;
+
+}
+
+
+/* RIGHT-HAND ROW SPACING */
+
+#page4 .mp-slot-inner{
+
+  padding-right:12px !important;
+  box-sizing:border-box !important;
+
+}
+
+
+/* CENTER ROW NUMBERS */
+
+#page4 .mp-slot-inner > :first-child{
+
+  width:26px !important;
+  min-width:26px !important;
+  text-align:center !important;
+  flex-shrink:0 !important;
+
+}
+
+
+/* COLUMN HEADER ALIGNMENT */
+
+#page4 .mp-column-head{
+
+  padding-left:26px !important;
+  padding-right:36px !important;
+
+}
+
+#page4 .mp-column-head > :first-child{
+
+  text-align:left !important;
+  transform:translateY(5px) !important;
+
+}
+
+#page4 .mp-column-head > :last-child{
+
+  text-align:right !important;
+  transform:translateY(5px) !important;
+
+}
+
+
+/* REMOVE X · VERTICAL ALIGNMENT */
+
+#page4 .mp-slot:not(.empty) .mp-slot-inner > :last-child{
+
+  transform:translateY(-2px) !important;
+
+}
+
+/* =====================================================
+   SENTIMENTOR · DESKTOP SHELL · AUTH & NAVIGATION
+===================================================== */
+
+@media (min-width:1200px)
+  and (display-mode:browser){
+
+  /* AUTH PANEL */
+
+  #auth-panel{
+
+    width:100% !important;
+    max-width:760px !important;
+
+    margin-left:auto !important;
+    margin-right:auto !important;
+
+    box-sizing:border-box !important;
+
+  }
+
+
+  /* BOTTOM NAVIGATION */
+
+  nav#nav{
+
+    width:100% !important;
+    max-width:760px !important;
+
+    left:50% !important;
+    right:auto !important;
+    transform:translateX(-50%) !important;
+
+    box-sizing:border-box !important;
+
+  }
+
+}
+
+
 </style>
 
 
