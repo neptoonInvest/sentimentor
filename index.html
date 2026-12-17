@@ -7416,6 +7416,168 @@ button[id^="target-activate-"],
   margin-bottom:0 !important;
   font-size:10px !important;
 }
+
+/* =====================================================
+   SENTIMENTOR · INSTALLATION MODAL
+===================================================== */
+
+#sm-install-modal[hidden],
+#sm-install-note[hidden],
+#sm-install-status[hidden],
+#sm-install-action[hidden]{
+  display:none !important;
+}
+
+#sm-install-modal{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(37,54,75,.38);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.sm-install-dialog{
+  width:100%;
+  max-width:380px;
+  max-height:90vh;
+  max-height:90dvh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  background:#FFFFFF;
+  border:1px solid #BACCE0;
+  border-radius:0;
+  color:#25364B;
+  box-sizing:border-box;
+}
+
+.sm-install-modal-head{
+  background:#D6E2F0;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:1px;
+}
+
+#sm-install-close{
+  width:28px;
+  height:28px;
+  min-height:0;
+  padding:0;
+  background:transparent;
+  color:#25364B;
+  border:0;
+  border-radius:0;
+  font-size:22px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+.sm-install-modal-body{
+  padding:20px;
+}
+
+#sm-install-title{
+  font-size:21px;
+  font-weight:400;
+  line-height:1.3;
+  color:#25364B;
+  margin:0 0 12px;
+}
+
+#sm-install-intro{
+  font-size:12px;
+  line-height:1.6;
+  color:#526D8D;
+  margin:0 0 20px;
+}
+
+.sm-install-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #E8EDF2;
+}
+
+.sm-install-step-no{
+  width:30px;
+  height:30px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#D6E2F0;
+  color:#25364B;
+  font-size:11px;
+}
+
+.sm-install-step-text{
+  flex:1;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.sm-install-step-detail{
+  display:block;
+  margin-top:4px;
+  color:#526D8D;
+  font-size:10px;
+  line-height:1.5;
+}
+
+.sm-install-step.is-next{
+  background:#F0F4F8;
+}
+
+.sm-install-step.is-next .sm-install-step-no{
+  background:#4E79BD;
+  color:#FFFFFF;
+}
+
+#sm-install-note{
+  background:#F5F1E9;
+  padding:12px;
+  margin-top:16px;
+  font-size:11px;
+  line-height:1.5;
+}
+
+#sm-install-status{
+  background:#E8EFEB;
+  border-left:3px solid #527B65;
+  padding:12px;
+  margin-top:12px;
+  color:#25364B;
+  font-size:11px;
+  line-height:1.5;
+}
+
+#sm-install-action{
+  width:100%;
+  height:36px;
+  min-height:36px;
+  margin-top:18px;
+  padding:0 10px;
+  background:#4E79BD;
+  color:#FFFFFF;
+  border:0;
+  border-radius:0;
+  font-size:11px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+#sm-install-action:disabled{
+  opacity:.65;
+  cursor:default;
+}
 </style>
 
 
@@ -22717,30 +22879,101 @@ init();
 /* =====================================================
    SENTIMENTOR · PWA INSTALL CONTROLLER
 ===================================================== */
-
 /* =====================================================
    SENTIMENTOR · PWA INSTALL CONTROLLER
 ===================================================== */
 
 (function(){
 
-  const container =
-    document.getElementById("sm-install");
+  const container = document.getElementById("sm-install");
+  const button = document.getElementById("sm-install-button");
+  const headerButton = document.getElementById("header-install");
 
-  const button =
-    document.getElementById("sm-install-button");
+  const modal = document.getElementById("sm-install-modal");
+  const closeButton = document.getElementById("sm-install-close");
 
-  const headerButton =
-    document.getElementById("header-install");
+  const title = document.getElementById("sm-install-title");
+  const intro = document.getElementById("sm-install-intro");
+  const steps = document.getElementById("sm-install-steps");
+  const note = document.getElementById("sm-install-note");
+  const status = document.getElementById("sm-install-status");
+  const action = document.getElementById("sm-install-action");
 
-  if(!container || !button) return;
+  if(!container || !button || !modal || !action) return;
 
 
-  /* SHARED INSTALL VISIBILITY */
+  /* =====================================================
+     INSTALLATION STATE
+  ===================================================== */
+
+  let installPrompt = null;
+  let profileRequested = false;
+  let installing = false;
+  let installed = false;
+  let previousFocus = null;
+  let previousOverflow = "";
+
+
+  /* =====================================================
+     DEVICE DETECTION
+  ===================================================== */
+
+  const ua = navigator.userAgent || "";
+
+  const isIOS =
+
+    /iPhone|iPad|iPod/i.test(ua) ||
+
+    (
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1
+    );
+
+  const isAndroid = /Android/i.test(ua);
+
+  const isInAppBrowser =
+
+    /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|TikTok|BytedanceWebview|Snapchat/i
+      .test(ua);
+
+
+  const standaloneMedia = window.matchMedia(
+    "(display-mode: standalone)"
+  );
+
+
+  function isStandalone(){
+
+    return installed ||
+
+      standaloneMedia.matches ||
+
+      navigator.standalone === true;
+
+  }
+
+
+  /* =====================================================
+     LANGUAGE
+  ===================================================== */
+
+  function isDA(){
+
+    return typeof LANG !== "undefined" &&
+           LANG === "da";
+
+  }
+
+
+  /* =====================================================
+     SHARED INSTALL VISIBILITY
+  ===================================================== */
 
   function setInstallVisibility(visible){
 
     container.hidden = !visible;
+
+    button.hidden = !visible;
 
     if(headerButton){
 
@@ -22751,120 +22984,693 @@ init();
   }
 
 
-  /* INITIAL STATE */
-
-  setInstallVisibility(false);
+  setInstallVisibility(!isStandalone());
 
 
-  const isStandalone =
+  /* =====================================================
+     INSTALLATION MODAL HELPERS
+  ===================================================== */
 
-    window.matchMedia(
-      "(display-mode: standalone)"
-    ).matches ||
+  function renderSteps(items){
 
-    navigator.standalone === true;
+    steps.innerHTML = items.map((item,i)=>`
 
+      <div class="sm-install-step"
+           data-install-step="${i+1}">
 
-  if(isStandalone) return;
+        <div class="sm-install-step-no">
+          ${String(i+1).padStart(2,"0")}
+        </div>
 
+        <div class="sm-install-step-text">
 
-  const isIOS =
+          ${item.text}
 
-    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          ${item.detail ? `
 
-    (
-      navigator.platform === "MacIntel" &&
-      navigator.maxTouchPoints > 1
-    );
+            <span class="sm-install-step-detail">
+              ${item.detail}
+            </span>
 
+          ` : ""}
 
-  let installPrompt = null;
+        </div>
 
+      </div>
 
-  /* APPLE · CONFIGURATION PROFILE */
-
-  if(isIOS){
-
-    setInstallVisibility(true);
+    `).join("");
 
   }
 
 
-  /* ANDROID / DESKTOP · NATIVE INSTALL */
+  function setNote(message){
 
-  window.addEventListener(
-    "beforeinstallprompt",
-    event=>{
+    note.textContent = message || "";
+    note.hidden = !message;
 
-      event.preventDefault();
-
-      installPrompt = event;
-
-      setInstallVisibility(true);
-
-    }
-  );
+  }
 
 
-  /* SHARED INSTALL ACTION */
+  function setStatus(message){
 
-  async function installApp(){
+    status.textContent = message || "";
+    status.hidden = !message;
 
-    if(isIOS){
+  }
 
-      window.location.href =
-        "./sentimentor_ios.mobileconfig";
+
+  function setAction(label,handler){
+
+    action.textContent = label;
+    action.onclick = handler;
+    action.disabled = false;
+    action.hidden = false;
+
+  }
+
+
+  /* =====================================================
+     APPLE · CONFIGURATION PROFILE
+  ===================================================== */
+
+  function renderIOSInstall(){
+
+    const da = isDA();
+
+    title.textContent = da
+      ? "Installér på iPhone eller iPad"
+      : "Install on iPhone or iPad";
+
+    intro.textContent = da
+
+      ? "Få SentiMentor direkte på din hjemmeskærm. Installationen er gratis og kræver nogle få trin i Apples Indstillinger."
+
+      : "Add SentiMentor directly to your home screen. Installation is free and requires a few steps in Apple Settings.";
+
+
+    renderSteps([
+
+      {
+        text:"Download SentiMentor"
+      },
+
+      {
+        text:da
+          ? "Åbn appen Indstillinger"
+          : "Open the Settings app"
+      },
+
+      {
+        text:da
+          ? "Tryk på »Profil hentet«"
+          : "Tap “Profile Downloaded”",
+
+        detail:da
+
+          ? "Hvis du ikke kan se den: Generelt → VPN og enhedshåndtering."
+
+          : "If you cannot see it: General → VPN & Device Management."
+      },
+
+      {
+        text:da
+          ? "Tryk på »Installér«, og følg Apples anvisninger"
+          : "Tap “Install” and follow Apple's instructions"
+      },
+
+      {
+        text:da
+          ? "Find SentiMentor på hjemmeskærmen"
+          : "Find SentiMentor on your home screen"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Apple kan bede dig bekræfte installationen flere gange og indtaste din adgangskode. Dette er en normal del af installationen af en konfigurationsprofil."
+
+        : "Apple may ask you to confirm installation several times and enter your device passcode. This is a normal part of installing a configuration profile."
+
+    );
+
+
+    if(profileRequested){
+
+      renderIOSNextStep();
 
       return;
 
     }
 
 
-    if(!installPrompt) return;
+    setAction(
+
+      "DOWNLOAD SENTIMENTOR",
+
+      downloadIOSProfile
+
+    );
+
+  }
+
+
+  /* =====================================================
+     APPLE · DOWNLOAD ACTION
+  ===================================================== */
+
+  function downloadIOSProfile(){
+
+    profileRequested = true;
+
+    renderIOSNextStep();
+
+    window.location.href =
+      "./sentimentor_ios.mobileconfig";
+
+  }
+
+
+  /* =====================================================
+     APPLE · AFTER DOWNLOAD REQUEST
+  ===================================================== */
+
+  function renderIOSNextStep(){
+
+    const da = isDA();
+
+    steps.querySelectorAll(".sm-install-step")
+      .forEach(el=>el.classList.remove("is-next"));
+
+
+    steps.querySelector('[data-install-step="2"]')
+      ?.classList.add("is-next");
+
+
+    setStatus(
+
+      da
+
+        ? "Næste trin: Når du har accepteret download, skal du åbne Indstillinger på din enhed og fortsætte installationen."
+
+        : "Next step: After accepting the download, open Settings on your device to continue installation."
+
+    );
+
+
+    setAction(
+
+      da
+        ? "DOWNLOAD IGEN"
+        : "DOWNLOAD AGAIN",
+
+      downloadIOSProfile
+
+    );
+
+  }
+
+
+  /* =====================================================
+     ANDROID / DESKTOP · NATIVE INSTALL
+  ===================================================== */
+
+  function renderNativeInstall(){
+
+    const da = isDA();
+
+    title.textContent = da
+      ? "Installér SentiMentor"
+      : "Install SentiMentor";
+
+
+    intro.textContent = da
+
+      ? "Få SentiMentor som en app direkte på din enhed. Gratis og uden at besøge en appbutik."
+
+      : "Get SentiMentor as an app directly on your device. Free and without visiting an app store.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Tryk på Installér nedenfor"
+          : "Tap Install below"
+      },
+
+      {
+        text:da
+          ? "Bekræft installationen i din browser"
+          : "Confirm installation in your browser"
+      },
+
+      {
+        text:da
+          ? "Åbn SentiMentor som en almindelig app"
+          : "Open SentiMentor like any other app"
+      }
+
+    ]);
+
+
+    setNote("");
+
+    setAction(
+
+      da
+        ? "INSTALLÉR SENTIMENTOR"
+        : "INSTALL SENTIMENTOR",
+
+      installNative
+
+    );
+
+  }
+
+
+  /* =====================================================
+     NATIVE INSTALL ACTION
+  ===================================================== */
+
+  async function installNative(){
+
+    if(installing) return;
+
+    if(!installPrompt){
+
+      renderInstallModal();
+
+      return;
+
+    }
 
 
     const prompt = installPrompt;
 
     installPrompt = null;
+    installing = true;
+    action.disabled = true;
 
-    try {
+
+    try{
 
       await prompt.prompt();
 
-      await prompt.userChoice;
+      const choice = await prompt.userChoice;
 
-    } catch(error){
 
-      console.warn("PWA INSTALL:", error);
+      if(choice.outcome === "accepted"){
 
-    } finally {
+        closeInstallModal();
 
-      setInstallVisibility(false);
+      }else{
+
+        renderInstallModal();
+
+      }
+
+    }catch(error){
+
+      console.warn("PWA INSTALL:",error);
+
+      renderInstallModal();
+
+    }finally{
+
+      installing = false;
+      action.disabled = false;
+
+      setInstallVisibility(!isStandalone());
 
     }
 
   }
 
 
-  /* FOOTER INSTALL BUTTON */
+  /* =====================================================
+     SOCIAL MEDIA · IN-APP BROWSER
+  ===================================================== */
 
-  button.addEventListener(
+  function renderExternalBrowser(){
+
+    const da = isDA();
+
+    const browser = isIOS ? "Safari" : "Chrome";
+
+
+    title.textContent = da
+      ? "Åbn i din browser"
+      : "Open in your browser";
+
+
+    intro.textContent = da
+
+      ? "Du har åbnet SentiMentor inde i en anden app. Åbn siden i din almindelige browser for at installere SentiMentor."
+
+      : "You have opened SentiMentor inside another app. Open the page in your regular browser to install SentiMentor.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Åbn menuen i den app, du bruger"
+          : "Open the menu in your current app"
+      },
+
+      {
+        text:da
+          ? `Vælg Åbn i browser eller ${browser}`
+          : `Select Open in browser or ${browser}`
+      },
+
+      {
+        text:da
+          ? "Tryk på SentiMentors installationsikon"
+          : "Tap the SentiMentor installation icon"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Hvis du ikke kan åbne siden direkte i din browser, kan du kopiere adressen nedenfor."
+
+        : "If you cannot open the page directly in your browser, copy the address below."
+
+    );
+
+
+    setAction(
+
+      da ? "KOPIÉR LINK" : "COPY LINK",
+
+      async ()=>{
+
+        try{
+
+          await navigator.clipboard.writeText(
+            window.location.href
+          );
+
+          setStatus(
+
+            da
+              ? `Link kopieret. Åbn ${browser}, og indsæt adressen.`
+              : `Link copied. Open ${browser} and paste the address.`
+
+          );
+
+        }catch(error){
+
+          setStatus(window.location.href);
+
+        }
+
+      }
+
+    );
+
+  }
+
+
+  /* =====================================================
+     MANUAL INSTALLATION FALLBACK
+  ===================================================== */
+
+  function renderManualInstall(){
+
+    const da = isDA();
+
+    title.textContent = da
+      ? "Installér fra din browser"
+      : "Install from your browser";
+
+
+    intro.textContent = da
+
+      ? "Du kan muligvis installere SentiMentor direkte fra browserens menu."
+
+      : "You may be able to install SentiMentor directly from your browser menu.";
+
+
+    renderSteps([
+
+      {
+        text:da
+          ? "Åbn browserens menu"
+          : "Open your browser menu"
+      },
+
+      {
+        text:da
+          ? "Se efter Installér app eller Føj til startskærm"
+          : "Look for Install app or Add to Home Screen"
+      },
+
+      {
+        text:da
+          ? "Bekræft installationen, hvis muligheden findes"
+          : "Confirm installation if the option is available"
+      }
+
+    ]);
+
+
+    setNote(
+
+      da
+
+        ? "Hvis installation ikke er tilgængelig, kan du stadig bruge alle SentiMentors funktioner direkte i browseren."
+
+        : "If installation is unavailable, you can still use all SentiMentor features directly in your browser."
+
+    );
+
+
+    setAction(
+
+      da ? "FORSTÅET" : "GOT IT",
+
+      closeInstallModal
+
+    );
+
+  }
+
+
+  /* =====================================================
+     ADAPTIVE MODAL ROUTER
+  ===================================================== */
+
+  function renderInstallModal(){
+
+    setStatus("");
+    setNote("");
+
+    closeButton.setAttribute(
+
+      "aria-label",
+
+      isDA() ? "Luk" : "Close"
+
+    );
+
+
+    if(isInAppBrowser && !installPrompt){
+
+      renderExternalBrowser();
+
+      return;
+
+    }
+
+
+    if(isIOS){
+
+      renderIOSInstall();
+
+      return;
+
+    }
+
+
+    if(installPrompt){
+
+      renderNativeInstall();
+
+      return;
+
+    }
+
+
+    renderManualInstall();
+
+  }
+
+
+  /* =====================================================
+     OPEN / CLOSE MODAL
+  ===================================================== */
+
+  function openInstallModal(){
+
+    if(isStandalone()) return;
+
+    if(modal.hidden){
+
+      previousFocus = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+
+    }
+
+    renderInstallModal();
+
+    modal.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    closeButton.focus();
+
+  }
+
+
+  function closeInstallModal(){
+
+    if(modal.hidden) return;
+
+    modal.hidden = true;
+
+    document.body.style.overflow = previousOverflow;
+
+    previousFocus?.focus();
+
+  }
+
+
+  closeButton.addEventListener(
     "click",
-    installApp
+    closeInstallModal
   );
 
 
-  /* HEADER INSTALL BUTTON */
+  modal.addEventListener("click",event=>{
+
+    if(event.target === modal){
+
+      closeInstallModal();
+
+    }
+
+  });
+
+
+  document.addEventListener("keydown",event=>{
+
+    if(modal.hidden) return;
+
+
+    if(event.key === "Escape"){
+
+      closeInstallModal();
+
+      return;
+
+    }
+
+
+    if(event.key === "Tab"){
+
+      const focusable = [
+
+        closeButton,
+
+        ...(
+          !action.hidden && !action.disabled
+            ? [action]
+            : []
+        )
+
+      ];
+
+      const first = focusable[0];
+      const last = focusable[focusable.length-1];
+
+
+      if(event.shiftKey && document.activeElement === first){
+
+        event.preventDefault();
+        last.focus();
+
+      }else if(!event.shiftKey && document.activeElement === last){
+
+        event.preventDefault();
+        first.focus();
+
+      }
+
+    }
+
+  });
+
+
+  /* =====================================================
+     NATIVE INSTALL EVENT
+  ===================================================== */
+
+  window.addEventListener(
+
+    "beforeinstallprompt",
+
+    event=>{
+
+      event.preventDefault();
+
+      installPrompt = event;
+
+      setInstallVisibility(!isStandalone());
+
+      if(!modal.hidden && !installing){
+
+        renderInstallModal();
+
+      }
+
+    }
+
+  );
+
+
+  /* =====================================================
+     SHARED INSTALL ENTRY POINTS
+  ===================================================== */
+
+  button.addEventListener(
+
+    "click",
+
+    openInstallModal
+
+  );
+
 
   if(headerButton){
 
     headerButton.addEventListener(
+
       "click",
-      installApp
+
+      openInstallModal
+
     );
 
-
-    /* SYNCHRONIZE LANGUAGE TOOLTIP */
 
     function syncInstallTooltip(){
 
@@ -22879,9 +23685,11 @@ init();
 
     }
 
+
     const observer = new MutationObserver(
       syncInstallTooltip
     );
+
 
     observer.observe(headerButton,{
 
@@ -22891,22 +23699,91 @@ init();
 
     });
 
+
     syncInstallTooltip();
 
   }
 
 
-  /* INSTALLATION COMPLETED */
+  /* =====================================================
+     INSTALLATION COMPLETED
+  ===================================================== */
 
   window.addEventListener("appinstalled",()=>{
 
+    installed = true;
+    installPrompt = null;
+
+    closeInstallModal();
+
     setInstallVisibility(false);
 
-    installPrompt = null;
+  });
+
+
+  standaloneMedia.addEventListener?.("change",()=>{
+
+    if(isStandalone()){
+
+      closeInstallModal();
+
+    }
+
+    setInstallVisibility(!isStandalone());
 
   });
 
 })();
+
+<!-- =====================================================
+     SENTIMENTOR · INSTALLATION MODAL
+====================================================== -->
+
+<div id="sm-install-modal" hidden>
+
+  <div class="sm-install-dialog"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="sm-install-title">
+
+    <div class="sm-install-modal-head">
+
+      <span>SENTIMENTOR · INSTALLATION</span>
+
+      <button type="button"
+              id="sm-install-close"
+              aria-label="Close">
+        ×
+      </button>
+
+    </div>
+
+    <div class="sm-install-modal-body">
+
+      <h2 id="sm-install-title"></h2>
+
+      <p id="sm-install-intro"></p>
+
+      <div id="sm-install-steps"></div>
+
+      <div id="sm-install-note" hidden></div>
+
+      <div id="sm-install-status"
+           role="status"
+           aria-live="polite"
+           hidden>
+      </div>
+
+      <button type="button"
+              id="sm-install-action">
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
 
 </script>
 
