@@ -7720,7 +7720,34 @@ button[id^="target-activate-"],
   line-height:1.7;
   color:#526D8D;
 }
+/* DESKTOP · DISMISS INTRODUCTION */
 
+#sm-desktop-intro[hidden]{
+  display:none !important;
+}
+
+#sm-desktop-close{
+  position:absolute;
+  top:-12px;
+  right:0;
+  width:24px;
+  height:24px;
+  min-height:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  color:#526D8D;
+  font-size:20px;
+  font-weight:400;
+  line-height:1;
+  cursor:pointer;
+}
+
+#sm-desktop-close:hover{
+  color:#25364B;
+  background:#D6E2F0;
+}
 </style>
 
 
@@ -10441,8 +10468,15 @@ button[id^="target-activate-"],
 
 <aside id="sm-desktop-intro">
 
+  <button type="button"
+          id="sm-desktop-close"
+          aria-label="Close"
+          title="Close">
+    ×
+  </button>
+
   <div class="sm-desktop-brand">
-    NEPTOON WEALTH
+    NEPTOON WEALTH 
   </div>
 
   <div class="sm-desktop-name">
@@ -13616,7 +13650,41 @@ function renderMemberHeader(){
   label.textContent = t(key);
 
 }
+/* =====================================================
+   SENTIMENTOR · DISMISS DESKTOP INTRODUCTION
+===================================================== */
 
+(function(){
+
+  const panel =
+    document.getElementById("sm-desktop-intro");
+
+  const close =
+    document.getElementById("sm-desktop-close");
+
+  if(!panel || !close) return;
+
+  try{
+
+    panel.hidden =
+      sessionStorage.getItem("smDesktopDismissed") === "1";
+
+  }catch(error){}
+
+
+  close.addEventListener("click",()=>{
+
+    panel.hidden = true;
+
+    try{
+
+      sessionStorage.setItem("smDesktopDismissed","1");
+
+    }catch(error){}
+
+  });
+
+})();
 /* =====================================================
    MY ROOM · JOURNEY CARD
 ===================================================== */
