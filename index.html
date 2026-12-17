@@ -7578,6 +7578,149 @@ button[id^="target-activate-"],
   opacity:.65;
   cursor:default;
 }
+
+
+/* =====================================================
+   SENTIMENTOR · DESKTOP PRESENTATION
+===================================================== */
+
+#sm-desktop-intro{
+  display:none;
+}
+
+
+/* DESKTOP APP SHELL */
+
+@media (min-width:1200px)
+  and (display-mode:browser){
+
+  body{
+    background:#F0F4F8 !important;
+  }
+
+  html::before{
+    content:"";
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:760px;
+    border-left:1px solid #BACCE0;
+    border-right:1px solid #BACCE0;
+    box-sizing:border-box;
+    pointer-events:none;
+    z-index:90;
+  }
+
+}
+
+
+/* DESKTOP EDITORIAL PANEL */
+
+@media (min-width:1360px)
+  and (display-mode:browser){
+
+  #sm-desktop-intro{
+    display:block;
+    position:fixed;
+    top:22%;
+    left:calc(50% - 660px);
+    width:245px;
+    color:#25364B;
+    z-index:20;
+    box-sizing:border-box;
+  }
+
+  .sm-desktop-brand{
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:2px;
+    color:#526D8D;
+    margin-bottom:12px;
+  }
+
+  .sm-desktop-name{
+    font-family:Georgia,serif;
+    font-size:34px;
+    font-weight:400;
+    margin-bottom:18px;
+  }
+
+  .sm-desktop-headline{
+    font-size:21px;
+    font-weight:400;
+    line-height:1.4;
+    margin-bottom:16px;
+  }
+
+  .sm-desktop-description{
+    font-size:13px;
+    line-height:1.8;
+    color:#526D8D;
+    margin-bottom:24px;
+  }
+
+  .sm-desktop-benefits{
+    border-top:1px solid #BACCE0;
+    padding-top:20px;
+    margin-bottom:20px;
+    font-size:12px;
+    line-height:2.2;
+    color:#526D8D;
+  }
+
+  #sm-desktop-install{
+    width:100%;
+    height:36px;
+    min-height:36px;
+    padding:0 12px;
+    background:#4E79BD;
+    color:#FFFFFF;
+    border:0;
+    border-radius:0;
+    font-size:11px;
+    font-weight:400;
+    cursor:pointer;
+  }
+
+  #sm-desktop-install:hover{
+    background:#25364B;
+  }
+
+  .sm-desktop-footnote{
+    font-size:11px;
+    line-height:1.6;
+    color:#526D8D;
+    margin-top:12px;
+  }
+
+  #sm-desktop-install[hidden]{
+    display:none !important;
+  }
+
+}
+
+.sm-desktop-webapp{
+  border-top:1px solid #BACCE0;
+  margin-top:24px;
+  padding-top:16px;
+}
+
+.sm-desktop-webapp-title{
+  font-size:12px;
+  font-weight:500;
+  color:#25364B;
+  margin-bottom:8px;
+}
+
+.sm-desktop-webapp-text{
+  font-size:11px;
+  font-weight:400;
+  line-height:1.7;
+  color:#526D8D;
+}
+
 </style>
 
 
@@ -10292,7 +10435,75 @@ button[id^="target-activate-"],
 
 
 
+<!-- =====================================================
+     SENTIMENTOR · DESKTOP PRESENTATION
+====================================================== -->
 
+<aside id="sm-desktop-intro">
+
+  <div class="sm-desktop-brand">
+    NEPTOON WEALTH
+  </div>
+
+  <div class="sm-desktop-name">
+    SentiMentor
+  </div>
+
+  <div class="sm-desktop-headline"
+       data-lang="desktopHeadline">
+    Aktiemarkedet i din lomme.
+  </div>
+
+  <div class="sm-desktop-description"
+       data-lang="desktopDescription">
+    En gratis app til dig, der er nysgerrig på
+    aktiemarkedet og dine investeringsmuligheder.
+  </div>
+
+  <div class="sm-desktop-benefits">
+
+    <div data-lang="desktopBenefit1">
+      ✓ Designet til din mobil
+    </div>
+
+    <div data-lang="desktopBenefit2">
+      ✓ Gratis at installere
+    </div>
+
+    <div data-lang="desktopBenefit3">
+      ✓ Ingen appbutik nødvendig
+    </div>
+
+  </div>
+
+  <button type="button"
+          id="sm-desktop-install"
+          data-lang="desktopInstall">
+    INSTALLÉR APPEN
+  </button>
+
+  <div class="sm-desktop-footnote"
+       data-lang="desktopFootnote">
+    Du kan også bruge appen direkte her.
+  </div>
+
+<div class="sm-desktop-webapp">
+
+  <div class="sm-desktop-webapp-title"
+       data-lang="desktopWebAppTitle">
+    SentiMentor på din computer
+  </div>
+
+  <div class="sm-desktop-webapp-text"
+       data-lang="desktopWebAppText">
+    Installér SentiMentor som en Web App via
+    Microsoft Edge eller Google Chrome, og
+    åbn den direkte fra din computer.
+  </div>
+
+</div>
+
+</aside>
 
 
 
@@ -10727,6 +10938,9 @@ ltFree: "Free. No investment obligation.",
     ------------------------------------------------- */
 
     mpReportTitle: 'Your personal portfolio report',
+desktopWebAppTitle:"SentiMentor on your computer",
+
+desktopWebAppText:"Install SentiMentor as a Web App using Microsoft Edge or Google Chrome, and launch it directly from your computer.",
 
     mpReportSub: 'Receive your report and a notification when your desired NAV is reached.',
 
@@ -10874,6 +11088,20 @@ clockMethodFootnote:
 authVerifying: "Verifying code…",
 
 authLoggingOut: "Signing out…",
+
+desktopHeadline:"The stock market in your pocket.",
+
+desktopDescription:"A free app for anyone curious about the stock market and their investment opportunities.",
+
+desktopBenefit1:"✓ Designed for your phone",
+
+desktopBenefit2:"✓ Free to install",
+
+desktopBenefit3:"✓ No app store required",
+
+desktopInstall:"INSTALL THE APP",
+
+desktopFootnote:"You can also use the app directly here.",
 
 clockMarketOutlook: "Market outlook",
 
@@ -11046,6 +11274,20 @@ authOTPTitle: "Tjek din indbakke",
 authOTPSub: "Indtast den sekscifrede bekræftelseskode, vi har sendt til din e-mailadresse.",
 
 authOTPLabel: "Bekræftelseskode",
+
+desktopHeadline:"Aktiemarkedet i din lomme.",
+
+desktopDescription:"En gratis app til dig, der er nysgerrig på aktiemarkedet og dine investeringsmuligheder.",
+
+desktopBenefit1:"✓ Designet til din mobil",
+
+desktopBenefit2:"✓ Gratis at installere",
+
+desktopBenefit3:"✓ Ingen appbutik nødvendig",
+
+desktopInstall:"INSTALLÉR APPEN",
+
+desktopFootnote:"Du kan også bruge appen direkte her.",
 
 authVerify: "Bekræft og fortsæt",
 
@@ -11248,6 +11490,10 @@ mrMonitoringNote: "Du modtager en e-mail, når dit mål er nået. Overvågningen
     search: 'Find en virksomhed',
     showAll: 'Vis alle virksomheder',
     showLess: 'Vis færre virksomheder',
+
+desktopWebAppTitle:"SentiMentor på din computer",
+
+desktopWebAppText:"Installér SentiMentor som en Web App via Microsoft Edge eller Google Chrome, og åbn den direkte fra din computer.",
 
     related: 'Find virksomheden i disse historier',
     listed: 'Børsnoteret aktie',
@@ -22949,6 +23195,8 @@ init();
 
   const modal = document.getElementById("sm-install-modal");
   const closeButton = document.getElementById("sm-install-close");
+const desktopButton =
+  document.getElementById("sm-desktop-install");
 
   const title = document.getElementById("sm-install-title");
   const intro = document.getElementById("sm-install-intro");
@@ -23027,19 +23275,25 @@ init();
      SHARED INSTALL VISIBILITY
   ===================================================== */
 
-  function setInstallVisibility(visible){
+function setInstallVisibility(visible){
 
-    container.hidden = !visible;
+  container.hidden = !visible;
 
-    button.hidden = !visible;
+  button.hidden = !visible;
 
-    if(headerButton){
+  if(headerButton){
 
-      headerButton.hidden = !visible;
-
-    }
+    headerButton.hidden = !visible;
 
   }
+
+  if(desktopButton){
+
+    desktopButton.hidden = !visible;
+
+  }
+
+}
 
 
   setInstallVisibility(!isStandalone());
@@ -23720,6 +23974,18 @@ init();
       openInstallModal
 
     );
+
+if(desktopButton){
+
+  desktopButton.addEventListener(
+
+    "click",
+
+    openInstallModal
+
+  );
+
+}
 
 
     function syncInstallTooltip(){
